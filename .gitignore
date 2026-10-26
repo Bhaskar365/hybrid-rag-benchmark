@@ -1,0 +1,25 @@
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.local
+
+# Model and data artifacts
+vector_db/
+logs/
+reports/
+data/chunks.jsonl
+data/evaluation/generated/
+data/evaluation/results/
+data/evaluation/final/
+
+# Source PDFs (~40 MB) - document how to obtain them in the README
+docs/*.pdf
+!docs/.gitkeep
