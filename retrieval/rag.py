@@ -25,6 +25,7 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 
 from langchain_core.documents import Document
+
 import re
 from config.settings import settings
 
@@ -37,6 +38,8 @@ load_dotenv()
 _llm = None
 
 _conversational_rag_chain = None
+
+session_id = "cli-session"
 
 def get_llm():
     global _llm
@@ -79,7 +82,7 @@ def add_citation_ids(docs):
     return [
         Document(
             page_content=doc.page_content,
-            metadata={**doc.metadata, "citation_id":i}
+            metadata={**doc.metadata, "citation_id": i},
         )
         for i,doc in enumerate(docs, start=1)
     ]
@@ -88,6 +91,9 @@ def add_citation_ids(docs):
 def get_chain():
     """Build the full conversational RAG chain."""
     global _conversational_rag_chain
+
+    if _conversational_rag_chain is not None:
+        return _conversational_rag_chain
 
     llm = get_llm()
 
@@ -111,7 +117,10 @@ def get_chain():
 
     _conversational_rag_chain = RunnableWithMessageHistory(
         rag_chain,
-        get_session_history
+        get_session_history,
+        input_messages_key='input',
+        history_messages_key='chat_history',
+        output_messages_key='answer'
     )
 
     return _conversational_rag_chain
@@ -141,7 +150,6 @@ Context:
 [1] Vision transformers split images into patches and feed them to a standard transformer encoder.
 Question: What is a vision transformer?
 Answer: A Vision Transformer splits an image into patches and feeds those patches to a transformer encoder [1].
-    )
 
 CONTEXT
 {context}
@@ -152,7 +160,7 @@ CONTEXT
 
 
 document_prompt = ChatPromptTemplate.from_template(
-    "[{citation_id}]\n{prompt_content}"
+    "[{citation_id}]\n{page_content}"
 )
 
 

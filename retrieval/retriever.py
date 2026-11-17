@@ -11,11 +11,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
 CROSS_ENCODER_MODEL = os.getenv("CROSS_ENCODER_MODEL", "BAAI/bge-reranker-v2-m3")
-
 VECTOR_K = 20
-
 RERANK_TOP_N = int(os.getenv("RERANK_TOP_N", "5"))
 
 _db = None
