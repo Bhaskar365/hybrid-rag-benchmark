@@ -1,6 +1,7 @@
 
 import os
 
+from core.message_history_factory import MessageHistoryFactory
 from langchain_ollama import ChatOllama
 
 from langchain_core.prompts import (
