@@ -17,7 +17,6 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
 DB_PATH = Path(os.getenv("VECTOR_DB_PATH", PROJECT_ROOT / "vector_db"))
 
 

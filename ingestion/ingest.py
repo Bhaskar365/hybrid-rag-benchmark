@@ -5,6 +5,7 @@ import json
 import logging
 from pathlib import Path
 
+from ingestion.chunk import split_documents
 from ingestion.vectorstore import create_vectorstore
 from langchain_community.document_loaders import (
     PyPDFLoader,
@@ -55,6 +56,28 @@ def load_docs(folder=DOCS_DIR):
         raise RuntimeError(f"No documents loaded from {folder}")
 
     return docs
+
+
+def make_document_id(relative_path:Path) -> str:
+    """Path-aware so docs/a/paper.pdf and docs/b/paper.pdf do not collide.
+    A collision produces identical chunk_ids, and create_vectorstore passes
+    ids= to Chroma, so one document silently overwrites the other."""
+    stem = "-".join(relative_path.with_suffix("").parts)
+    return stem.lower().replace(" ", "").replace("_", "-")
+
+
+
+def _build_metadata(doc, file_path: Path, root:Path) -> dict:
+    page = doc.metadata.get("page")
+    rel = file_path.relative_to("page")
+    return {
+        "document_id": make_document_id(rel),
+        "filename": file_path.name,
+        "file_type": file_path.suffix.lower(),
+        "page_number": (page+1) if isinstance(page,int) else 1,
+        "source": str(file_path)
+    }
+
 
 
 def save_chunks_jsonl(chunks):

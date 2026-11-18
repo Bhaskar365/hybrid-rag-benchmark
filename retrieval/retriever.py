@@ -22,7 +22,6 @@ _documents = None
 _bm25_retriever = None
 _hybrid_retriever = None
 _cross_encoder = None
-_reranker = None
 _retriever = None
 
 
