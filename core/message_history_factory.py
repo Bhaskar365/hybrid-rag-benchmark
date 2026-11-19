@@ -10,7 +10,8 @@ import logging
 import uuid
 from abc import ABC, abstractmethod
 
-from langchain_core.chat_history import InMemoryChatMessageHistory, BaseChatMessageHistory
+
+from langchain_core.chat_history import BaseChatMessageHistory, InMemoryChatMessageHistory
 from langchain_core.messages import BaseMessage
 
 from config.settings import settings
