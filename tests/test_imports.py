@@ -23,5 +23,4 @@ MODULES = [
 
 @pytest.mark.parametrize("name", MODULES)
 def test_module_imports(name):
-    
     importlib.import_module(name)
