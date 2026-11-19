@@ -8,7 +8,7 @@ Demonstrates production-grade configuration patterns.
 
 import os
 from dataclasses import dataclass
-from typing import Optional
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -17,21 +17,19 @@ load_dotenv()
 @dataclass
 class LLMConfig:
     """LLM provider configuration."""
-    
     provider:str="ollama"
-    api_key:Optional[str] = None
+    api_key:str | None = None
     generation_model:str = "llama3.2:3b"
     critic_model:str = "llama3.2:3b"
 
     temperature:float = 0.0
-    base_url:Optional[str] = None
+    base_url:str | None = None
 
     def __post_init__(self):
         if self.provider == "ollama":
             self.base_url = self.base_url or "http://localhost:11434"
-            
         elif self.provider == "openrouter":
-            self.api_key = self.api_key 
+            self.api_key = self.api_key
             self.base_url = "https://openrouter.ai/api/v1"
 
 
@@ -42,10 +40,10 @@ class VectorStoreConfig:
 
     faiss_index_path:str = "./vector_db/faiss_index"
 
-    pinecone_api_key:Optional[str] = None
-    pinecone_environment:Optional[str] = None
+    pinecone_api_key:str | None  = None
+    pinecone_environment:str | None  = None
     pinecone_index_name:str = "hybrid-rag-benchmark-index"
-    pinecone_dimension:int = 384       
+    pinecone_dimension:int = 384  
     pinecone_metric:str = 'cosine'
     pinecone_cloud:str = 'aws'
     pinecone_region:str = 'us-east-1'

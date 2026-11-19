@@ -1,14 +1,13 @@
 
-from ingestion.vectorstore import load_documents, load_vectorstore
+import os
+
+from dotenv import load_dotenv
+from langchain_classic.retrievers import EnsembleRetriever, BM25Retriever
 from langchain_classic.retrievers.document_compressors import CrossEncoderReranker
 from langchain_classic.retrievers import ContextualCompressionRetriever
 from langchain_community.cross_encoders import HuggingFaceCrossEncoder
 
-from langchain_community.retrievers import BM25Retriever
-from langchain_classic.retrievers import EnsembleRetriever
-
-import os
-from dotenv import load_dotenv
+from ingestion.vectorstore import load_documents, load_vectorstore
 
 load_dotenv()
 

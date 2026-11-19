@@ -1,9 +1,8 @@
 
-from collections import defaultdict
 import logging
+from collections import defaultdict
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
 
 logger = logging.getLogger(__name__)
 

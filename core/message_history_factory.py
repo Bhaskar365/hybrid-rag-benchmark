@@ -6,22 +6,21 @@ Demonstrates session management and state persistence patterns.
 """
 
 import logging
-from typing import List, Dict, Optional
 
+import uuid
 from abc import ABC, abstractmethod
-from config.settings import settings
-from langchain_core.messages import BaseMessage
+from typing import  Optional
 
+from langchain_core.messages import BaseMessage
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.chat_history import BaseChatMessageHistory
 
-import uuid
+from config.settings import settings
 
 DEFAULT_USER_ID = "anonymous"
 MAX_CACHED_SESSIONS = 1000
 
 logger = logging.getLogger(__name__)
-
 
 try:
     from langchain_community.chat_message_histories import RedisChatMessageHistory
@@ -40,7 +39,7 @@ class BaseMessageHistory(ABC):
         pass
 
     @abstractmethod
-    def get_messages(self) -> List[BaseMessage]:
+    def get_messages(self) -> list[BaseMessage]:
         """Retrieve all messages."""
         pass
 
@@ -60,7 +59,7 @@ class MemoryMessageHistory(BaseMessageHistory):
 
     def __init__(self, session_id:str):
         self.session_id = session_id
-        self._messages: List[BaseMessage] = []
+        self._messages: list[BaseMessage] = []
         self._history = InMemoryChatMessageHistory()
         logger.info(f"In-Memory History initialized for session: {session_id[:8]}...")
 
@@ -69,7 +68,7 @@ class MemoryMessageHistory(BaseMessageHistory):
         self._history.add_message(message)
 
 
-    def get_messages(self) -> List[BaseMessage]:
+    def get_messages(self) -> list[BaseMessage]:
         return list(self._history.messages)
 
 
@@ -89,7 +88,6 @@ class RedisMessageHistory(BaseMessageHistory):
     """
 
     def __init__(self, session_id: str, user_id: str=DEFAULT_USER_ID):
-        
         if not REDIS_AVAILABLE:
             raise ImportError(
                 "Redis packages not installed. "
@@ -113,7 +111,7 @@ class RedisMessageHistory(BaseMessageHistory):
         self._history.add_message(message)
 
 
-    def get_message(self) -> List[BaseMessage]:
+    def get_message(self) -> list[BaseMessage]:
         return self._history.messages
 
 
@@ -133,18 +131,16 @@ class MessageHistoryFactory:
     Demonstrates session isolation and multi-tenancy patterns.
     """
 
-    _histories: Dict[str, BaseMessageHistory] = {}
+    _histories: dict[str, BaseMessageHistory] = {}
 
     @classmethod
-    def create(cls, session_id: Optional[str]=None, user_id:str=DEFAULT_USER_ID, history_type:Optional[str]=None) -> BaseMessageHistory:
+    def create(cls, session_id: str | None=None, user_id:str=DEFAULT_USER_ID, history_type:str | None=None) -> BaseMessageHistory:
         """
         Create a message history instance.
-        
         Args:
             session_id: Unique session identifier (auto-generated if None)
             user_id: User identifier for multi-tenant isolation
             history_type: "memory" or "redis" (defaults to settings)
-        
         Returns:
             BaseMessageHistory implementation
         """

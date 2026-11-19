@@ -1,38 +1,30 @@
 
 import os
+import re
+
 
 from core.message_history_factory import MessageHistoryFactory
-from langchain_ollama import ChatOllama
 
 from langchain_core.prompts import (
     ChatPromptTemplate,
     MessagesPlaceholder,
 )
 
-from langchain_classic.chains import (
-    create_history_aware_retriever
-)
-
-from langchain_classic.chains.combine_documents import (
-    create_stuff_documents_chain
-)
-
-from langchain_core.runnables import (
-    RunnablePassthrough,
-    RunnableLambda
-)
-
-from langchain_core.chat_history import InMemoryChatMessageHistory
-from langchain_core.runnables.history import RunnableWithMessageHistory
-
+from dotenv import load_dotenv
+from langchain_classic.chains import create_history_aware_retriever 
+from langchain_classic.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.documents import Document
 
-import re
+from langchain_core.runnables import RunnableLambda, RunnablePassthrough
+
+from langchain_core.runnables.history import RunnableWithMessageHistory
+
+from langchain_ollama import ChatOllama
+
 from config.settings import settings
 
 from retrieval.retriever import get_retriever
 
-from dotenv import load_dotenv
 
 load_dotenv()
 

@@ -1,16 +1,17 @@
 
 
-from collections import Counter
 import logging
 import os
-from pathlib import Path
 import pickle
 import shutil
+from collections import Counter
+from pathlib import Path
 
-from ingestion.embed import get_embedding
 from langchain_chroma import Chroma
 
 from dotenv import load_dotenv
+
+from ingestion.embed import get_embedding
 
 load_dotenv()
 

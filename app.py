@@ -1,6 +1,7 @@
 
 
 import sys
+
 from retrieval.rag import ask
 
 SESSION_ID = "cli-session"
@@ -26,9 +27,9 @@ def query(question):
                 citations.append(source["citation_id"])
                 sources_out.append(source)
                 print(
-                    f"[{source["citation_id"]}] "
-                    f"{source["filename"]} "
-                    f"(page {source["page"]})"
+                    f"[{source['citation_id']}] "
+                    f"{source['filename']} "
+                    f"(page {source['page']})"
                 )
 
     print()

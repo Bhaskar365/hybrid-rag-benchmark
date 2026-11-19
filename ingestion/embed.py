@@ -1,6 +1,7 @@
 
 
 from functools import lru_cache
+
 from langchain_huggingface import HuggingFaceEmbeddings
 
 from config.settings import settings

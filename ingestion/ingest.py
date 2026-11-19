@@ -5,15 +5,15 @@ import json
 import logging
 from pathlib import Path
 
-from ingestion.chunk import split_documents
-from ingestion.vectorstore import create_vectorstore
 from langchain_community.document_loaders import (
     PyPDFLoader,
     TextLoader,
-    UnstructuredWordDocumentLoader,
-    UnstructuredExcelLoader
+    UnstructuredExcelLoader,
+    UnstructuredWordDocumentLoader
 )
 
+from ingestion.chunk import split_documents
+from ingestion.vectorstore import create_vectorstore
 
 logger = logging.getLogger(__name__)
 
@@ -101,7 +101,7 @@ def save_chunks_jsonl(chunks):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--reset", 
+    parser.add_argument("--reset",
                         action="store_true",
                         help="Delete the existing index first. Without this, chunks "
                                "removed from a shortened document remain as stale vectors.")
