@@ -1,12 +1,10 @@
 
-
 import logging
 import os
 import pickle
 import shutil
 from collections import Counter
 from pathlib import Path
-
 
 from dotenv import load_dotenv
 from langchain_chroma import Chroma

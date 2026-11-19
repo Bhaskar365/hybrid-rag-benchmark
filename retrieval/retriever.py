@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from langchain_classic.retrievers import (
     BM25Retriever,
     ContextualCompressionRetriever,
-    EnsembleRetriever, 
+    EnsembleRetriever,
 )
 from langchain_classic.retrievers.document_compressors import CrossEncoderReranker
 from langchain_community.cross_encoders import HuggingFaceCrossEncoder
