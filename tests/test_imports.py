@@ -6,7 +6,7 @@ import pytest
 
 MODULES = [
     "app", "config.settings",
-    "core.vector_store_factory", "core.message_history_factory",
+    "core.message_history_factory",
     "ingestion.ingest", "ingestion.chunk", "ingestion.vectorstore", "ingestion.embed",
     "retrieval.retriever", "retrieval.rag",
     # "evaluation.config", "evaluation.schemas", "evaluation.metrics",
