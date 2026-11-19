@@ -6,10 +6,8 @@ Demonstrates session management and state persistence patterns.
 """
 
 import logging
-
 import uuid
 from abc import ABC, abstractmethod
-
 
 from langchain_core.chat_history import BaseChatMessageHistory, InMemoryChatMessageHistory
 from langchain_core.messages import BaseMessage
