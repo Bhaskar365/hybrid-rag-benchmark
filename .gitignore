@@ -25,3 +25,6 @@ docs
 # Source PDFs (~40 MB) - document how to obtain them in the README
 docs/*.pdf
 !docs/.gitkeep
+
+
+docs
