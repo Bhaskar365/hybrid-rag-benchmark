@@ -7,9 +7,9 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
-from langchain_chroma import Chroma
 
 from dotenv import load_dotenv
+from langchain_chroma import Chroma
 
 from ingestion.embed import get_embedding
 

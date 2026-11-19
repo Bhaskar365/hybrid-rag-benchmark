@@ -43,7 +43,7 @@ class VectorStoreConfig:
     pinecone_api_key:str | None  = None
     pinecone_environment:str | None  = None
     pinecone_index_name:str = "hybrid-rag-benchmark-index"
-    pinecone_dimension:int = 384  
+    pinecone_dimension:int = 384
     pinecone_metric:str = 'cosine'
     pinecone_cloud:str = 'aws'
     pinecone_region:str = 'us-east-1'
