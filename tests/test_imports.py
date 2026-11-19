@@ -1,6 +1,7 @@
 
 
 import importlib
+
 import pytest
 
 MODULES = [
@@ -23,4 +24,5 @@ MODULES = [
 @pytest.mark.parametrize("name", MODULES)
 def test_module_imports(name):
     """Catches wrong-module imports, import-time side effects, and modules that have never been executed."""
+    
     importlib.import_module(name)
