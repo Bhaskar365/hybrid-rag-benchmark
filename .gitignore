@@ -20,11 +20,7 @@ data/evaluation/generated/
 data/evaluation/results/
 data/evaluation/final/
 
-docs
-
 # Source PDFs (~40 MB) - document how to obtain them in the README
+docs
 docs/*.pdf
 !docs/.gitkeep
-
-
-docs
