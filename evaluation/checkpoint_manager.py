@@ -1,6 +1,7 @@
 
 from datetime import datetime, timezone
 import gzip
+import json
 import logging
 from pathlib import Path
 
@@ -43,14 +44,27 @@ class CheckpointManager:
 
 
     def load(self, checkpoint_path: Path|None = None) -> Checkpoint | None:
-
         path = checkpoint_path or self._get_latest_checkpoint()
 
+        if not path or not path.exists():
+            return None
 
+        try:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                data = json.load(f)
+
+                checkpoint = Checkpoint(**data)
+                logger.info(f"Loaded checkpoint: {path} "
+                       f"({len(checkpoint.questions)} questions, "
+                       f"metrics: {checkpoint.metrics.model_dump()})")
+
+                return checkpoint
+
+        except Exception as e:
+            raise CheckpointError(f"Failed to load checkpoint: {e}")
 
 
     def _get_latest_checkpoint(self) -> Path|None:
-
         checkpoints = sorted(
             self.checkpoint_dir.glob("checkpoint_*.json.gz"),
             key=lambda p:p.stat().st_mtime,
@@ -59,4 +73,18 @@ class CheckpointManager:
 
         return checkpoints[0] if checkpoints else None
 
+
+    def list_checkpoint(self) -> list[Path]:
+        return sorted(
+            self.checkpoint_dir.glob("checkpoint_*.json.gz"),
+            key= lambda p:p.stat().st_mtime,
+            reverse=True
+        )
+
+    def cleanup_old_checkpoint(self, keep:int=5):
+        checkpoints = self.list_checkpoint()
+
+        for old in checkpoints[keep:]:
+            old.unlink()
+            logger.info(f"Removed old checkpoint: {old}")
     
