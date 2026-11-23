@@ -6,6 +6,7 @@ import logging
 from pathlib import Path
 
 from evaluation.config import ENABLE_CHECKPOINTING, GENERATED_DIR
+from evaluation.exceptions import CheckpointError
 from evaluation.schemas import Checkpoint
 
 logger = logging.getLogger(__name__)
