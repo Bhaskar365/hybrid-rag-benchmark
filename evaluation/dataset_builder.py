@@ -1,13 +1,15 @@
 
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
+from dataclasses import asdict
 import logging
 import math
+from pathlib import Path
 import random
 from typing import Callable
 
 from evaluation.checkpoint_manager import CheckpointManager
 from evaluation.chunk_sampler import ChunkSampler
-from evaluation.config import GenerationConfig
+from evaluation.config import GENERATED_DIR, QUESTION_DISTRIBUTION, GenerationConfig
 from evaluation.deduplicator import QuestionDuplicator
 from evaluation.llm_client import LLMClient
 from evaluation.question_generator import QuestionGenerator
@@ -109,6 +111,89 @@ class DatasetBuilder:
         return questions
 
 
+    def _generate_single_chunk_batch(self,
+                                     chunks: list[dict[str, any]],
+                                     batch_size: int,
+                                     used_chunk_ids: set) -> list[EvaluationQuestion]:
+        if not chunks:
+            return []
+
+        sampled = self.sampler.sample_single_chunks(chunks, batch_size * 2, exclude_ids=used_chunk_ids)
+
+        if len(sampled) < batch_size:
+            sampled = self.sampler.sample_single_chunks(chunks, batch_size)
+
+        if not sampled:
+            logger.warning(""No chunks were sampled."")
+            return []
+
+        sampled = sampled[:batch_size]
+
+        batch = self.generator.generate(
+            chunks=sampled,
+            num_question=len(sampled),
+            question_type="single_chunk"
+        )
+
+        
+    
+
+
+    def _generate_incremental(self, chunks, target, existing_questions):
+        starting_count = len(existing_questions)
+        valid_questions = list(existing_questions)
+
+        attempts = 0
+        since_checkpoint = 0
+        used_chunk_ids:set = set()
+
+        desired = max(1, int(target * self.config.over_generation_factor))
+        max_attempts = min(self.config.max_attempts, desired)
+
+        goal = self.config.target_questions if self._validate_inline else desired
+
+        type_queue = deque(_distribute(QUESTION_DISTRIBUTION, max_attempts))
+        self._rng.shuffle(type_queue)
+
+        logger.info(
+            "Generating %d questions (goal %d, budget %d attempts, inline=%s, mix %s)",
+            target, goal, max_attempts, self._validate_inline,
+            {k: f"{v:.0%}" for k, v in QUESTION_DISTRIBUTION.items()},
+        )
+
+        try:
+            while len(valid_questions) < goal and type_queue:
+                qtype = type_queue.popleft()
+                attempts += 1
+                self.metrics.total_attempted += 1
+
+                remaining = goal - len(valid_questions)
+                batch_size = min(self.config.batch_size, max(1, remaining))
+
+                logger.debug("Attempt %d: type=%s batch_size=%d", attempts, qtype, batch_size)
+
+                try:
+                    if qtype == "single_chunk":
+                        new_valid = self._generate_single_chunk_batch(chunks=chunks, batch_size=batch_size, used_chunk_ids=used_chunk_ids)
+                    else:
+                        new_valid = self._generate_multi_chunk_batch(chunks=chunks, batch_size=batch_size, qtype=qtype)
+                
+                except Exception as e:
+                    self.metrics.total_failed += 1
+                    logger.exception("Batch failed on attempt %d: %s", attempts, e)
+                    continue
+        
+        except KeyboardInterrupt:
+            logger.warning("interrupted; saving checkpoint before exit")
+            self._save_checkpoint(valid_questions)
+            raise
+
+        finally:
+            if self.config.enable_checkpointing and valid_questions:
+                self._sav
+
+    
+
     def build(self, chunks, resume_from_checkpoint:bool = True):
 
         logger.info("Starting dataset generation with config: %s", self.config)
@@ -124,11 +209,44 @@ class DatasetBuilder:
         if resume_from_checkpoint:
             try:
                 checkpoint = self.checkpoint_manager.load()
+            except Exception as e:
+                logger.warning("Could not load checkpoint: %s", e)
+                checkpoint = None
+
+            if checkpoint:
+                logger.info("Resuming from checkpoint with %d questions", len(checkpoint.questions))
+                raw_questions = list(checkpoint.questions)
+                self.metrics = checkpoint.metrics
+
+        remaining = self.config.target_questions - len(raw_questions)
+
+        if remaining > 0:
+            raw_questions.extend(self._generate_incremental(chunks=chunks, target=remaining, existing_questions=raw_questions))
+
+        self.save_jsonl(raw_questions, GENERATED_DIR / "raw_questions.jsonl")
+
+        after_exact = self.deduplicator.exact_duplicate(raw_questions)
+        self.metrics.total_exact_duplicates = len(raw_questions) - len(after_exact)
+
+        deduped = self.deduplicator
 
 
+
+    @staticmethod
+    def save_jsonl(questions: list[EvaluationQuestion], path:Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            for question in questions:
+                f.write(question.model_dump_json() + "\n")
     
 
+    def _save_checkpoint(self, questions: list[EvaluationQuestion]):
+        logger.info(
+            f"Saving checkpoint with "
+            f"{len(questions)} questions"
+        )
 
-
+        self.checkpoint_manager.save(questions=questions, metrics=self.metrics, config=asdict(self.config))
+        
 
     

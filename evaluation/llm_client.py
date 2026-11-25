@@ -7,10 +7,15 @@ import threading
 import time
 from typing import Callable, TypeVar
 
-from evaluation.config import LLM_REQUESTS_PER_MINUTE, LLM_RETRY_ATTEMPTS, LLM_RETRY_DELAY_SECONDS
+from evaluation.config import EMBEDDING_MODEL, LLM_REQUESTS_PER_MINUTE, LLM_RETRY_ATTEMPTS, LLM_RETRY_DELAY_SECONDS
+from evaluation.exceptions import LLMError
+from evaluation.schemas import AnswerJudgement, Critique, EvaluationBatch
 from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
 from langchain_core.language_models import BaseChatModel
+from langchain_core.exceptions import OutputParserException
+from dotenv import load_dotenv
+from sentence_transformers import SentenceTransformer
 
 from config.settings import LLMConfig, settings
 
@@ -27,6 +32,12 @@ except ImportError:
 T = TypeVar("T")
 
 logger = logging.getLogger(__name__)
+
+load_dotenv()
+
+@lru_cache(maxsize=1)
+def _get_embedding_model(name:str) -> SentenceTransformer:
+    return SentenceTransformer(name)
 
 
 def strip_thinking(text:str) -> str:
@@ -157,7 +168,21 @@ class LLMClient:
     def __init__(self):
         self.config = settings.llm
         self.client = LLMFactory.create(self.config)
+        self.embedding_client = _get_embedding_model(EMBEDDING_MODEL)
+
+        self.structured_client, self._gen_structured = self._try_structured_output(self.client, EvaluationBatch) 
+        self.structured_critic_client, self._crit_structured = self._try_structured_output(self.critic_client, Critique)
+
+        self.structured_judge_client, self._judge_structured = self._try_structured_output(self.critic_client, AnswerJudgement)
         self.rate_limiter = get_rate_limiter()
+
+
+    def _try_structured_output(self, client: BaseChatModel, schema: type[any]):
+        try:
+            return client.with_structured_output(schema), True
+        except Exception as e:
+            print(f"Structured output unavailable ({e}); using manual JSON parse.")
+            return client, False
 
 
     def _parse_dict(self, client: BaseChatModel, system_prompt:str, user_prompt:str):
@@ -168,8 +193,50 @@ class LLMClient:
 
         return parse_json_safety(response.content)
 
-    @retry_with_backoff(Exception=(Exception, OutputParserException))
+    @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def probe_json(self, system_prompt:str, user_prompt:str):
 
         self.rate_limiter.acquire()
         return self._parse_dict(self.critic_client, system_prompt, user_prompt)
+
+
+    @retry_with_backoff(exceptions=(Exception, OutputParserException))
+    def generate_questions(self, system_prompt: str, user_prompt: str):
+        self.rate_limiter.acquire()
+
+        if self._gen_structured:
+            try:
+                result = self.structured_client.invoke([
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ])
+                if result is None:
+                    return OutputParserException("structured output returned no parsed object")
+                return result
+            except Exception:
+                logger.debug("structured output failed; falling back to manual JSON")
+                return self._manual_parse(self.client, system_prompt, user_prompt, EvaluationBatch)
+
+        return self._manual_parse(self.client, system_prompt, user_prompt, EvaluationBatch)
+
+
+    
+
+
+    def embed(self, texts:list[str]) -> list[list[float]]:
+        if not texts:
+            return []
+
+        try:
+            embeddings = self.embedding_client.encode(
+                texts,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+                batch_size=32
+            )
+            return embeddings.tolist()
+        
+        except (RuntimeError, OSError, ValueError) as e:
+            raise LLMError(f"Embedding generation failed: {e}") from e
+
+    
