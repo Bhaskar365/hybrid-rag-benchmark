@@ -1,6 +1,10 @@
 
 import logging
 
+import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
+
+from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, MIN_QUALITY_SCORE, USE_BLIND_ANSWER_CHECK
 from evaluation.exceptions import ValidationError
 from evaluation.llm_client import LLMClient
 from evaluation.question_generator import _truncate
@@ -71,6 +75,23 @@ Return ONLY valid JSON:
 
 Be strict: answer true only if the chunk alone contains everything needed.
 """
+
+
+BLIND_ANSWER_SYSTEM_PROMPT = """
+Answer the question using ONLY the supplied source text.
+
+Return ONLY valid JSON:
+
+{"answer": "<your answer, one or two sentences>"}
+
+If the source text does not contain the answer, return:
+
+{"answer": "NOT_IN_CONTEXT"}
+
+Do not use outside knowledge. No markdown, no text outside the JSON.
+"""
+
+
 
 def build_validation_prompt(question, chunks) -> str:
    context = "\n\n".join(
@@ -152,8 +173,20 @@ class QuestionValidator:
                results.append((question, critique, False))
 
             critique = self.validate(question, source_chunks)
+            is_valid = self._is_valid(critique)
 
-            results.append((question, critique))
+            if is_valid and USE_BLIND_ANSWER_CHECK:
+               agreement, model_answer = self.blind_answer_agreement(question, source_chunks)
+
+               question.generation_metadata.setdefault("validation", {}).update({
+                  "blind_answer_agreement": agreement,
+                  "blind_answer": model_answer 
+               })
+
+               if agreement < ANSWER_AGREEMENT_THRESHOLD:
+                  is_valid = False
+
+            results.append((question, critique, is_valid))
 
          except Exception as e:
             critique = Critique(
@@ -170,3 +203,41 @@ class QuestionValidator:
 
       return results
 
+   @staticmethod
+   def _is_valid(critique: Critique, min_quality_score:float = MIN_QUALITY_SCORE) -> bool:
+      return (
+         critique.answerable
+         and critique.answer_supported
+         and critique.chunks_correct
+         and not critique.missing_information
+         and not critique.outside_knowledge
+         and critique.quality_score >= min_quality_score
+      )
+
+
+   def blind_answer_agreement(self, question, chunks) -> tuple[float, str]:
+      prompt = self.build_blind_prompt(question, chunks)
+
+      try:
+         answer = self.llm.answer_blind(BLIND_ANSWER_SYSTEM_PROMPT, prompt)
+      except Exception as error:
+         logger.warning("Blind answer failed - skipping check: %s", error)
+         return 1.0, ""
+
+      if not answer or answer.strip().upper() == "NOT_IN_CONTEXT":
+         return 0.0, answer or ""
+
+      vectors = np.array(self.llm.embed([answer, question.ground_truth_answer]))
+      return float(cosine_similarity(vectors[0:1], vectors[1:2])[0][0]), answer
+
+
+   @staticmethod
+   def build_blind_prompt(question, chunks) -> str:
+      context = "\n\n".join(
+         f"CHUNK ID: {c['chunk_id']}\nText:\n{_truncate(c['text'])}"
+         for c in chunks
+      )
+      return (
+         f"SOURCE TEXT:\n{context}\n\n"
+         f"QUESTION:\n{question.question}"
+      )

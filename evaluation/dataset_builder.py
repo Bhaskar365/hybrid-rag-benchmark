@@ -156,6 +156,12 @@ class DatasetBuilder:
 
         results = self.validator.validate_batch(questions, self._chunk_lookup)
 
+        valid: list[EvaluationQuestion] = []
+        reasons: Counter = Counter()
+        scores: Counter = Counter()
+
+        
+
 
     def _generate_incremental(self, chunks, target, existing_questions):
         starting_count = len(existing_questions)
