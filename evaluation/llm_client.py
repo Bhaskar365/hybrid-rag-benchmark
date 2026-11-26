@@ -3,6 +3,7 @@
 from functools import wraps
 import json
 import logging
+import re
 import threading
 import time
 from typing import Callable, TypeVar
@@ -35,9 +36,17 @@ logger = logging.getLogger(__name__)
 
 load_dotenv()
 
+_FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.S)
+
 @lru_cache(maxsize=1)
 def _get_embedding_model(name:str) -> SentenceTransformer:
     return SentenceTransformer(name)
+
+def extract_json_text(raw) -> str:
+    text = _content_to_text(raw)
+    if m:= _FENCE.search(text):
+        return m.group(1).strip()
+    return text.strip()    
 
 
 def strip_thinking(text:str) -> str:
@@ -176,6 +185,14 @@ class LLMClient:
         self.structured_judge_client, self._judge_structured = self._try_structured_output(self.critic_client, AnswerJudgement)
         self.rate_limiter = get_rate_limiter()
 
+        self.critic_client = LLMFactory.create(LLMConfig(
+            provider=self.config.provider,
+            api_key=self.config.api_key,
+            generation_model=self.config.critic_model,
+            temperature=self.config.temperature,
+            base_url=self.config.base_url
+        ))
+
 
     def _try_structured_output(self, client: BaseChatModel, schema: type[any]):
         try:
@@ -201,6 +218,32 @@ class LLMClient:
 
 
     @retry_with_backoff(exceptions=(Exception, OutputParserException))
+    def critique_question(self, system_prompt: str, user_prompt: str) -> Critique:
+        self.rate_limiter.acquire()
+
+        if self._crit_structured:
+            return self.structured_critic_client.invoke([
+                { "role": "system", "content": system_prompt },
+                { "role": "user", "content": user_prompt }
+            ])
+
+        response = self.critic_client.invoke([
+            { "role": "system", "content": system_prompt },
+            { "role": "user", "content": user_prompt }
+        ])
+
+        data = parse_json_safety(response.content)
+
+        critique_fields = {"answerable", "answer_supported", "quality_score", "reason"}
+        if not any(f in data for f in critique_fields):
+            inner = data.get("questions")
+            if isinstance(inner, list) and inner and isinstance(inner[0], dict):
+                data = inner[0]
+
+        return Critique.model_validate(data)
+
+
+    @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def generate_questions(self, system_prompt: str, user_prompt: str):
         self.rate_limiter.acquire()
 
@@ -220,7 +263,28 @@ class LLMClient:
         return self._manual_parse(self.client, system_prompt, user_prompt, EvaluationBatch)
 
 
-    
+    def _manual_parse(self, client: BaseChatModel, system_prompt: str, user_prompt: str, schema: type[any]):
+        enhanced = (
+            f"{system_prompt}\n\n"
+            "CRITICAL: Respond with ONLY a valid JSON object. "
+            "No markdown, no explanations.\n"
+            f"Schema: {schema.model_json_schema()}"
+        )
+
+        response = client.invoke(
+            [
+                { "role": "system", "content": enhanced },
+                { "role": "user", "content": user_prompt }
+            ]
+        )
+
+        content = extract_json_text(response.content)
+
+        try:
+            return schema.model_validate(parse_json_safety(response.content))
+        except json.JSONDecodeError as e:
+            raise ValueError(f"Failed to parse JSON: {e}\nContent: {content[:500]}")
+
 
 
     def embed(self, texts:list[str]) -> list[list[float]]:

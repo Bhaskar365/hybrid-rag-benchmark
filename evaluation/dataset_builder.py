@@ -124,7 +124,7 @@ class DatasetBuilder:
             sampled = self.sampler.sample_single_chunks(chunks, batch_size)
 
         if not sampled:
-            logger.warning(""No chunks were sampled."")
+            logger.warning("No chunks were sampled.")
             return []
 
         sampled = sampled[:batch_size]
@@ -135,8 +135,26 @@ class DatasetBuilder:
             question_type="single_chunk"
         )
 
-        
+        generated_questions = batch.questions
+        self.metrics.total_generated += len(generated_questions)
+
+        if not self._validate_inline:
+            return generated_questions
+
+        logger.debug(
+            f"Generated {len(generated_questions)} "
+            f"single-chunk questions"
+        )
+
+        valid = self._validate_batch(generated_questions)
     
+
+
+    def _validate_batch(self, questions: list[EvaluationQuestion]) -> list[EvaluationQuestion]:
+        if not questions:
+            return []
+
+        results = self.validator.validate_batch(questions, self._chunk_lookup)
 
 
     def _generate_incremental(self, chunks, target, existing_questions):

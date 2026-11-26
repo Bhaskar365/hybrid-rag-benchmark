@@ -1,8 +1,10 @@
 
 import logging
 
+from evaluation.exceptions import ValidationError
 from evaluation.llm_client import LLMClient
 from evaluation.question_generator import _truncate
+from evaluation.schemas import Critique, EvaluationQuestion
 
 
 logger = logging.getLogger(__name__)
@@ -70,6 +72,21 @@ Return ONLY valid JSON:
 Be strict: answer true only if the chunk alone contains everything needed.
 """
 
+def build_validation_prompt(question, chunks) -> str:
+   context = "\n\n".join(
+      f"CHUNK ID: {c['chunk_id']}\nTEXT:\n{c['text']}" for c in chunks
+   )
+   relevant_chunk_ids = [x.chunk_id for x in question.relevant_chunks]
+
+   return (
+      f"QUESTION:\n{question.question}\n\n"
+      f"GROUND TRUTH ANSWER:\n{question.ground_truth_answer}\n\n"
+      f"DECLARED RELEVANT CHUNKS:\n{relevant_chunk_ids}\n\n"
+      f"QUESTION TYPE: {question.question_type}\n\n"
+      f"SOURCE CONTEXT:\n{context}\n\n"
+      "Evaluate this benchmark question strictly"
+   )
+
 
 
 
@@ -77,6 +94,22 @@ class QuestionValidator:
    def __init__(self, llm: LLMClient|None=None):
       self.llm = llm or LLMClient()
       self.SYSTEM_PROMPT = SYSTEM_PROMPT
+
+
+   def validate(self, question: EvaluationQuestion, chunks: list[dict[str, any]]) -> Critique:      
+      prompt = self.build_validation_prompt(question, chunks)
+      
+      try:
+         critique = self.llm.critique_question(self.SYSTEM_PROMPT, prompt)
+         return critique
+      
+      except Exception as e:
+         raise ValidationError(f"Validation failed for question {question.question_id}: {e}")
+   
+
+   def build_validation_prompt(self, question, chunks) -> str:
+      return build_validation_prompt(question, chunks)
+
 
    def answerable_from_single_chunk(self, question, chunk: dict[str, any]) -> bool:
       prompt = (
@@ -91,6 +124,49 @@ class QuestionValidator:
          return False
       return bool(data.get("answerable"), False)
 
-   
-      
+
+   def validate_batch(self, 
+                      questions: list[EvaluationQuestion], 
+                      chunk_lookup: dict[str, dict[str, any]]) -> list[tuple[EvaluationQuestion, Critique, bool]]:
+      results = []
+
+      for question in questions:
+         try:
+            source_chunks = [
+               chunk_lookup[item.chunk_id]
+               for item in question.relevant_chunks
+               if item.chunk_id in chunk_lookup
+            ]
+
+            if not source_chunks:
+               critique = Critique(
+                  answerable=False,
+                  answer_supported=False,
+                  chunks_correct=False,
+                  missing_information=True,
+                  outside_knowledge=False,
+                  quality_score=0.0,
+                  reason="No valid source chunks found",
+               )
+
+               results.append((question, critique, False))
+
+            critique = self.validate(question, source_chunks)
+
+            results.append((question, critique))
+
+         except Exception as e:
+            critique = Critique(
+                    answerable=False,
+                    answer_supported=False,
+                    chunks_correct=False,
+                    missing_information=False,
+                    outside_knowledge=False,
+                    quality_score=0.0,
+                    reason=f"Validation error: {str(e)}",
+                )
+            results.append((question, critique, False))
+            logger.warning("Validation error on %s: %s", question.question_id, e)
+
+      return results
 

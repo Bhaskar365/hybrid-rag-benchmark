@@ -1,8 +1,12 @@
 
+import logging
+
 from evaluation.exceptions import GenerationError
 from evaluation.llm_client import LLMClient
-from evaluation.schemas import EvaluationBatch
+from evaluation.schemas import EvaluationBatch, GenerationStatus
 
+
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """
 You are generating a benchmark dataset for evaluating
@@ -163,6 +167,19 @@ class QuestionGenerator:
         prompt = build_prompt(chunks=chunks, num_questions=num_questions, question_type=question_type)
 
         try:
-            batch = self.llm.generate_questions()
+            batch = self.llm.generate_questions(SYSTEM_PROMPT, prompt)
+            for question in batch.questions:
+                if question.question_type != question_type:
+                    logger.warning(
+                        "model returned type=%s, requested=%s; keeping requested",
+                        question.question_type, question_type
+                    )
+                question.question_type = question_type
+                question.generation_metadata["requested_type"] = question_type
+                question.status = GenerationStatus.GENERATED
+            return batch
+
+        except Exception as e:
+            raise GenerationError(f"Failed to generate questions: {e}") from e
 
     
