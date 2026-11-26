@@ -10,7 +10,7 @@ from typing import Callable, TypeVar
 
 from evaluation.config import EMBEDDING_MODEL, LLM_REQUESTS_PER_MINUTE, LLM_RETRY_ATTEMPTS, LLM_RETRY_DELAY_SECONDS
 from evaluation.exceptions import LLMError
-from evaluation.schemas import AnswerJudgement, Critique, EvaluationBatch
+from evaluation.schemas import AnswerJudgement, BlindAnswer, Critique, EvaluationBatch
 from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
 from langchain_core.language_models import BaseChatModel
@@ -261,6 +261,16 @@ class LLMClient:
                 return self._manual_parse(self.client, system_prompt, user_prompt, EvaluationBatch)
 
         return self._manual_parse(self.client, system_prompt, user_prompt, EvaluationBatch)
+
+
+    @retry_with_backoff(exceptions=(Exception, OutputParserException))
+    def answer_blind(self, system_prompt: str, user_prompt: str) -> str:
+        """Critic answers from the chunks alone, without seeing the proposed ground truth."""
+        self.rate_limiter.acquire()
+        data = self._parse_dict(self.critic_client, system_prompt, user_prompt)
+        if isinstance(data.get['questions'], list) and data['questions']:
+            data = data['questions'][0]
+        return BlindAnswer.model_validate(data).answer
 
 
     def _manual_parse(self, client: BaseChatModel, system_prompt: str, user_prompt: str, schema: type[any]):

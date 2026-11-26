@@ -159,3 +159,6 @@ class AnswerJudgement(BaseModel):
                             "JUDGE_SYSTEM specifies a 0-1 scale.")
         return v
 
+
+class BlindAnswer(BaseModel):
+    answer: str = ""
