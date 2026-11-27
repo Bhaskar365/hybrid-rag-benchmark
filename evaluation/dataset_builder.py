@@ -9,12 +9,12 @@ from typing import Callable
 
 from evaluation.checkpoint_manager import CheckpointManager
 from evaluation.chunk_sampler import ChunkSampler
-from evaluation.config import GENERATED_DIR, QUESTION_DISTRIBUTION, GenerationConfig
+from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, GENERATED_DIR, QUESTION_DISTRIBUTION, GenerationConfig
 from evaluation.deduplicator import QuestionDuplicator
 from evaluation.llm_client import LLMClient
 from evaluation.question_generator import QuestionGenerator
 from evaluation.question_validator import QuestionValidator
-from evaluation.schemas import EvaluationQuestion, GenerationMetrics
+from evaluation.schemas import EvaluationQuestion, GenerationMetrics, GenerationStatus
 
 logger = logging.getLogger(__name__)
 
@@ -160,8 +160,63 @@ class DatasetBuilder:
         reasons: Counter = Counter()
         scores: Counter = Counter()
 
-        
+        for question, critique, is_valid in results:
+            scores[f"{critique.quality_score:.2f}"] += 1
 
+            if is_valid:
+                question.status = GenerationStatus.GENERATED
+                valid.append(question)
+                self.metrics.total_valid += 1
+                continue
+
+            question.status = GenerationStatus.REJECTED
+            self.metrics.total_rejected += 1
+
+            validation_meta = question.generation_metadata.get("validation", {})
+            agreement = validation_meta.get("blind_answer_agreement")
+
+            if(agreement is not None and agreement < ANSWER_AGREEMENT_THRESHOLD and self.validator._is_valid(critique)):
+                self.metrics.total_blind_answer_rejected += 1
+                reasons["blind_answer_disagreement"] += 1
+                logger.info(
+                        "Rejected %s on blind-answer disagreement (%.2f < %.2f): %r",
+                        question.question_id, agreement, ANSWER_AGREEMENT_THRESHOLD,
+                        validation_meta.get("blind_answer", "")[:120],
+                    )
+                continue
+
+            for tag in self.validator.failure_tags(critique):
+                reasons[tag] += 1
+
+            logger.info(
+                    "Rejected %s (score=%.2f): %s",
+                    question.question_id, critique.quality_score, critique.reason,
+                )
+
+        for tag, count in reasons.items():
+            self.metrics.rejection_reasons[tag] = (
+                self.metrics.rejection_reasons.get(tag, 0) + count
+            )
+
+        for bucket, count in scores.items():
+            self.metrics.score_histogram[bucket] = (
+                self.metrics.score_histogram.get(bucket, 0) + count
+            )
+
+        logger.info("Rejection reasons this batch: %s", dict(reasons))
+
+
+        if scores:
+            top_score, top_count = scores.most_common(1)[0]
+            if top_count / sum(scores.values()) > 0.60:
+                logger.error(
+                    "%d/%d critiques returned quality_score=%s. The critic is "
+                    "emitting a constant, not evaluating. Treat the pass rate "
+                    "as invalid.",
+                    top_count, sum(scores.values()), top_score
+                )
+
+        return valid
 
     def _generate_incremental(self, chunks, target, existing_questions):
         starting_count = len(existing_questions)

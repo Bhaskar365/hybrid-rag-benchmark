@@ -242,5 +242,21 @@ class QuestionValidator:
          f"QUESTION:\n{question.question}"
       )
 
+   @staticmethod
+   def failure_tags(critique: Critique) -> list[str]:
+      tags:list[str] = []
 
+      if not critique.answerable:
+            tags.append("not_answerable")
+      if not critique.answer_supported:
+            tags.append("answer_unsupported")
+      if not critique.chunks_correct:
+            tags.append("chunks_incorrect")
+      if critique.missing_information:
+            tags.append("missing_information")
+      if critique.outside_knowledge:
+            tags.append("outside_knowledge")
+      if critique.quality_score < MIN_QUALITY_SCORE:
+            tags.append("low_quality_score")
+      return tags
    
