@@ -12,6 +12,7 @@ from evaluation.chunk_sampler import ChunkSampler
 from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, GENERATED_DIR, QUESTION_DISTRIBUTION, GenerationConfig
 from evaluation.deduplicator import QuestionDuplicator
 from evaluation.llm_client import LLMClient
+from evaluation.prefilter import prefilter_reason
 from evaluation.question_generator import QuestionGenerator
 from evaluation.question_validator import QuestionValidator
 from evaluation.schemas import EvaluationQuestion, GenerationMetrics, GenerationStatus
@@ -129,11 +130,7 @@ class DatasetBuilder:
 
         sampled = sampled[:batch_size]
 
-        batch = self.generator.generate(
-            chunks=sampled,
-            num_question=len(sampled),
-            question_type="single_chunk"
-        )
+        batch = self.generator.generate(chunks=sampled, num_question=len(sampled), question_type="single_chunk")
 
         generated_questions = batch.questions
         self.metrics.total_generated += len(generated_questions)
@@ -147,7 +144,15 @@ class DatasetBuilder:
         )
 
         valid = self._validate_batch(generated_questions)
-    
+
+        for question in valid:
+            for relevant_chunk in (
+                question.relevant_chunks
+            ):
+                if hasattr(relevant_chunk, "chunk_id"):
+                    used_chunk_ids.add(relevant_chunk.chunk_id)
+
+        return valid
 
 
     def _validate_batch(self, questions: list[EvaluationQuestion]) -> list[EvaluationQuestion]:
@@ -205,7 +210,6 @@ class DatasetBuilder:
 
         logger.info("Rejection reasons this batch: %s", dict(reasons))
 
-
         if scores:
             top_score, top_count = scores.most_common(1)[0]
             if top_count / sum(scores.values()) > 0.60:
@@ -219,6 +223,7 @@ class DatasetBuilder:
         return valid
 
     def _generate_incremental(self, chunks, target, existing_questions):
+        
         starting_count = len(existing_questions)
         valid_questions = list(existing_questions)
 
@@ -256,7 +261,24 @@ class DatasetBuilder:
                         new_valid = self._generate_single_chunk_batch(chunks=chunks, batch_size=batch_size, used_chunk_ids=used_chunk_ids)
                     else:
                         new_valid = self._generate_multi_chunk_batch(chunks=chunks, batch_size=batch_size, qtype=qtype)
-                
+
+                    if new_valid:
+                        valid_questions.extend(new_valid)
+                        since_checkpoint += len(new_valid)
+                        for q in new_valid:
+                            self._accepted_counts[q.question_type] += 1
+
+                    if (self.config.enable_checkpointing and since_checkpoint >= self.config.checkpoint_interval):
+                        self._save_checkpoint(valid_questions)
+                        since_checkpoint = 0
+
+                    self.progress.notify(
+                        valid_count=len(valid_questions),
+                        target=goal,
+                        attempts=attempts,
+                        success_rate=len(valid_questions) / max(1, attempts)
+                    )
+
                 except Exception as e:
                     self.metrics.total_failed += 1
                     logger.exception("Batch failed on attempt %d: %s", attempts, e)
@@ -269,9 +291,18 @@ class DatasetBuilder:
 
         finally:
             if self.config.enable_checkpointing and valid_questions:
-                self._sav
+                self._save_checkpoint(valid_questions)
 
-    
+        if not type_queue and len(valid_questions) < goal:
+            logger.warning(
+                "Attempt budget exhausted (%d) with %d/%d. Raise "
+                "OVER_GENERATION_FACTOR or check the rejection reasons.",
+                max_attempts, len(valid_questions), goal,
+            )
+
+        logger.info("Achieved type mix: %s", dict(Counter(q.question_type for q in valid_questions)))
+        return valid_questions[starting_count:]
+
 
     def build(self, chunks, resume_from_checkpoint:bool = True):
 
@@ -307,8 +338,21 @@ class DatasetBuilder:
         after_exact = self.deduplicator.exact_duplicate(raw_questions)
         self.metrics.total_exact_duplicates = len(raw_questions) - len(after_exact)
 
-        deduped = self.deduplicator
+        deduped = self.deduplicator.semantic_deduplicate(after_exact)
+        self.metrics.total_semantic_duplicates = len(after_exact) - len(deduped)
 
+        logger.info(
+            "Dedup: %d -> %d (exact %d, semantic %d @ threshold %.2f)",
+            len(raw_questions), len(deduped),
+            self.metrics.total_exact_duplicates,
+            self.metrics.total_semantic_duplicates,
+            self.config.semantic_duplicate_threshold,
+        )
+
+        filtered = self.prefilter(deduped, self._chunk_lookup)
+        self.save_jsonl(filtered, GENERATED_DIR / "prefiltered_questions.jsonl")
+
+        self.metrics.calibration_rejection_rate = calibrate_critic()
 
 
     @staticmethod
@@ -328,4 +372,26 @@ class DatasetBuilder:
         self.checkpoint_manager.save(questions=questions, metrics=self.metrics, config=asdict(self.config))
         
 
-    
+    def prefilter(self, questions, chunk_lookup):
+        survivors, reasons = [], Counter()
+        for question in questions:
+            tag = prefilter_reason(question, chunk_lookup)
+            if tag is None:
+                survivors.append(question)
+                continue
+
+            question.status = GenerationStatus.REJECTED
+            question.generation_metadata['prefilter_rejection'] = tag
+            reasons[f"prefilter_{tag}"] += 1
+            self.metrics.rejection_reasons += 1
+            self.metrics.total_prefilter_rejected += 1
+
+        self._prefilter_reasons.update(reasons)
+
+        logger.info(
+            "Pre-filter: %d -> %d (%d rejected at zero LLM cost) %s",
+            len(questions), len(survivors), len(questions) - len(survivors),
+            dict(reasons),
+        )
+
+        return survivors

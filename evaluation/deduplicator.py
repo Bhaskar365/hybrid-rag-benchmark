@@ -5,6 +5,8 @@ import logging
 import random
 import re
 from typing import Set
+import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
 
 from evaluation.llm_client import LLMClient
 from evaluation.schemas import EvaluationQuestion
@@ -48,6 +50,7 @@ class QuestionDuplicator:
 
 
     def semantic_deduplicate(self, questions: list[EvaluationQuestion], batch_size:int=100) -> list[EvaluationQuestion]:
+        """Remove semantically similar questions."""
         if len(questions) <= 1:
             return questions
 
@@ -58,5 +61,33 @@ class QuestionDuplicator:
 
         for i in range(0, len(texts), batch_size):
             batch = texts[i: i + batch_size]
-            embeddings = self.llm
+            embeddings = self.llm.embed(batch)
+            all_embeddings.extend(embeddings)
+
+        embeddings = np.array(all_embeddings)
+
+        kept_indices=[]
+        for i in range(len(questions)):
+            if not kept_indices:
+                kept_indices.append(i)
+                continue
+
+            current = embeddings[i:i+1]
+            previous = embeddings[kept_indices]
+            similarities = cosine_similarity(current, previous)[0]
+
+            if max(similarities) < self.semantic_threshold:
+                kept_indices.append(i)
+
+        result = [questions[i] for i in kept_indices]
+        removed = len(questions) - len(result)
+
+        if removed > 0:
+            logger.info(f"Removed {removed} semantic duplicates")
+
+        return result
+
+    
+
+
 

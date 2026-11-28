@@ -259,4 +259,4 @@ class QuestionValidator:
       if critique.quality_score < MIN_QUALITY_SCORE:
             tags.append("low_quality_score")
       return tags
-   
+

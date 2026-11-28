@@ -40,7 +40,6 @@ class ChunkSampler:
 
 
     def sample_single_chunks(self, chunks: list[dict[str, any]], n:int, exclude_ids: set|None = None) -> list[dict[str, any]]:
-
         chunks = self._usable(chunks)
 
         if not chunks:
@@ -48,7 +47,6 @@ class ChunkSampler:
             return []    
 
         exclude_ids = exclude_ids or set()
-
         available = [c for c in chunks if c.get("chunk_id") and c["chunk_id"] not in exclude_ids]
 
         if len(available) < n:
