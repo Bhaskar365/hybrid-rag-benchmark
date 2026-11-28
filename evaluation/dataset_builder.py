@@ -223,7 +223,6 @@ class DatasetBuilder:
         return valid
 
     def _generate_incremental(self, chunks, target, existing_questions):
-        
         starting_count = len(existing_questions)
         valid_questions = list(existing_questions)
 
@@ -307,13 +306,11 @@ class DatasetBuilder:
     def build(self, chunks, resume_from_checkpoint:bool = True):
 
         logger.info("Starting dataset generation with config: %s", self.config)
-
         self._chunk_lookup = {
             c["chunk_id"]: c for c in chunks if "chunk_id" in c
         }
 
         logger.info("Chunk lookup contains %d chunks", len(self._chunk_lookup))
-
         raw_questions: list[EvaluationQuestion] = []
 
         if resume_from_checkpoint:
@@ -322,7 +319,6 @@ class DatasetBuilder:
             except Exception as e:
                 logger.warning("Could not load checkpoint: %s", e)
                 checkpoint = None
-
             if checkpoint:
                 logger.info("Resuming from checkpoint with %d questions", len(checkpoint.questions))
                 raw_questions = list(checkpoint.questions)
