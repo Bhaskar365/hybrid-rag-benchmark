@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 from typing import Callable
 
+from evaluation.calibration import calibrate_critic
 from evaluation.checkpoint_manager import CheckpointManager
 from evaluation.chunk_sampler import ChunkSampler
 from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, GENERATED_DIR, QUESTION_DISTRIBUTION, GenerationConfig
@@ -348,7 +349,15 @@ class DatasetBuilder:
         filtered = self.prefilter(deduped, self._chunk_lookup)
         self.save_jsonl(filtered, GENERATED_DIR / "prefiltered_questions.jsonl")
 
-        self.metrics.calibration_rejection_rate = calibrate_critic()
+        self.metrics.calibration_rejection_rate = calibrate_critic(
+            self.validator,
+            filtered,
+            chunks,
+            rng=self._rng,
+            abort_on_failure=True
+        )
+
+        
 
 
     @staticmethod
