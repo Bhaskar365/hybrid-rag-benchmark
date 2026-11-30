@@ -6,17 +6,18 @@ import math
 from pathlib import Path
 import random
 from typing import Callable
+from uuid import uuid4
 
 from evaluation.calibration import calibrate_critic
 from evaluation.checkpoint_manager import CheckpointManager
 from evaluation.chunk_sampler import ChunkSampler
-from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, GENERATED_DIR, QUESTION_DISTRIBUTION, GenerationConfig
+from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, GENERATED_DIR, QUESTION_DISTRIBUTION, TEST_FRACTION, GenerationConfig
 from evaluation.deduplicator import QuestionDuplicator
 from evaluation.llm_client import LLMClient
 from evaluation.prefilter import prefilter_reason
 from evaluation.question_generator import QuestionGenerator
 from evaluation.question_validator import QuestionValidator
-from evaluation.schemas import EvaluationQuestion, GenerationMetrics, GenerationStatus
+from evaluation.schemas import EvaluationQuestion, GenerationMetrics, GenerationStatus, RelevantChunk
 
 logger = logging.getLogger(__name__)
 
@@ -161,7 +162,6 @@ class DatasetBuilder:
             return []
 
         results = self.validator.validate_batch(questions, self._chunk_lookup)
-
         valid: list[EvaluationQuestion] = []
         reasons: Counter = Counter()
         scores: Counter = Counter()
@@ -304,6 +304,35 @@ class DatasetBuilder:
         return valid_questions[starting_count:]
 
 
+    def validate(self, questions, chunk_lookup) -> list[EvaluationQuestion]:
+        if not questions:
+            return []
+
+        self._chunk_lookup = chunk_lookup or self._chunk_lookup
+        valid: list[EvaluationQuestion] = []
+        batch_size = max(1, self.config.batch_size)
+        total_batches = (len(questions) + batch_size-1) // batch_size
+
+        logger.info("Validating %d questions in %d batches of %d", len(questions), total_batches, batch_size)
+
+        for index in range(0, len(questions), batch_size):
+            batch = questions[index: index + batch_size]
+            batch_number = index // batch_size + 1
+
+            try:
+                valid.extend(self._validate_batch(batch))
+            except Exception as error:
+                self.metrics.total_failed += len(batch)
+                logger.exception("Validation batch %d/%d failed: %s", batch_number, total_batches, error)
+                continue
+
+            logger.info("Validation batch %d/%d done - %d valid so far", batch_number, total_batches, len(valid))
+        
+        logger.info("Validation accepted %d/%d (%.1f%%)", len(valid), len(questions), 100.0 * len(valid) / max(1, len(questions)))
+
+        return valid
+
+
     def build(self, chunks, resume_from_checkpoint:bool = True):
 
         logger.info("Starting dataset generation with config: %s", self.config)
@@ -357,7 +386,29 @@ class DatasetBuilder:
             abort_on_failure=True
         )
 
-        
+        filtered = self.verify_multi_source(filtered, self._chunk_lookup)
+
+        if self._validate_inline:
+            logger.info("validate_inline=True - skipping the batched critique pass")
+            valid_questions = filtered
+        else:
+            valid_questions = self.validate(filtered, self._chunk_lookup)
+
+        self.save_jsonl(valid_questions, GENERATED_DIR / "validated_questions.jsonl")
+
+        if len(valid_questions) < self.config.target_questions:
+            logger.warning("Only %d of %d target questions survived the gates", len(valid_questions), self.config.target_questions)
+
+        valid_questions = valid_questions[:self.config.target_questions]
+        n_unans = int(len(valid_questions) * UNANSWERABLE_FRACTION)
+
+        if n_unans:
+            unans = self._build_answerable_slice(valid_questions, chunks, n_unans)
+            valid_questions.extend(unans)
+            logger.info("Added %d synthetic unanswerable questions", len(unans))
+
+        dev_set, test_set = self.split(valid_questions)
+
 
 
     @staticmethod
@@ -367,6 +418,9 @@ class DatasetBuilder:
             for question in questions:
                 f.write(question.model_dump_json() + "\n")
     
+
+    def split(self, questions):
+        return stratified_split(questions, TEST_FRACTION, self._rng)
 
     def _save_checkpoint(self, questions: list[EvaluationQuestion]):
         logger.info(
@@ -400,3 +454,25 @@ class DatasetBuilder:
         )
 
         return survivors
+
+
+    def _build_answerable_slice(self, questions, chunks, n):
+        """Questions whose declared chunks genuinely do not contain the answer.
+        Reuses the negative-control construction: take a validated question and
+        swap in an unrelated chunk as the declared source. The question stays
+        well-formed; only the grounding is removed.
+        """
+        out = []
+        for q in self._rng.sample(questions, min(n, len(questions))):
+            declared = { c.chunk_id for c in q.relevant_chunks }
+            candidates = [ c for c in chunks if c['chunk_id'] not in declared ]
+            if not candidates:
+                continue
+            unrelated = self._rng.choice(candidates)
+            clone = q.model_copy(deep=True)
+            clone.question_id = str(uuid4())
+            clone.relevant_chunks = [RelevantChunk(chunk_id=unrelated['chunk_id'])]
+            clone.answerable_from_context = False
+            clone.generation_metadata['synthetic_unanswerable'] = True
+            out.append(clone)
+        return out
