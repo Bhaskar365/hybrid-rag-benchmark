@@ -117,7 +117,8 @@ class QuestionValidator:
       self.SYSTEM_PROMPT = SYSTEM_PROMPT
 
 
-   def validate(self, question: EvaluationQuestion, chunks: list[dict[str, any]]) -> Critique:      
+   def validate(self, question: EvaluationQuestion, chunks: list[dict[str, any]]) -> Critique:   
+      """Validate a single question."""   
       prompt = self.build_validation_prompt(question, chunks)
       
       try:

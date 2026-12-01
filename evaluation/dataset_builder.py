@@ -1,6 +1,8 @@
 
 from collections import Counter, defaultdict, deque
 from dataclasses import asdict
+import datetime
+import json
 import logging
 import math
 from pathlib import Path
@@ -8,16 +10,18 @@ import random
 from typing import Callable
 from uuid import uuid4
 
+from config import settings
 from evaluation.calibration import calibrate_critic
 from evaluation.checkpoint_manager import CheckpointManager
 from evaluation.chunk_sampler import ChunkSampler
-from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, GENERATED_DIR, QUESTION_DISTRIBUTION, TEST_FRACTION, GenerationConfig
+from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, DEV_PATH, FINAL_DIR, GENERATED_DIR, QUESTION_DISTRIBUTION, TEST_FRACTION, TEST_PATH, GenerationConfig
 from evaluation.deduplicator import QuestionDuplicator
 from evaluation.llm_client import LLMClient
 from evaluation.prefilter import prefilter_reason
 from evaluation.question_generator import QuestionGenerator
 from evaluation.question_validator import QuestionValidator
 from evaluation.schemas import EvaluationQuestion, GenerationMetrics, GenerationStatus, RelevantChunk
+from evaluation.splitter import stratified_split
 
 logger = logging.getLogger(__name__)
 
@@ -408,7 +412,11 @@ class DatasetBuilder:
             logger.info("Added %d synthetic unanswerable questions", len(unans))
 
         dev_set, test_set = self.split(valid_questions)
-
+        self.metrics.end_time = datetime.now(datetime.timezone.utc)
+        self.metrics.prefilter_reasons = dict(self._prefilter_reasons)
+        self._save_datasets(dev_set, test_set)
+        self._log_final_metrics()
+        return dev_set, test_set
 
 
     @staticmethod
@@ -476,3 +484,91 @@ class DatasetBuilder:
             clone.generation_metadata['synthetic_unanswerable'] = True
             out.append(clone)
         return out
+
+
+    def _save_datasets(self, dev_set: list[EvaluationQuestion], test_set: list[EvaluationQuestion]):
+        """Save final datasets and metadata."""
+        FINAL_DIR.mkdir(parents=True, exist_ok=True)
+        self.save_jsonl(dev_set, DEV_PATH) 
+        self.save_jsonl(test_set, TEST_PATH)
+
+        metadata = {
+            "dev_size": len(dev_set),
+            "test_size": len(test_set),
+            "total": len(dev_set) + len(test_set),
+            "seed": self._seed,
+            "generation_model": settings.LLMConfig.generation_model,
+            "critic_model": settings.LLMConfig.critic_model,
+            "metrics": self.metrics.model_dump(),
+            "config": asdict(self.config),
+            "achieved_distribution": dict(self._accepted_counts),
+            "corpus_chunks": len(self._chunk_lookup)
+        }
+
+        with open(FINAL_DIR / "metadata.json", "w", encoding="utf-8") as f:
+            json.dump(metadata, f, indent=2, default=str)
+
+        logger.info(f"Saved datasets to {FINAL_DIR}")
+
+
+    def _log_final_metrics(self):
+        """Log final generation statistics."""
+
+        logger.info("=" * 50)
+        logger.info("GENERATION COMPLETE")
+        logger.info("=" * 50)
+
+        logger.info(
+            f"Total attempted: "
+            f"{self.metrics.total_attempted}"
+        )
+
+        logger.info(
+            f"Total generated: "
+            f"{self.metrics.total_generated}"
+        )
+
+        logger.info(
+            f"Total valid: "
+            f"{self.metrics.total_valid}"
+        )
+
+        logger.info(
+            f"Total rejected: "
+            f"{self.metrics.total_rejected}"
+        )
+
+        logger.info(
+            f"Total failed: "
+            f"{self.metrics.total_failed}"
+        )
+
+        logger.info(
+            f"Success rate: "
+            f"{self.metrics.success_rate:.2%}"
+        )
+
+        logger.info(
+            f"Duration: "
+            f"{self.metrics.duration_seconds:.2f}s"
+        )
+
+        total = max(1, sum(self._accepted_counts.values()))
+
+        
+        logger.info("Target mix:   %s",
+                    {k: f"{v:.0%}" for k, v in QUESTION_DISTRIBUTION.items()})
+        
+        logger.info("Achieved mix: %s",
+                    {k: f"{c/total:.0%}"
+                     for k, c in sorted(self._accepted_counts.items())})
+
+        logger.info("Pre-filter rejections: %s", dict(self._prefilter_reasons))
+        logger.info("Blind-answer rejections: %d", self.metrics.total_blind_answer_rejected)
+        logger.info("Multi-source demotions: %d", self.metrics.total_multi_source_demoted)
+
+        if self.metrics.calibration_rejection_rate is not None:
+            logger.info("Critic calibration rejection rate: %.1f%%", 100.0 * self.metrics.calibration_rejection_rate)
+
+        logger.info("=" * 50)
+
