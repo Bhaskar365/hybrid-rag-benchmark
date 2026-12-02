@@ -33,6 +33,12 @@ def parse_args():
     )
 
     parser.add_argument(
+        "--resume", "-r",
+        action="store_true",
+        help="Resume from latest checkpoint"
+    )
+
+    parser.add_argument(
         "--no-checkpoint",
         action="store_true",
         help="Disable checkpointing"
@@ -54,8 +60,9 @@ def parse_args():
     return parser.parse_args()
 
 def main():
+
     args = parse_args()
-    setup_logging(args.verbse)
+    setup_logging(args.verbose)
 
     logger = logging.getLogger(__name__)
     logger.info(f"Loading chunks from {args.chunks}...")

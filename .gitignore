@@ -21,6 +21,7 @@ D:\RAG\.rag_venv
 vector_db/
 logs/
 reports/
+data
 data/chunks.jsonl
 data/evaluation/generated/
 data/evaluation/results/

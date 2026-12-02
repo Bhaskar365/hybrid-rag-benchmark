@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Literal
+from typing import Any, Literal
 import uuid
 from pydantic import BaseModel, Field, field_validator
 
@@ -44,7 +44,7 @@ class EvaluationQuestion(BaseModel):
     relevant_chunks: list[RelevantChunk]
     paper_ids: list[str]
     answerable_from_context: bool = True
-    generation_metadata: dict[str, any] = Field(default_factory=dict)
+    generation_metadata: dict[str, Any] = Field(default_factory=dict)
     created_at:datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     status: GenerationStatus = GenerationStatus.PENDING
 
@@ -135,7 +135,7 @@ class GenerationMetrics(BaseModel):
 class Checkpoint(BaseModel):
     questions: list[EvaluationQuestion]
     metrics: GenerationMetrics
-    config: dict[str, any]
+    config: dict[str, Any]
     timestamp: datetime = Field(default_factory=_utcnow)
 
 

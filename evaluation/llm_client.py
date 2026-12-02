@@ -95,13 +95,6 @@ def parse_json_safety(text:str) -> dict:
     return data
 
 
-
-@lru_cache(max_size=1)
-def get_rate_limiter() -> RateLimiter:
-
-    return RateLimiter(LLM_REQUESTS_PER_MINUTE)
-
-
 def retry_with_backoff(max_attempts: int = LLM_RETRY_ATTEMPTS, 
                        base_delay: int = LLM_RETRY_DELAY_SECONDS, 
                        exceptions: tuple = (Exception,),) -> Callable:
@@ -142,6 +135,12 @@ class RateLimiter:
                 if wait > 0:
                     time.sleep(wait)
             self._last = time.monotonic()
+
+
+
+@lru_cache(maxsize=1)
+def get_rate_limiter() -> RateLimiter:
+    return RateLimiter(LLM_REQUESTS_PER_MINUTE)
 
 
 class LLMFactory:
@@ -193,6 +192,14 @@ class LLMClient:
         self.config = settings.llm
         self.client = LLMFactory.create(self.config)
         self.embedding_client = _get_embedding_model(EMBEDDING_MODEL)
+
+        self.critic_client = LLMFactory.create(LLMConfig(
+            provider=self.config.provider,
+            api_key=self.config.api_key,
+            generation_model=self.config.critic_model,
+            temperature=self.config.temperature,
+            base_url=self.config.base_url
+        ))
 
         self.structured_client, self._gen_structured = self._try_structured_output(self.client, EvaluationBatch) 
         self.structured_critic_client, self._crit_structured = self._try_structured_output(self.critic_client, Critique)

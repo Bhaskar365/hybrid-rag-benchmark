@@ -1,7 +1,7 @@
 
 from collections import Counter, defaultdict, deque
 from dataclasses import asdict
-import datetime
+from datetime import datetime, timezone
 import json
 import logging
 import math
@@ -412,7 +412,7 @@ class DatasetBuilder:
             logger.info("Added %d synthetic unanswerable questions", len(unans))
 
         dev_set, test_set = self.split(valid_questions)
-        self.metrics.end_time = datetime.now(datetime.timezone.utc)
+        self.metrics.end_time = datetime.now(timezone.utc)
         self.metrics.prefilter_reasons = dict(self._prefilter_reasons)
         self._save_datasets(dev_set, test_set)
         self._log_final_metrics()
