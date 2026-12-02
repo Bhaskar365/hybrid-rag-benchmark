@@ -7,17 +7,15 @@ from retrieval.rag import ask
 SESSION_ID = "cli-session"
 
 def query(question):
-
     answer_text = ""
     citations= []
     sources_out = []
 
     for event in ask(question, session_id=SESSION_ID):
-
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
         if event["type"] == "answer":
-            answer_text += event["answer"]
+            answer_text += event["content"]
             print(event["content"], end="", flush=True)
 
         elif event["type"] == "sources":

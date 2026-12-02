@@ -81,7 +81,7 @@ def load_vectorstore():
             f"No Chroma index at {DB_PATH}. Run: python -m ingestion.ingest"
         )
     db = Chroma(persist_directory=str(DB_PATH), embedding_function=get_embedding())
-    if db.collection.count() == 0:
+    if db._collection.count() == 0:
         raise RuntimeError(f"Chroma index at {DB_PATH} is empty.")
     return db
 
