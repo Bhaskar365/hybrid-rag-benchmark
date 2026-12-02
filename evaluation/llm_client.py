@@ -50,6 +50,8 @@ def extract_json_text(raw) -> str:
 
 
 def strip_thinking(text:str) -> str:
+    """Remove <think>...</think> blocks that reasoning checkpoints emit."""
+    
     if "</think>" in text:
         text = text.rsplit("</think>", 1)[1]
     elif "<think>" in text:
@@ -58,6 +60,8 @@ def strip_thinking(text:str) -> str:
 
 
 def _content_to_text(content) -> str:
+    """langchain-core may return a str or a list of content blocks."""
+
     if isinstance(content, str):
         return content
     if isinstance(content, list):
@@ -68,6 +72,8 @@ def _content_to_text(content) -> str:
 
 
 def parse_json_safety(text:str) -> dict:
+    """Parse model output into a dict, tolerating common LLM JSON mistakes."""
+
     text = strip_thinking(_content_to_text(text))
     
     if not text or not text.strip():
@@ -139,9 +145,12 @@ class RateLimiter:
 
 
 class LLMFactory:
+    """Factory for creating LLM clients based on configuration."""
 
     @staticmethod
     def create(config: LLMConfig|None=None) -> BaseChatModel:
+        """Create LLM client based on settings."""
+
         config = config or settings.llm
         if config.provider == "openrouter":
             return LLMFactory._create_openrouter_client(config)
@@ -151,6 +160,8 @@ class LLMFactory:
 
     @staticmethod
     def _create_openrouter_client(config: LLMConfig) -> ChatOpenAI:
+        """Create OpenRouter client (OpenAI-compatible)."""
+
         if not config.api_key:
             raise ValueError("OpenRouter API key required")
 
@@ -164,6 +175,8 @@ class LLMFactory:
     
     @staticmethod
     def _create_ollama_client(config: LLMConfig) -> ChatOllama:
+        """Create local Ollama client."""
+
         if not OLLAMA_AVAILABLE:
             raise ImportError("langchain-ollama not installed")
 
@@ -174,6 +187,8 @@ class LLMFactory:
         )
 
 class LLMClient:
+    "LLM Client with structured output design"
+
     def __init__(self):
         self.config = settings.llm
         self.client = LLMFactory.create(self.config)
@@ -195,6 +210,8 @@ class LLMClient:
 
 
     def _try_structured_output(self, client: BaseChatModel, schema: type[any]):
+        """Return (structured_client, True) or (raw_client, False)."""
+        
         try:
             return client.with_structured_output(schema), True
         except Exception as e:
@@ -203,6 +220,8 @@ class LLMClient:
 
 
     def _parse_dict(self, client: BaseChatModel, system_prompt:str, user_prompt:str):
+        """Invoke and parse to a plain dict, with no pydantic schema."""
+
         response = client.invoke([
             { "role": "system", "content": system_prompt },
             { "role": "user", "content": user_prompt }
@@ -212,6 +231,7 @@ class LLMClient:
 
     @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def probe_json(self, system_prompt:str, user_prompt:str):
+        """Schema-free JSON probe for small yes/no checks."""
 
         self.rate_limiter.acquire()
         return self._parse_dict(self.critic_client, system_prompt, user_prompt)
@@ -245,8 +265,8 @@ class LLMClient:
 
     @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def generate_questions(self, system_prompt: str, user_prompt: str):
-        self.rate_limiter.acquire()
 
+        self.rate_limiter.acquire()
         if self._gen_structured:
             try:
                 result = self.structured_client.invoke([
@@ -255,6 +275,7 @@ class LLMClient:
                 ])
                 if result is None:
                     return OutputParserException("structured output returned no parsed object")
+                
                 return result
             except Exception:
                 logger.debug("structured output failed; falling back to manual JSON")
@@ -266,6 +287,7 @@ class LLMClient:
     @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def answer_blind(self, system_prompt: str, user_prompt: str) -> str:
         """Critic answers from the chunks alone, without seeing the proposed ground truth."""
+        
         self.rate_limiter.acquire()
         data = self._parse_dict(self.critic_client, system_prompt, user_prompt)
         if isinstance(data.get['questions'], list) and data['questions']:
@@ -298,6 +320,7 @@ class LLMClient:
 
 
     def embed(self, texts:list[str]) -> list[list[float]]:
+        """Sentence Transformer Embedding Model encoding"""
         if not texts:
             return []
 

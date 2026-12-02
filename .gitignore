@@ -7,6 +7,12 @@ __pycache__/
 .venv/
 venv/
 
+.rag_venv
+rag_venv
+
+\rag_venv
+D:\RAG\.rag_venv
+
 # Secrets
 .env
 .env.local

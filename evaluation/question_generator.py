@@ -56,6 +56,8 @@ QUESTION_TYPE_INSTRUCTIONS = {
 MAX_CHUNK_CHARS = 1500
 
 def _truncate(text: str | None, limit:int = MAX_CHUNK_CHARS):
+    """Bound chunk text so prompts do not inflate the KV cache."""
+
     if text is None:
         return ""
     if len(text) <= limit:
@@ -64,6 +66,13 @@ def _truncate(text: str | None, limit:int = MAX_CHUNK_CHARS):
 
 
 def format_chunks(chunks: list[dict]) -> str:
+    """Format chunks for the generation prompt.
+
+    _truncate bounds each chunk so a malformed input cannot inflate the KV
+    cache. Chunks are 1500 chars by design, but nothing enforces that at
+    prompt-build time.
+    """
+
     parts = []
     for i, chunk in enumerate(chunks):
             if not isinstance(chunk, dict):
@@ -92,6 +101,7 @@ TEXT:
 
 
 def build_prompt(chunks: list[dict], num_questions: int, question_type: str) -> str:
+
     context = format_chunks(chunks)
     type_instruction = QUESTION_TYPE_INSTRUCTIONS.get(question_type, "Ask a clear question answerable from the chunks.")
 
@@ -158,6 +168,8 @@ class QuestionGenerator:
 
 
     def generate(self, chunks: list[dict[str,any]], num_questions:int, question_type:str) -> EvaluationBatch:
+        """Generate questions with comprehensive error handling."""
+
         if not chunks:
             raise GenerationError("No chunks provided for generation")
 

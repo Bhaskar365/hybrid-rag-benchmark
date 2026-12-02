@@ -134,6 +134,8 @@ class QuestionValidator:
 
 
    def answerable_from_single_chunk(self, question, chunk: dict[str, any]) -> bool:
+      """128-token probe - a third the cost of a full 384-token critique."""
+
       prompt = (
          f"SINGLE SOURCE CHUNK:\n\nTEXT:\n{_truncate(chunk['text'])}\n\n"
          f"QUESTION:\n\n{question.question}"
@@ -172,6 +174,7 @@ class QuestionValidator:
                )
 
                results.append((question, critique, False))
+               continue
 
             critique = self.validate(question, source_chunks)
             is_valid = self._is_valid(critique)
@@ -217,6 +220,12 @@ class QuestionValidator:
 
 
    def blind_answer_agreement(self, question, chunks) -> tuple[float, str]:
+      """Returns (cosine_similarity, model_answer).
+
+        Fails OPEN (1.0) on infrastructure error so a transient failure does not
+        silently reject a good question - the opposite of the quality gates,
+        which fail closed.
+        """
       prompt = self.build_blind_prompt(question, chunks)
 
       try:
@@ -234,6 +243,12 @@ class QuestionValidator:
 
    @staticmethod
    def build_blind_prompt(question, chunks) -> str:
+      """Chunks plus the question, and deliberately NOT the proposed answer.
+
+        build_validation_prompt includes GROUND TRUTH ANSWER; this one must not.
+        Withholding it is the whole point - the model has to write its own
+        answer, so agreement is evidence rather than assent.
+        """
       context = "\n\n".join(
          f"CHUNK ID: {c['chunk_id']}\nText:\n{_truncate(c['text'])}"
          for c in chunks

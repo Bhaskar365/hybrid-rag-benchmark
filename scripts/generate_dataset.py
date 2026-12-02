@@ -73,10 +73,22 @@ def main():
         sys.exit(1)
 
     config = GenerationConfig(target_questions=args.target, enable_checkpointing=not args.no_checkpoint)
-
     logger.info(f"Configuration: {config}")
-
     builder = DatasetBuilder(config=config, seed=args.seed)
+
+    try:
+        dev_set, test_set = builder.build(chunks=chunks, resume_from_checkpoint=args.resume)
+
+        logger.info(f"Dev set: {len(dev_set)} questions")
+        logger.info(f"Test set: {len(test_set)} questions")
+
+    except KeyboardInterrupt:
+        logger.info("\nInterrupted by user. Progress saved to checkpoint.")
+        sys.exit(0)
+
+    except Exception as e:
+        logger.exception("Generation failed")
+        sys.exit(1)
     
 
 if __name__ == "__main__":
