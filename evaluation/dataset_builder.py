@@ -14,7 +14,7 @@ from config import settings
 from evaluation.calibration import calibrate_critic
 from evaluation.checkpoint_manager import CheckpointManager
 from evaluation.chunk_sampler import ChunkSampler
-from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, DEV_PATH, FINAL_DIR, GENERATED_DIR, QUESTION_DISTRIBUTION, TEST_FRACTION, TEST_PATH, GenerationConfig
+from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, DEV_PATH, FINAL_DIR, GENERATED_DIR, PROJECT_ROOT, QUESTION_DISTRIBUTION, TEST_FRACTION, TEST_PATH, GenerationConfig
 from evaluation.deduplicator import QuestionDuplicator
 from evaluation.llm_client import LLMClient
 from evaluation.prefilter import prefilter_reason
@@ -117,6 +117,81 @@ class DatasetBuilder:
         logger.info("Demoted/pruned %d questions", self.metrics.total_multi_source_demoted)
         return questions
 
+
+    def _generate_multi_chunk_batch(self, chunks: list[dict[str, any]], batch_size:int, qtype:str) -> list[EvaluationQuestion]:
+        """Generate and validate multi-chunk questions."""
+        
+        GROUP_SIZE_BY_TYPE = {
+            "multi_chunk": 2,
+            "comparison": 2,
+            "conceptual": 3,
+            "reasoning": 3
+        }
+
+        group_size = GROUP_SIZE_BY_TYPE.get(qtype, 2)
+        groups = (
+            self.sampler.sample_multi_chunk_groups(chunks, batch_size, group_size,)
+        )
+        valid_questions: list[EvaluationQuestion] = []
+
+        for group_index, group in enumerate(groups):
+            if not group:
+                continue
+
+            self._save_debug_log(
+                "multi_chunk_group", {
+                    "group_index": group_index,
+                    "question_type": qtype,
+                    "group_size": len(group),
+                    "chunks": group,
+                    "timestamp": datetime.now(timezone.utc).isoformat()
+                }
+            )
+
+            try:
+                batch = self.generator.generate(chunks=group, num_questions=1, question_type=qtype,)
+                generated_question = batch.questions
+
+                self._save_debug_log(
+                    "generation_success", 
+                    {
+                        "question_type": qtype,
+                        "group": group,
+                        "generated_questions": [
+                            q.model_dump(model="json")
+                            for q in generated_question
+                        ]
+                    }
+                )
+
+                self.metrics.total_generated += len(generated_question)
+
+                if not self._validate_inline:
+                    valid_questions.extend(generated_question)
+                    continue
+
+                validated = self._validate_batch(generated_question)
+                valid_questions.extend(validated)
+
+            except Exception as e: 
+                self.metrics.total_failed += 1
+                self._save_debug_log(
+                    "generation_failure",
+                    {
+                        "question_type": qtype,
+                        "group": group,
+                        "error": str(e),
+                        "exception_type": type(e).__name__,
+                    },
+                )
+                logger.exception(
+                    f"Failed to generate "
+                    f"multi-chunk question: {e}"
+                )
+                continue
+
+        return valid_questions
+        
 
     def _generate_single_chunk_batch(self,
                                      chunks: list[dict[str, any]],
@@ -571,4 +646,23 @@ class DatasetBuilder:
             logger.info("Critic calibration rejection rate: %.1f%%", 100.0 * self.metrics.calibration_rejection_rate)
 
         logger.info("=" * 50)
+
+
+    def _save_debug_log(self, event_type:str, data:dict):
+        """Append a debug event to a JSONL file."""
+
+        log_dir = PROJECT_ROOT / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+
+        log_path = log_dir / "dataset_generation.jsonl"
+
+        record = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "event_type": event_type,
+            **data,
+        }
+
+        with open(log_path, "a", encoding="utf-8",) as f:
+            f.write(json.dumps(record, ensure_ascii=False, default=str,)+ "\n")
+
 
