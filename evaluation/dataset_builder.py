@@ -525,7 +525,7 @@ class DatasetBuilder:
             question.status = GenerationStatus.REJECTED
             question.generation_metadata['prefilter_rejection'] = tag
             reasons[f"prefilter_{tag}"] += 1
-            self.metrics.rejection_reasons += 1
+            self.metrics.total_rejected += 1
             self.metrics.total_prefilter_rejected += 1
 
         self._prefilter_reasons.update(reasons)
