@@ -150,7 +150,7 @@ class DatasetBuilder:
 
             try:
                 batch = self.generator.generate(chunks=group, num_questions=1, question_type=qtype,)
-                generated_question = batch.questions
+                generated_questions = batch.questions
 
                 self._save_debug_log(
                     "generation_success", 
@@ -158,19 +158,19 @@ class DatasetBuilder:
                         "question_type": qtype,
                         "group": group,
                         "generated_questions": [
-                            q.model_dump(model="json")
-                            for q in generated_question
+                            q.model_dump(mode="json")
+                            for q in generated_questions
                         ]
                     }
                 )
 
-                self.metrics.total_generated += len(generated_question)
+                self.metrics.total_generated += len(generated_questions)
 
                 if not self._validate_inline:
-                    valid_questions.extend(generated_question)
+                    valid_questions.extend(generated_questions)
                     continue
 
-                validated = self._validate_batch(generated_question)
+                validated = self._validate_batch(generated_questions)
                 valid_questions.extend(validated)
 
             except Exception as e: 
