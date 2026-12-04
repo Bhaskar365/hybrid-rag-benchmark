@@ -9,6 +9,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
 
+from evaluation.chunk_loader import load_chunks
 from ingestion.embed import get_embedding
 
 load_dotenv()
@@ -95,6 +96,26 @@ def load_documents():
         return pickle.load(f)
 
 
+def verify_corpus_consistency() -> None:
+    """Chroma, documents.pkl and chunks.jsonl must agree on the chunk_id set.
 
+    Chroma upserts and never deletes, so it drifts into a superset of the
+    corpus and nothing else in the pipeline notices.
+    """
 
+    db_ids = set(load_vectorstore().get(include=[])['ids'])
+    pkl_ids = { d.metadata["chunk_id"] for d in load_documents() }
+    jsonl_ids = { c["chunk_id"] for c in load_chunks() }
+
+    if db_ids == pkl_ids == jsonl_ids:
+        logger.info("Corpus consistent: %d chunks across all three stores", len(db_ids))
+        return
+
+    raise RuntimeError(
+        f"Corpus divergence - chroma={len(db_ids)} pkl={len(pkl_ids)} "
+        f"jsonl={len(jsonl_ids)}\n"
+        f"  orphaned in chroma : {len(db_ids - jsonl_ids)}\n"
+        f"  missing from chroma: {len(jsonl_ids - db_ids)}\n"
+        f"Re-ingest with: python -m ingestion.ingest --reset"
+    )
 
