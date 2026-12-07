@@ -1,7 +1,11 @@
 
 from abc import ABC, abstractmethod
+import os
 
 from chromadb import Embeddings
+from langchain_community.vectorstores import FAISS
+
+from config import settings
 
 
 class BaseVectorStore(ABC):
@@ -37,7 +41,38 @@ class FAISSVectorStore(BaseVectorStore):
 
     def __init__(self, embeddings: Embeddings, index_path: str | None = None):
         self.embeddings = embeddings
-        
+        self.index_path = index_path or settings.settings.vector_store.faiss_index_path
+        self._store: FAISS | None = None
+
+    def _get_store(self) -> FAISS:
+        if self._store is None:
+            if os.path.exists(self.index_path):
+                self._store = FAISS.load_local(
+                    self.index_path,
+                    self.embeddings,
+                    allow_dangerous_deserialization=True
+                )
+            else:
+                raise FileNotFoundError(
+                f"No FAISS index at {self.index_path}. "
+                f"Call add_texts() on a new store via create(), or run ingestion."
+            )
+        return self._store
+
+    def add_texts(self, texts, metadatas=None):
+        """Create the index on first write instead of pre-seeding it."""
+        if self._store is None and not os.path.exists(self.index_path):
+            self._store = FAISS.from_texts(texts, self.embeddings, metadatas=metadatas)
+            return list(self._store.index_to_docstore_id.values())
+        return self._get_store().add_texts(texts, metadatas=metadatas)
+
+    def similarity_search(self, query: str, k: int = 4) -> list[tuple[str, float]]:
+        """Search the FAISS index with scores."""
+        store = self._get_store()
+        docs_with_score = store.similarity_search_with_score(query, k=k)
+        return [(doc.page_content, score) for doc, score in docs_with_score]
+
+    
         
 
 
@@ -50,3 +85,5 @@ class VectorStoreFactory:
     def create(cls, 
                store_type: str|None = None,
                embeddings: Embeddings|None = None,) -> BaseVectorStore:
+        store_type = store_type or settings.settings.vector_store.store_type
+        
