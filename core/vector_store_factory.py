@@ -1,12 +1,23 @@
 
 from abc import ABC, abstractmethod
 import os
+import time
 
 from chromadb import Embeddings
 from langchain_community.vectorstores import FAISS
+from langchain_huggingface import HuggingFaceEmbeddings
 
 from config import settings
 
+
+try:
+    from pinecone import Pinecone, ServerlessSpec
+    from langchain_pinecone import PineconeVectorStore
+    PINECONE_AVAILABLE = True
+except ImportError:
+    PINECONE_AVAILABLE = False
+    Pinecone = None
+    PineconeVectorStore = None
 
 class BaseVectorStore(ABC):
     """Abstract base class for vector store implementations."""
@@ -72,8 +83,78 @@ class FAISSVectorStore(BaseVectorStore):
         docs_with_score = store.similarity_search_with_score(query, k=k)
         return [(doc.page_content, score) for doc, score in docs_with_score]
 
+
+class PineconeVectorStoreWrapper(BaseVectorStore):    
+    """Production Pinecone vector store implementation."""
+
+    def __init__(self, embeddings: Embeddings):
+        if not PINECONE_AVAILABLE:
+            raise ImportError(
+                "Pinecone packages not installed. "
+                "Run: pip install pinecone-client langchain-pinecone"
+            )
+
+        self.embeddings = embeddings
+        self.config = settings.settings.vector_store
+        self._pc: Pinecone | None = None
+        self._index = None
+        self._store: PineconeVectorStore | None = None
+        self._initialize()
+
+    def _initialize(self):
+        """Initialize Pinecone connection and ensure index exists."""
+
+        print("Initializing Pinecone Vector Store...")
+
+        self._pc = Pinecone(
+            api_key=self.config.pinecone_api_key,
+            environment=self.config.pinecone_environment
+        )
+
+        existing_indexes = [ idx.name for idx in self._pc.list_indexes() ]
+
+        if self.config.pinecone_index_name not in existing_indexes:
+            print(f"Creating Pinecone index: {self.config.pinecone_index_name}")
+            self._pc.create_index(
+                name=self.config.pinecone_index_name,
+                dimension=self.config.pinecone_dimension,
+                metric=self.config.pinecone_metric,
+                spec=ServerlessSpec(
+                    cloud=self.config.pinecone_cloud,
+                    region=self.config.pinecone_region
+                )
+            )
+
+            while not self._pc.describe_index(self.config.pinecone_index_name).status["ready"]:
+                time.sleep(1)
+                print("Waiting for index to be ready...")
+
+        self._index = self._pc.Index(self.config.pinecone_index_name)
+        self._store = PineconeVectorStore(index=self._index, embedding=self.embeddings)
+        print(f"Connected to Pinecone index: {self.config.pinecone_index_name}")
+
+    def add_texts(self, texts: list[str], metadatas: list[dict] | None) -> list[str]:
+        """Add texts to Pinecone."""
+        return self._store.add_texts(texts, metadatas=metadatas)
+
+    def similarity_search(self, query:str, k:int=4) -> list[tuple[str, float]]:
+        """Search Pinecone with scores."""
+        docs_with_scores = self._store.similarity_search_with_score(query, k=4)
+        return [(doc.page_content, score) for doc, score in docs_with_scores]
+
+    def load(self,path:str|None=None) -> "PineconeVectorStoreWrapper":
+        """Re-initialize the connection (Pinecone is always cloud-loaded)."""
+        self._initialize()
+        return self
+
+    def as_retriever(self, search_kwargs: dict | None = None):
+        """Return LangChain retriever interface."""
+        return self._store.as_retriever(search_kwargs=search_kwargs)
     
-        
+    def delete_all(self):
+        """Delete all vectors from index (use with caution)."""
+        self._index.delete(delete_all=True)
+        print("All vectors deleted from Pinecone index")
 
 
 class VectorStoreFactory:
@@ -86,4 +167,50 @@ class VectorStoreFactory:
                store_type: str|None = None,
                embeddings: Embeddings|None = None,) -> BaseVectorStore:
         store_type = store_type or settings.settings.vector_store.store_type
-        
+
+        if embeddings is None:
+            embeddings = HuggingFaceEmbeddings(
+                model_name=settings.settings.embedding.model_name,
+                model_kwargs={ "device": settings.settings.embedding.model_name }
+            )
+            emb_key = f"default::{settings.embedding.model_name}::{settings.embedding.device}"
+        else:
+            emb_key = getattr(embeddings, "model_name", None) or f"obj::{id(embeddings)}"
+
+        cache_key = f"{store_type}_{emb_key}"
+        if cache_key in cls._stores:
+            return cls._stores[cache_key]    
+
+        if embeddings is None:
+            embeddings = cls.get_embeddings()
+
+        if store_type == "pinecone":
+            try:
+                store = PineconeVectorStoreWrapper(embeddings)
+                cls._stores[cache_key] = store
+                return store
+            except Exception as e:
+                print(f"Pinecone init failed: {e}; falling back to FAISS")
+                store_type = "faiss"
+                cache_key = f"faiss_{emb_key}"
+                if cache_key in cls._stores:
+                    return cls._stores[cache_key]
+
+        store = FAISSVectorStore(embeddings)
+        cls._stores[cache_key] = store
+        return store
+
+    @classmethod
+    def get_embeddings(cls) -> Embeddings:
+        """Get default embedding model."""
+        return HuggingFaceEmbeddings(
+            model_name=settings.settings.embedding.model_name,
+            model_kwargs={ "device": settings.embedding.device }
+        )
+
+    @classmethod
+    def clear_cache(cls):
+        """Clear the store cache (useful for testing)."""
+        cls._stores.clear()
+
+    
