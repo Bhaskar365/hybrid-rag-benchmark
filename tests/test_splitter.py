@@ -8,7 +8,7 @@ from typing import Counter
 
 import pytest
 
-from evaluation.splitter import stratified_split
+from evaluation.splitter import _allocate, stratified_split
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -97,3 +97,152 @@ class TestStratification:
             comparison=10, reasoning=10
         )
         dev, test = stratified_split(questions, 0.375, random.Random(42))
+
+        for qtype in ("single_chunk", "multi_chunk", "conceptual", "comparison", "reasoning"):
+            assert mix(dev).get(qtype, 0) > 0, f"{qtype} missing from dev"
+            assert mix(test).get(qtype, 0) > 0, f"{qtype} missing from test"
+
+
+    def test_proportions_are_preserved(self):
+        """Each half should carry roughly the corpus mix, within rounding."""
+        questions = make(
+            single_chunk=400, multi_chunk=250, conceptual=150,
+            comparison=100, reasoning=100
+        )
+        n = len(questions)
+        dev,test = stratified_split(questions, 0.375, random.Random(42))
+
+        for qtype, total in mix(questions).items():
+            expected = total / n
+            for half in (dev, test):
+                actual = mix(half).get(qtype, 0) / len(half)
+                assert abs(actual-expected) < 0.02 (
+                    f"{qtype}: expected ~{expected:.3f}, got {actual:.3f}"
+                )
+
+    def test_single_type_corpus_is_handled(self):
+        dev, test = stratified_split(make(single_chunk=100), 0.375, random.Random(3))
+        assert len(test) == 38
+        assert len(dev) == 62
+
+
+class TestDeterminism:
+
+    def test_same_seed_gives_the_same_split(self):
+        questions = make(single_chunk=40, multi_chunk=20, comparison=8)
+
+        a_dev, a_test = stratified_split(questions, 0.375, random.Random(42))
+        b_dev, b_test = stratified_split(questions, 0.375, random.Random(42))
+
+        assert [ q.tag for q in a_dev ] == [ q.tag for q in b_dev ]
+        assert [ q.tag for q in a_test ] == [ q.tag for q in b_test ]
+
+    
+    def test_difference_seeds_give_different_splits(self):
+        """Guards against the rng argument being ignored."""
+        questions = make(single_chunk=60, multi_chunk=40)
+
+        a_dev, _ = stratified_split(questions, 0.375, random.Random(1))
+        b_dev, _ = stratified_split(questions, 0.375, random.Random(2))
+
+        assert [ q.tag for q in a_dev ] != [ q.tag for q in b_dev ]
+
+    
+    def test_input_sequence_is_not_mutated(self):
+        """The splitter shuffles its own buckets, never the caller's list."""
+        questions = make(single_chunk=20, multi_chunk=10)
+        before = [ q.tag for q in questions ]
+
+        stratified_split(questions, 0.375, random.Random(42))
+
+        assert [ q.tag for q in questions ] == before
+
+
+
+class TestEdgeCases:
+
+    def test_empty_input(self):
+        assert stratified_split([], 0.375, random.Random(1)) == ([], []) 
+
+    @pytest.mark.parametrize("n", [1,2,3,4,5])
+    def test_tiny_inputs_do_not_crash(self, n):
+        dev, test = stratified_split(make(single_chunk=n), 0.5, random.Random(1))
+        assert len(dev) + len(test) == n
+
+    def test_small_input_warns(self, caplog):
+        with caplog.at_level("WARNING"):
+            stratified_split(make(single_chunk=5), 0.5, random.Random(1))
+        assert "unreliable" in caplog.text
+
+    def test_one_question_goes_somewhere(self):
+        dev, test = stratified_split(make(single_chunk=1), 0.5, random.Random(1))
+        assert len(dev) + len(test) == 1
+
+
+class TestAllocate:
+    """
+    Largest-remainder allocation. Tested directly because an off-by-one here
+    silently biases the split, and the public function's assertions would
+    not localise the fault.
+    """
+
+    def test_sums_to_target(self):
+        alloc = _allocate({"a": 40, "b": 25, "c": 15, "d": 10, "e": 10 }, 38)
+        assert sum(alloc.values()) == 38
+
+
+    def test_proportional(self):
+        alloc = _allocate({"a": 80, "b": 20}, 50)
+        assert alloc == { "a": 40, "b": 10 }
+
+
+    def test_never_exceeds_pool_capacity(self):
+        """Asking for more of a type than exists must not over-allocate."""
+        alloc = _allocate({ "a": 1, "b": 100 }, 50)
+        assert alloc["a"] <= 1
+        assert sum(alloc.values()) == 50
+
+
+    def test_target_above_total_is_clamped(self):
+        alloc = _allocate({ "a": 3, "b": 4}, 99)
+        assert alloc == {"a": 3, "b": 4}
+
+
+    def test_no_positional_bias(self):
+        """
+        round() + truncate dumped the rounding loss onto whichever key was
+        last in the dict. Largest-remainder must not favour insertion order.
+        """
+        forward = _allocate({"a": 10, "b": 10, "c": 10}, 11)
+        reverse = _allocate({"c": 10, "b": 10, "a": 10}, 11)
+        assert sorted(forward.values()) == sorted(reverse.values()) == [3,4,4]
+
+
+    @pytest.mark.parametrize("target", [0,-1,-100])
+    def test_non_positive_target(self, target):
+        assert _allocate({"a": 5, "b": 5}, target) == {"a": 0, "b": 0}
+
+    def test_empty_pools(self):
+        assert _allocate({}, 10) == {}
+
+    def test_all_pools_empty(self):
+        assert _allocate({"a": 0, "b": 0}, 10) == { "a": 0, "b": 0 }
+
+    @pytest.mark.parametrize("seed", range(20))
+    def test_property_sums_and_bounds(self, seed):
+        """Random pools: allocation must sum to min(target, total) and never exceed any pool."""
+        rng = random.Random(seed)
+        counts = {f"t{i}": rng.randint(0, 50) for i in range(rng.randint(1, 6))}
+        total = sum(counts.values())
+        target = rng.randint(0, total+10)
+
+        alloc = _allocate(counts, target)
+
+        assert sum(alloc.values()) == min(target, total)
+        for key, value in alloc.items():
+            assert 0 <= value <= counts[key]
+
+class TestRealEvaluationQuestion
+    
+    
+    
