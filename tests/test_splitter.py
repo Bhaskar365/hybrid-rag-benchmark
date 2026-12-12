@@ -8,6 +8,7 @@ from typing import Counter
 
 import pytest
 
+from evaluation.schemas import EvaluationQuestion, RelevantChunk
 from evaluation.splitter import _allocate, stratified_split
 
 # ---------------------------------------------------------------------------
@@ -242,7 +243,43 @@ class TestAllocate:
         for key, value in alloc.items():
             assert 0 <= value <= counts[key]
 
-class TestRealEvaluationQuestion
+class TestRealEvaluationQuestion:
+    """
+    The other tests duck-type on .question_type. This one uses the real model
+    so a field rename cannot pass silently.
+    """
+
+    @staticmethod
+    def _question(qtype:str, i:int):
+        return EvaluationQuestion(
+            question=f"What is concept {i}?",
+            ground_truth_answer=f"Concept {i} is a thing.",
+            question_type=qtype,
+            difficulty="medium",
+            relevant_chunks=[RelevantChunk(chunk_id=f"doc_c{i}")],
+            paper_ids=["doc"],
+        )
+
+    def test_splits_real_question(self):
+        questions = (
+            [self._question("single_chunk", i) for i in range(20)] 
+            + [self._question("comparison", 100+i) for i in range(6)]
+        )
+        dev, test = stratified_split(questions, 0.5, random.Random(42))
+
+        assert len(dev) + len(test) == 26
+        assert sum(1 for q in test if q.question_type == "comparison") == 3
+        assert sum(1 for q in dev if q.question_type == "comparison") == 3
+
+
+    def test_question_ids_survive_the_split(self):
+        questions = [ self._question("single_chunk", i) for i in range(10) ]
+        original = { q.question_id for q in questions }
+
+        dev,test = stratified_split(questions, 0.5, random.Random(1))
+
+        assert { q.question_id for q in dev + test } == original
+    
     
     
     
