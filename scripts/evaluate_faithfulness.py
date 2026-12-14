@@ -90,6 +90,12 @@ def summarize(rows):
         "hallucination_rate": sum(1 for r in scored if r.get("unsupported_claims")) / n
     }
 
+
+def load_dataset(path):
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
 def main():
     if not TEST_PATH.exists():
         raise FileNotFoundError(f"{TEST_PATH} not found — build the dataset first.")
