@@ -196,3 +196,33 @@ def ask(question, session_id='default'):
             })
 
     yield { "type": "sources", "content": sources}
+
+
+
+def clear_session(session_id: str) -> None:
+    """Public API for the eval scripts, which currently do
+    `rag_module.store.clear()` against a module-private dict."""
+    MessageHistoryFactory.get_session_history(session_id).clear()
+
+
+def ask_full(question, session_id='default'):
+    """
+    Use this when you don't need streaming.
+
+    Returns:
+
+    {
+        "input": ...,
+        "context": [...],
+        "answer": "..."
+    }
+    """
+
+    return get_chain().invoke(
+        {"input": question},
+        config={
+            "configurable": {
+                "session_id": session_id
+            }
+        }
+    )
