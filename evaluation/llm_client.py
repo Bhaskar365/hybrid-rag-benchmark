@@ -271,6 +271,19 @@ class LLMClient:
 
 
     @retry_with_backoff(exceptions=(Exception, OutputParserException))
+    def judge_answer(self, system_prompt: str, user_prompt: str):
+        self.rate_limiter.acquire()
+
+        if self._judge_structured:
+            return self.structured_judge_client.invoke(
+                [
+                    { "role": "system", "content": system_prompt },
+                    { "role": "user", "content": user_prompt }
+                ]
+            )
+        return self._manual_parse(self.critic_client, system_prompt, user_prompt, AnswerJudgement)
+
+    @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def generate_questions(self, system_prompt: str, user_prompt: str):
 
         self.rate_limiter.acquire()
