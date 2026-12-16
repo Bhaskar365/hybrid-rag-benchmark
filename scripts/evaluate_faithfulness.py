@@ -17,9 +17,9 @@ Score the SYSTEM ANSWER using ONLY the CONTEXT and the REFERENCE ANSWER.
 No outside knowledge.
 
 Return ONLY JSON (no markdown):
-{{"faithfulness": <0.0-1.0>,          
-  "unsupported_claims": ["..."],     
-  "answer_correctness": <0.0-1.0>,   
+{{"faithfulness": <0.0-1.0>,
+  "unsupported_claims": ["..."],
+  "answer_correctness": <0.0-1.0>,
   "reason": "..."}}
 
 QUESTION:

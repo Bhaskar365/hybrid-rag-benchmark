@@ -62,7 +62,9 @@ class CheckpointManager:
                 return checkpoint
 
         except Exception as e:
-            raise CheckpointError(f"Failed to load checkpoint: {e}")
+            # from e: the cause names which step failed - gzip, JSON or
+            # pydantic - and where. Without it you get a message and no line.
+            raise CheckpointError(f"Failed to load checkpoint: {e}") from e
 
 
     def _get_latest_checkpoint(self) -> Path|None:

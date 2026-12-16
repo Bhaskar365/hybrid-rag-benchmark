@@ -36,7 +36,9 @@ def hit(r,k):
 
 def mcnemar(a, b, k=10):
     """Discordant pairs on hit@k: did each retriever find any relevant chunk?"""
-    hit = lambda r: 1 if r[f"recall@{k}"] > 0 else 0
+    def hit(r):
+        return 1 if r[f"recall@{k}"] > 0 else 0
+
     a_only = sum(1 for q in qids if hit(by_name[a][q]) and not hit(by_name[b][q]))
     b_only = sum(1 for q in qids if hit(by_name[b][q]) and not hit(by_name[a][q]))
     both = sum(1 for q in qids if hit(by_name[a][q]) and hit(by_name[b][q]))

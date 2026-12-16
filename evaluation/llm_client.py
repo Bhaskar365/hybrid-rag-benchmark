@@ -338,7 +338,8 @@ class LLMClient:
         try:
             return schema.model_validate(parse_json_safely(response.content))
         except json.JSONDecodeError as e:
-            raise ValueError(f"Failed to parse JSON: {e}\nContent: {content[:500]}")
+            raise ValueError(
+                f"Failed to parse JSON: {e}\nContent: {content[:500]}") from e
 
 
 

@@ -85,7 +85,10 @@ class Critique(BaseModel):
         try:
             score = float(value)
         except (TypeError, ValueError):
-            raise ValueError(f"quality_score must be numeric, got {value!r}")
+            # from None: "could not convert string to float" says less than
+            # this message does, and pydantic already wraps it verbosely.
+            raise ValueError(
+                f"quality_score must be numeric, got {value!r}") from None
         if not 0.0 <= score <= 1.0:
             raise ValueError(
                 f"quality_score must be in [0.0, 1.0], got {score}. "
@@ -154,7 +157,7 @@ class AnswerJudgement(BaseModel):
         try:
             v = float(v)
         except (TypeError, ValueError):
-            raise ValueError(f"score must be numeric, got {v!r}")
+            raise ValueError(f"score must be numeric, got {v!r}") from None
         if not 0.0 <= v <= 1.0:
             raise ValueError(f"score must be in [0.0, 1.0], got {v}. "
                             "JUDGE_SYSTEM specifies a 0-1 scale.")

@@ -125,7 +125,11 @@ class QuestionValidator:
          return critique
 
       except Exception as e:
-         raise ValidationError(f"Validation failed for question {question.question_id}: {e}")
+         # from e matters most here: this wraps the LLM call, so the cause
+         # may be a timeout, a refused connection, a parse failure or a code
+         # bug. The message alone gives no line number to start from.
+         raise ValidationError(
+            f"Validation failed for question {question.question_id}: {e}") from e
 
 
    def build_validation_prompt(self, question, chunks) -> str:

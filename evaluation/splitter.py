@@ -94,4 +94,4 @@ def stratified_split(questions: Sequence, test_fraction: float, rng: random.Rand
 
 
 def _mix(questions: Sequence) -> dict[str, int]:
-    return dict(Counter(q.question for q in questions))
+    return dict(Counter(q.question_type for q in questions))
