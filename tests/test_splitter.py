@@ -108,16 +108,16 @@ class TestStratification:
         """Each half should carry roughly the corpus mix, within rounding."""
         questions = make(
             single_chunk=400, multi_chunk=250, conceptual=150,
-            comparison=100, reasoning=100
+            comparison=100, reasoning=100,
         )
         n = len(questions)
-        dev,test = stratified_split(questions, 0.375, random.Random(42))
+        dev, test = stratified_split(questions, 0.375, random.Random(42))
 
         for qtype, total in mix(questions).items():
             expected = total / n
             for half in (dev, test):
                 actual = mix(half).get(qtype, 0) / len(half)
-                assert abs(actual-expected) < 0.02 (
+                assert abs(actual - expected) < 0.02, (
                     f"{qtype}: expected ~{expected:.3f}, got {actual:.3f}"
                 )
 

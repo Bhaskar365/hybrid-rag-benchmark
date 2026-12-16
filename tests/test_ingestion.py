@@ -130,7 +130,7 @@ class TestMessageHistoryFactorySwitch:
         mhf.MessageHistoryFactory.clear_cache()
 
         history = mhf.MessageHistoryFactory.create(session_id="s1", user_id="u1")
-        assert isinstance(history, mhf.MessageHistoryFactory)
+        assert isinstance(history, mhf.MemoryMessageHistory)
 
 
     def test_redis_falls_back_to_memory(self, monkeypatch):
@@ -141,12 +141,15 @@ class TestMessageHistoryFactorySwitch:
         importlib.reload(mhf)
         mhf.MessageHistoryFactory.clear_cache()
 
+        # Force the Redis history to raise so the factory falls back to memory.
+        with patch.object(
+            mhf, "RedisMessageHistory", side_effect=Exception("redis down")
+        ):
+            history = mhf.MessageHistoryFactory.create(
+                session_id="s2", user_id="u2", history_type="redis"
+            )
 
-        with patch.object(mhf, "RedisMessageHistory", side_effects=Exception("redis down")):
-            history = mhf.MessageHistoryFactory.create(session_id="s2", user_id="u2", history_type="redis")
-
-
-        assert isinstance(history, mhf.MessageHistoryFactory)
+        assert isinstance(history, mhf.MemoryMessageHistory)
 
 
 if __name__ == "__main__":

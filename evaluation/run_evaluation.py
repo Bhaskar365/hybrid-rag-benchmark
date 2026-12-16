@@ -25,17 +25,16 @@ def evaluate(dataset, retriever):
               f"{len(answerable)} of {len(dataset)}")
 
     dataset = answerable
-
     for index, item in enumerate(dataset):
         retrieved = retriever(item.question, max_k)
 
-        relevant = { c.chunk_id for c in item.relevant_chunks }
+        relevant = {c.chunk_id for c in item.relevant_chunks}
         relevance_map = { c.chunk_id: (2 if c.relevance == "primary" else 1) for c in item.relevant_chunks }
 
         result = {
             "question_id": item.question_id,
             "retrieved": retrieved,
-            "relevant": sorted(relevant)
+            "relevant": sorted(relevant),
         }
 
         for k in K_VALUES:
@@ -45,7 +44,7 @@ def evaluate(dataset, retriever):
         result["reciprocal_rank"] = reciprocal_rank(retrieved, relevant)
         all_results.append(result)
 
-        print(f"Evaluated {index+1}/{len(dataset)}")
+        print(f"Evaluated {index + 1}/{len(dataset)}")
 
     return all_results
 

@@ -16,7 +16,7 @@ class TestRecallAtK:
         assert recall_at_k(["x", "a"], {"a"}, 1) == 0.0
 
     def test_empty_relevant_returns_zero(self):
-        assert recall_at_k(["a"], set(), 5)
+        assert recall_at_k(["a"], set(), 5) == 0.0
 
     def test_duplicates_cannot_exceed_one(self):
         assert recall_at_k(["a", "a", "a"], {"a", "b"}, 3) == 0.5

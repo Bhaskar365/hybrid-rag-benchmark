@@ -18,16 +18,17 @@ def _dedupe(retrieved: list[str]) -> list[str]:
     return out
 
 
-def ndcg_at_k(retrieved: list[str], relevance: dict[str, int], k:int, ) -> float:
+def ndcg_at_k(retrieved: list[str], relevance: dict[str, int], k: int,) -> float:
+
     actual = dcg_at_k(retrieved, relevance, k)
     ideal_relevances = sorted(relevance.values(), reverse=True)
 
     ideal = 0.0
 
     for index, rel in enumerate(ideal_relevances[:k]):
-        ideal += rel / math.log2(index+2)
+        ideal += rel/ math.log2(index + 2)
 
-    if ideal == 0.0:
+    if ideal == 0:
         return 0.0
 
     result = actual / ideal if ideal > 0 else 0.0
@@ -35,10 +36,10 @@ def ndcg_at_k(retrieved: list[str], relevance: dict[str, int], k:int, ) -> float
 
 
 
-def dcg_at_k(retrieved: list[str], relevance: dict[str, int], k: int, ) -> float:
+def dcg_at_k(retrieved: list[str], relevance: dict[str, int], k: int) -> float:
     score = 0.0
     for index, chunk_id in enumerate(_dedupe(retrieved)[:k]):
-        score += relevance.get(chunk_id, 0) / math.log2(index + 1)
+        score += relevance.get(chunk_id, 0) / math.log2(index + 2)
     return score
 
 

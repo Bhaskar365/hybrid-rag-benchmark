@@ -1,4 +1,5 @@
 
+import logging
 import os
 import time
 from abc import ABC, abstractmethod
@@ -8,6 +9,8 @@ from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 
 from config.settings import settings
+
+logger = logging.getLogger(__name__)
 
 try:
     from langchain_pinecone import PineconeVectorStore
@@ -54,6 +57,7 @@ class FAISSVectorStore(BaseVectorStore):
         self.index_path = index_path or settings.vector_store.faiss_index_path
         self._store: FAISS | None = None
 
+
     def _get_store(self) -> FAISS:
         if self._store is None:
             if os.path.exists(self.index_path):
@@ -69,6 +73,8 @@ class FAISSVectorStore(BaseVectorStore):
             )
         return self._store
 
+
+
     def add_texts(self, texts, metadatas=None):
         """Create the index on first write instead of pre-seeding it."""
         if self._store is None and not os.path.exists(self.index_path):
@@ -76,11 +82,37 @@ class FAISSVectorStore(BaseVectorStore):
             return list(self._store.index_to_docstore_id.values())
         return self._get_store().add_texts(texts, metadatas=metadatas)
 
+
     def similarity_search(self, query: str, k: int = 4) -> list[tuple[str, float]]:
         """Search the FAISS index with scores."""
         store = self._get_store()
         docs_with_score = store.similarity_search_with_score(query, k=k)
         return [(doc.page_content, score) for doc, score in docs_with_score]
+
+
+    def save(self, path: str|None=None) -> None:
+        """Save the FAISS index to disk."""
+        save_path = path or self.index_path
+        directory = os.path.dirname(save_path)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
+        self._get_store().save_local(save_path)
+        print(f"FAISS index saved to {save_path}")
+
+
+    def load(self, path=None):
+        """Load the FAISS index from disk."""
+        load_path = path or self.index_path
+        if not os.path.exists(load_path):
+            raise FileNotFoundError(f"No FAISS index at {load_path}")
+        self._store = FAISS.load_local(load_path, self.embeddings, allow_dangerous_deserialization=True,)
+        logger.info("FAISS index loaded from %s", load_path)
+        return self
+
+
+    def as_retriever(self, search_kwargs: dict|None=None):
+        """Return the LangChain retriever interface."""
+        return self._get_store().as_retriever(search_kwargs=search_kwargs)
 
 
 class PineconeVectorStoreWrapper(BaseVectorStore):
@@ -132,7 +164,7 @@ class PineconeVectorStoreWrapper(BaseVectorStore):
         self._store = PineconeVectorStore(index=self._index, embedding=self.embeddings)
         print(f"Connected to Pinecone index: {self.config.pinecone_index_name}")
 
-    def add_texts(self, texts: list[str], metadatas: list[dict] | None) -> list[str]:
+    def add_texts(self, texts: list[str], metadatas: list[dict] | None = None) -> list[str]:
         """Add texts to Pinecone."""
         return self._store.add_texts(texts, metadatas=metadatas)
 
