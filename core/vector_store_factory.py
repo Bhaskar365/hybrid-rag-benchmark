@@ -1,18 +1,17 @@
 
-from abc import ABC, abstractmethod
 import os
 import time
+from abc import ABC, abstractmethod
 
 from chromadb import Embeddings
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 
-from config import settings
-
+from config.settings import settings
 
 try:
-    from pinecone import Pinecone, ServerlessSpec
     from langchain_pinecone import PineconeVectorStore
+    from pinecone import Pinecone, ServerlessSpec
     PINECONE_AVAILABLE = True
 except ImportError:
     PINECONE_AVAILABLE = False
@@ -52,7 +51,7 @@ class FAISSVectorStore(BaseVectorStore):
 
     def __init__(self, embeddings: Embeddings, index_path: str | None = None):
         self.embeddings = embeddings
-        self.index_path = index_path or settings.settings.vector_store.faiss_index_path
+        self.index_path = index_path or settings.vector_store.faiss_index_path
         self._store: FAISS | None = None
 
     def _get_store(self) -> FAISS:
@@ -84,7 +83,7 @@ class FAISSVectorStore(BaseVectorStore):
         return [(doc.page_content, score) for doc, score in docs_with_score]
 
 
-class PineconeVectorStoreWrapper(BaseVectorStore):    
+class PineconeVectorStoreWrapper(BaseVectorStore):
     """Production Pinecone vector store implementation."""
 
     def __init__(self, embeddings: Embeddings):
@@ -95,7 +94,7 @@ class PineconeVectorStoreWrapper(BaseVectorStore):
             )
 
         self.embeddings = embeddings
-        self.config = settings.settings.vector_store
+        self.config = settings.vector_store
         self._pc: Pinecone | None = None
         self._index = None
         self._store: PineconeVectorStore | None = None
@@ -150,7 +149,7 @@ class PineconeVectorStoreWrapper(BaseVectorStore):
     def as_retriever(self, search_kwargs: dict | None = None):
         """Return LangChain retriever interface."""
         return self._store.as_retriever(search_kwargs=search_kwargs)
-    
+
     def delete_all(self):
         """Delete all vectors from index (use with caution)."""
         self._index.delete(delete_all=True)
@@ -163,15 +162,15 @@ class VectorStoreFactory:
     _stores:dict = {}   # Cache
 
     @classmethod
-    def create(cls, 
+    def create(cls,
                store_type: str|None = None,
                embeddings: Embeddings|None = None,) -> BaseVectorStore:
-        store_type = store_type or settings.settings.vector_store.store_type
+        store_type = store_type or settings.vector_store.store_type
 
         if embeddings is None:
             embeddings = HuggingFaceEmbeddings(
-                model_name=settings.settings.embedding.model_name,
-                model_kwargs={ "device": settings.settings.embedding.model_name }
+                model_name=settings.embedding.model_name,
+                model_kwargs={ "device": settings.embedding.device }
             )
             emb_key = f"default::{settings.embedding.model_name}::{settings.embedding.device}"
         else:
@@ -179,7 +178,7 @@ class VectorStoreFactory:
 
         cache_key = f"{store_type}_{emb_key}"
         if cache_key in cls._stores:
-            return cls._stores[cache_key]    
+            return cls._stores[cache_key]
 
         if embeddings is None:
             embeddings = cls.get_embeddings()
@@ -204,7 +203,7 @@ class VectorStoreFactory:
     def get_embeddings(cls) -> Embeddings:
         """Get default embedding model."""
         return HuggingFaceEmbeddings(
-            model_name=settings.settings.embedding.model_name,
+            model_name=settings.embedding.model_name,
             model_kwargs={ "device": settings.embedding.device }
         )
 
@@ -213,4 +212,3 @@ class VectorStoreFactory:
         """Clear the store cache (useful for testing)."""
         cls._stores.clear()
 
-    

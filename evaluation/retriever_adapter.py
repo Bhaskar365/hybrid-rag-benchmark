@@ -1,12 +1,17 @@
 
 
-from functools import cached_property
 import logging
+from functools import cached_property
 
 from langchain_classic.retrievers import ContextualCompressionRetriever
 
 from evaluation.config import K_VALUES
-from retrieval.retriever import get_bm25_retriever, get_hybrid_retriever, get_retriever, get_vector_retriever
+from retrieval.retriever import (
+    get_bm25_retriever,
+    get_hybrid_retriever,
+    get_retriever,
+    get_vector_retriever,
+)
 
 logger = logging.getLogger(__name__)
 

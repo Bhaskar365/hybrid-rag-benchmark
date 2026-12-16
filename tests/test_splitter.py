@@ -4,7 +4,7 @@ Tests for evaluation/splitter.py
 """
 
 import random
-from typing import Counter
+from collections import Counter
 
 import pytest
 
@@ -26,7 +26,7 @@ class Q:
 
     def __repr__(self) -> str:
         return f"Q({self.question_type}, {self.tag})"
-        
+
 
 def make(**counts) -> list[Q]:
     """make(single_chunk=40, comparison=4) -> 44 questions with unique tags."""
@@ -138,7 +138,7 @@ class TestDeterminism:
         assert [ q.tag for q in a_dev ] == [ q.tag for q in b_dev ]
         assert [ q.tag for q in a_test ] == [ q.tag for q in b_test ]
 
-    
+
     def test_difference_seeds_give_different_splits(self):
         """Guards against the rng argument being ignored."""
         questions = make(single_chunk=60, multi_chunk=40)
@@ -148,7 +148,7 @@ class TestDeterminism:
 
         assert [ q.tag for q in a_dev ] != [ q.tag for q in b_dev ]
 
-    
+
     def test_input_sequence_is_not_mutated(self):
         """The splitter shuffles its own buckets, never the caller's list."""
         questions = make(single_chunk=20, multi_chunk=10)
@@ -163,7 +163,7 @@ class TestDeterminism:
 class TestEdgeCases:
 
     def test_empty_input(self):
-        assert stratified_split([], 0.375, random.Random(1)) == ([], []) 
+        assert stratified_split([], 0.375, random.Random(1)) == ([], [])
 
     @pytest.mark.parametrize("n", [1,2,3,4,5])
     def test_tiny_inputs_do_not_crash(self, n):
@@ -262,7 +262,7 @@ class TestRealEvaluationQuestion:
 
     def test_splits_real_question(self):
         questions = (
-            [self._question("single_chunk", i) for i in range(20)] 
+            [self._question("single_chunk", i) for i in range(20)]
             + [self._question("comparison", 100+i) for i in range(6)]
         )
         dev, test = stratified_split(questions, 0.5, random.Random(42))
@@ -279,7 +279,7 @@ class TestRealEvaluationQuestion:
         dev,test = stratified_split(questions, 0.5, random.Random(1))
 
         assert { q.question_id for q in dev + test } == original
-    
-    
-    
-    
+
+
+
+

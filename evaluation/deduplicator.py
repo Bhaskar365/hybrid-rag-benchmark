@@ -4,13 +4,12 @@ import hashlib
 import logging
 import random
 import re
-from typing import Set
+
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 
 from evaluation.llm_client import LLMClient
 from evaluation.schemas import EvaluationQuestion
-
 
 logger = logging.getLogger(__name__)
 
@@ -22,19 +21,19 @@ class QuestionDuplicator:
 
 
     @staticmethod
-    def normalized_question(question:str) -> str:
+    def normalize_question(question:str) -> str:
         question = question.lower()
         question = re.sub(r"\s+", " ", question)
         question = re.sub(r"[^\w\s]", "", question)
         return question.strip()
 
 
-    def exact_duplicate(self, questions: list[EvaluationQuestion]) -> list[EvaluationQuestion]:
-        seen: Set[str] = set()
+    def exact_deduplicate(self, questions: list[EvaluationQuestion]) -> list[EvaluationQuestion]:
+        seen: set[str] = set()
         unique = []
 
         for question in questions:
-            normalized = self.normalized_question(question.question)
+            normalized = self.normalize_question(question.question)
             hash_key = hashlib.md5(normalized.encode()).hexdigest()
 
             if hash_key is not seen:
@@ -87,7 +86,7 @@ class QuestionDuplicator:
 
         return result
 
-    
+
 
 
 

@@ -1,8 +1,9 @@
 
-from pydantic import ValidationError
 import pytest
+from pydantic import ValidationError
 
 from evaluation.schemas import Critique
+
 
 def test_quality_score_rejects_out_of_range():
     with pytest.raises(ValidationError):

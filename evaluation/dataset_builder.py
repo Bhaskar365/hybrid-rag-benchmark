@@ -1,26 +1,41 @@
 
-from collections import Counter, defaultdict, deque
-from dataclasses import asdict
-from datetime import datetime, timezone
 import json
 import logging
 import math
-from pathlib import Path
 import random
-from typing import Callable
+from collections import Counter, defaultdict, deque
+from collections.abc import Callable
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
 from uuid import uuid4
 
-from config import settings
+from config.settings import settings
 from evaluation.calibration import calibrate_critic
 from evaluation.checkpoint_manager import CheckpointManager
 from evaluation.chunk_sampler import ChunkSampler
-from evaluation.config import ANSWER_AGREEMENT_THRESHOLD, DEV_PATH, FINAL_DIR, GENERATED_DIR, PROJECT_ROOT, QUESTION_DISTRIBUTION, TEST_FRACTION, TEST_PATH, GenerationConfig
+from evaluation.config import (
+    ANSWER_AGREEMENT_THRESHOLD,
+    DEV_PATH,
+    FINAL_DIR,
+    GENERATED_DIR,
+    PROJECT_ROOT,
+    QUESTION_DISTRIBUTION,
+    TEST_FRACTION,
+    TEST_PATH,
+    GenerationConfig,
+)
 from evaluation.deduplicator import QuestionDuplicator
 from evaluation.llm_client import LLMClient
 from evaluation.prefilter import prefilter_reason
 from evaluation.question_generator import QuestionGenerator
 from evaluation.question_validator import QuestionValidator
-from evaluation.schemas import EvaluationQuestion, GenerationMetrics, GenerationStatus, RelevantChunk
+from evaluation.schemas import (
+    EvaluationQuestion,
+    GenerationMetrics,
+    GenerationStatus,
+    RelevantChunk,
+)
 from evaluation.splitter import stratified_split
 
 logger = logging.getLogger(__name__)
@@ -120,7 +135,7 @@ class DatasetBuilder:
 
     def _generate_multi_chunk_batch(self, chunks: list[dict[str, any]], batch_size:int, qtype:str) -> list[EvaluationQuestion]:
         """Generate and validate multi-chunk questions."""
-        
+
         GROUP_SIZE_BY_TYPE = {
             "multi_chunk": 2,
             "comparison": 2,
@@ -153,7 +168,7 @@ class DatasetBuilder:
                 generated_questions = batch.questions
 
                 self._save_debug_log(
-                    "generation_success", 
+                    "generation_success",
                     {
                         "question_type": qtype,
                         "group": group,
@@ -173,7 +188,7 @@ class DatasetBuilder:
                 validated = self._validate_batch(generated_questions)
                 valid_questions.extend(validated)
 
-            except Exception as e: 
+            except Exception as e:
                 self.metrics.total_failed += 1
                 self._save_debug_log(
                     "generation_failure",
@@ -191,7 +206,7 @@ class DatasetBuilder:
                 continue
 
         return valid_questions
-        
+
 
     def _generate_single_chunk_batch(self,
                                      chunks: list[dict[str, any]],
@@ -362,7 +377,7 @@ class DatasetBuilder:
                     self.metrics.total_failed += 1
                     logger.exception("Batch failed on attempt %d: %s", attempts, e)
                     continue
-        
+
         except KeyboardInterrupt:
             logger.warning("interrupted; saving checkpoint before exit")
             self._save_checkpoint(valid_questions)
@@ -406,7 +421,7 @@ class DatasetBuilder:
                 continue
 
             logger.info("Validation batch %d/%d done - %d valid so far", batch_number, total_batches, len(valid))
-        
+
         logger.info("Validation accepted %d/%d (%.1f%%)", len(valid), len(questions), 100.0 * len(valid) / max(1, len(questions)))
 
         return valid
@@ -440,7 +455,7 @@ class DatasetBuilder:
 
         self.save_jsonl(raw_questions, GENERATED_DIR / "raw_questions.jsonl")
 
-        after_exact = self.deduplicator.exact_duplicate(raw_questions)
+        after_exact = self.deduplicator.exact_deduplicate(raw_questions)
         self.metrics.total_exact_duplicates = len(raw_questions) - len(after_exact)
 
         deduped = self.deduplicator.semantic_deduplicate(after_exact)
@@ -482,7 +497,7 @@ class DatasetBuilder:
         n_unans = int(len(valid_questions) * UNANSWERABLE_FRACTION)
 
         if n_unans:
-            unans = self._build_answerable_slice(valid_questions, chunks, n_unans)
+            unans = self._build_unanswerable_slice(valid_questions, chunks, n_unans)
             valid_questions.extend(unans)
             logger.info("Added %d synthetic unanswerable questions", len(unans))
 
@@ -500,7 +515,7 @@ class DatasetBuilder:
         with open(path, "w", encoding="utf-8") as f:
             for question in questions:
                 f.write(question.model_dump_json() + "\n")
-    
+
 
     def split(self, questions):
         return stratified_split(questions, TEST_FRACTION, self._rng)
@@ -512,7 +527,7 @@ class DatasetBuilder:
         )
 
         self.checkpoint_manager.save(questions=questions, metrics=self.metrics, config=asdict(self.config))
-        
+
 
     def prefilter(self, questions, chunk_lookup):
         survivors, reasons = [], Counter()
@@ -539,7 +554,7 @@ class DatasetBuilder:
         return survivors
 
 
-    def _build_answerable_slice(self, questions, chunks, n):
+    def _build_unanswerable_slice(self, questions, chunks, n):
         """Questions whose declared chunks genuinely do not contain the answer.
         Reuses the negative-control construction: take a validated question and
         swap in an unrelated chunk as the declared source. The question stays
@@ -564,7 +579,7 @@ class DatasetBuilder:
     def _save_datasets(self, dev_set: list[EvaluationQuestion], test_set: list[EvaluationQuestion]):
         """Save final datasets and metadata."""
         FINAL_DIR.mkdir(parents=True, exist_ok=True)
-        self.save_jsonl(dev_set, DEV_PATH) 
+        self.save_jsonl(dev_set, DEV_PATH)
         self.save_jsonl(test_set, TEST_PATH)
 
         metadata = {
@@ -572,8 +587,8 @@ class DatasetBuilder:
             "test_size": len(test_set),
             "total": len(dev_set) + len(test_set),
             "seed": self._seed,
-            "generation_model": settings.LLMConfig.generation_model,
-            "critic_model": settings.LLMConfig.critic_model,
+            "generation_model": settings.llm.generation_model,
+            "critic_model": settings.llm.critic_model,
             "metrics": self.metrics.model_dump(),
             "config": asdict(self.config),
             "achieved_distribution": dict(self._accepted_counts),
@@ -630,10 +645,10 @@ class DatasetBuilder:
 
         total = max(1, sum(self._accepted_counts.values()))
 
-        
+
         logger.info("Target mix:   %s",
                     {k: f"{v:.0%}" for k, v in QUESTION_DISTRIBUTION.items()})
-        
+
         logger.info("Achieved mix: %s",
                     {k: f"{c/total:.0%}"
                      for k, c in sorted(self._accepted_counts.items())})

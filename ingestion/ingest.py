@@ -53,7 +53,7 @@ def load_docs(folder=DOCS_DIR):
         logger.warning("%d file(s) failed to load: %s", len(failed), [f for f, _ in failed])
     if not docs:
         raise RuntimeError(f"No documents loaded from {folder}")
-    
+
     return docs
 
 

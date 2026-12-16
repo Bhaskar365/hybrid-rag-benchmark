@@ -8,6 +8,7 @@ from evaluation.chunk_loader import load_chunks
 from evaluation.config import CHUNKS_FILE, TARGET_QUESTIONS, GenerationConfig
 from evaluation.dataset_builder import DatasetBuilder
 
+
 def setup_logging(verbose:bool=False):
     level = logging.DEBUG if verbose else logging.INFO
     logging.basicConfig(level=level,
@@ -93,10 +94,10 @@ def main():
         logger.info("\nInterrupted by user. Progress saved to checkpoint.")
         sys.exit(0)
 
-    except Exception as e:
+    except Exception:
         logger.exception("Generation failed")
         sys.exit(1)
-    
+
 
 if __name__ == "__main__":
     main()

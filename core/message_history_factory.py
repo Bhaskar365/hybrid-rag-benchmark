@@ -108,7 +108,7 @@ class RedisMessageHistory(BaseMessageHistory):
         self._history.add_message(message)
 
 
-    def get_message(self) -> list[BaseMessage]:
+    def get_message_history(self) -> list[BaseMessage]:
         return self._history.messages
 
 

@@ -44,8 +44,8 @@ from core.vector_store_factory import VectorStoreFactory
 
 _LANGCHAIN_OK = True
 try:
-    import langchain_community  # noqa: F401
     import langchain_classic  # noqa: F401
+    import langchain_community  # noqa: F401
 except Exception:  # noqa: BLE001
     _LANGCHAIN_OK = False
 

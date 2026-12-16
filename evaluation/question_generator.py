@@ -5,7 +5,6 @@ from evaluation.exceptions import GenerationError
 from evaluation.llm_client import LLMClient
 from evaluation.schemas import EvaluationBatch, GenerationStatus
 
-
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """
@@ -96,7 +95,7 @@ TEXT:
 """
             )
 
-            return "\n".join(parts) 
+            return "\n".join(parts)
 
 
 
@@ -194,4 +193,4 @@ class QuestionGenerator:
         except Exception as e:
             raise GenerationError(f"Failed to generate questions: {e}") from e
 
-    
+

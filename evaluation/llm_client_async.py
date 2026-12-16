@@ -1,21 +1,20 @@
 
 
 import asyncio
-from datetime import datetime, timezone
 import json
 import logging
-from pathlib import Path
 import time
-from typing import Any, Type
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
 
 from langchain_core.exceptions import OutputParserException
 from langchain_openai import ChatOpenAI
 
-from config import settings
-from config.settings import LLMConfig
+from config.settings import LLMConfig, settings
 from evaluation.config import LLM_REQUESTS_PER_MINUTE, LLM_RETRY_ATTEMPTS, LLM_RETRY_DELAY_SECONDS
 from evaluation.exceptions import LLMError
-from evaluation.llm_client import parse_json_safety
+from evaluation.llm_client import parse_json_safely
 from evaluation.question_generator import SYSTEM_PROMPT
 from evaluation.question_validator import QuestionValidator
 from evaluation.schemas import Critique, EvaluationBatch, EvaluationQuestion
@@ -110,7 +109,7 @@ class AsyncLLMClient:
         self,
         runnable,
         raw_client: ChatOpenAI,
-        schema_cls: Type[Any],
+        schema_cls: type[Any],
         system_prompt: str,
         user_prompt: str,
     ):
@@ -126,7 +125,7 @@ class AsyncLLMClient:
         await self.rate_limiter.acquire()
         try:
             return await runnable.ainvoke(messages)
-        except Exception:  
+        except Exception:
             logger.debug("structured output failed; falling back to manual JSON")
             enhanced = (
                 f"{system_prompt}\n\n"
@@ -141,7 +140,7 @@ class AsyncLLMClient:
                     {"role": "user", "content": user_prompt},
                 ]
             )
-            return schema_cls.model_validate(parse_json_safety(resp.content))
+            return schema_cls.model_validate(parse_json_safely(resp.content))
 
 
     async def generate_questions(self, system_prompt: str, user_prompt: str) -> EvaluationBatch:

@@ -13,7 +13,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
 @dataclass
 class LLMConfig:
     """LLM provider configuration."""
@@ -135,7 +134,6 @@ class Settings:
 
         if self.llm.provider == "openrouter" and not self.llm.api_key:
             errors.append("OPENROUTER_API_KEY required when LLM_PROVIDER=openrouter")
-
 
         if self.vector_store.store_type == "pinecone":
             if not self.vector_store.pinecone_api_key:

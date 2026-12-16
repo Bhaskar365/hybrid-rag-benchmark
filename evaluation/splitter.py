@@ -7,11 +7,11 @@ DatasetBuilder so it can be tested without constructing three LLMClients
 and a SentenceTransformer.
 """
 
-from collections import Counter, defaultdict
 import logging
 import math
 import random
-from typing import Sequence, Tuple
+from collections import Counter, defaultdict
+from collections.abc import Sequence
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ def _allocate(counts: dict[str, int], n:int) -> dict[str, int]:
 
     n = min(n, total)
     exact = { key: counts[key] * n / total for key in counts }
-    alloc = { key: int(math.floor(value)) for key, value in exact.values() }
+    alloc = { key: int(math.floor(value)) for key, value in exact.items() }
     order = sorted(counts, key=lambda k: exact[k] - alloc[k],reverse=True)
 
     remainder = n - sum(alloc.values())
@@ -46,14 +46,14 @@ def _allocate(counts: dict[str, int], n:int) -> dict[str, int]:
 
     return alloc
 
-def stratified_split(questions: Sequence, test_fraction: float, rng: random.Random) -> Tuple[list,list]:
+def stratified_split(questions: Sequence, test_fraction: float, rng: random.Random) -> tuple[list,list]:
     """
     Split by question_type proportionally. Returns (dev, test).
 
     Everything not allocated to test goes to dev, so no question is
-    discarded. The previous implementation allocated an absolute TEST_SIZE
-    first and DEV_SIZE from the remainder, so any run with fewer than
-    TEST_SIZE + DEV_SIZE questions silently produced an empty dev set.
+    discarded. The previous implementation allocated an absolute TEST_FRACTION
+    first and DEV_FRACTION from the remainder, so any run with fewer than
+    TEST_FRACTION + DEV_FRACTION questions silently produced an empty dev set.
     """
 
     n = len(questions)
@@ -64,7 +64,7 @@ def stratified_split(questions: Sequence, test_fraction: float, rng: random.Rand
     if n < 20:
         logger.warning("only %d questions; the split will be unreliable", n)
 
-    pools = dict[str,list] = defaultdict(list)
+    pools: dict[str,list] = defaultdict(list)
     for question in questions:
         pools[question.question_type].append(question)
     for pool in pools.values():

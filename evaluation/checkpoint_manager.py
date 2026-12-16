@@ -1,8 +1,8 @@
 
-from datetime import datetime, timezone
 import gzip
 import json
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 
 from evaluation.config import ENABLE_CHECKPOINTING, GENERATED_DIR
@@ -12,13 +12,13 @@ from evaluation.schemas import Checkpoint
 logger = logging.getLogger(__name__)
 
 class CheckpointManager:
-    
+
     def __init__(self, checkpoint_dir: Path | None = None):
         self.checkpoint_dir = checkpoint_dir or GENERATED_DIR / "checkpoints"
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
         self._current_checkpoint: Path | None = None
 
-    
+
     def save(self, questions, metrics, config, checkpoint_name=None) -> Path|None:
         if not ENABLE_CHECKPOINTING:
             return None
@@ -38,7 +38,7 @@ class CheckpointManager:
             self.cleanup_old_checkpoint(keep=5)
             logger.info("Saved checkpoint: %s", path)
             return path
-        
+
         except Exception as e:
             tmp.unlink(missing_ok=True)
             raise CheckpointError(f"Failed to save checkpoint: {e}") from e
@@ -88,4 +88,3 @@ class CheckpointManager:
         for old in checkpoints[keep:]:
             old.unlink()
             logger.info(f"Removed old checkpoint: {old}")
-    

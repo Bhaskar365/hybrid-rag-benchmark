@@ -1,9 +1,10 @@
 
 
+import uuid
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Literal
-import uuid
+
 from pydantic import BaseModel, Field, field_validator
 
 QuestionType = Literal[
@@ -18,7 +19,7 @@ Difficulty = Literal["easy", "medium", "hard"]
 RelevanceType = Literal["primary", "supporting"]
 
 def _utcnow() -> datetime:
-    return datetime.now(timezone.utc) 
+    return datetime.now(timezone.utc)
 
 
 class GenerationStatus(str,Enum):
@@ -54,7 +55,7 @@ class EvaluationQuestion(BaseModel):
         if not v or v == "string":
             return str(uuid.uuid4())
         try:
-            return str(uuid.UUID(str(v)))    
+            return str(uuid.UUID(str(v)))
         except (ValueError, AttributeError, TypeError):
             return str(uuid.uuid4())
 
@@ -92,7 +93,7 @@ class Critique(BaseModel):
             )
         return score
 
-    
+
 class CritiqueBatch(BaseModel):
     critiques: list[Critique]
 

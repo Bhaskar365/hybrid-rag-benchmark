@@ -21,9 +21,9 @@ import argparse
 import asyncio
 import json
 import logging
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 from evaluation.chunk_loader import build_chunk_lookup, load_chunks
 from evaluation.config import CHUNKS_FILE, GENERATED_DIR, LLM_REQUESTS_PER_MINUTE
@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 
 def load_questions(path: Path) -> list[EvaluationQuestion]:
     questions: list[EvaluationQuestion] = []
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             questions.append(EvaluationQuestion.model_validate(json.loads(line)))
     return questions
@@ -46,7 +46,7 @@ def load_questions(path: Path) -> list[EvaluationQuestion]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Async validate RAG dataset")
-    
+
     parser.add_argument(
         "--input",
         type=Path,
@@ -130,7 +130,7 @@ def main() -> None:
 
     logger.info("async: %d/%d valid in %.2fs", len(valid), len(questions), async_elapsed)
 
-    for q, critique, is_valid in results[:3]:
+    for _q, critique, is_valid in results[:3]:
         logger.info("  %s | %.2f | %s", is_valid, critique.quality_score, critique.reason)
 
 

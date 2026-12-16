@@ -192,5 +192,5 @@ class TestLLMClient:
     def test_embed_empty_list_returns_empty(self, _mock_create, _mock_st):
         """Must short-circuit before touching the embedding model."""
         assert LLMClient().embed([]) == []
-    
+
 

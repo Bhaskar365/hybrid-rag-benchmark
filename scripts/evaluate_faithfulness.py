@@ -1,14 +1,14 @@
 
-from functools import lru_cache
 import json
 import re
+from functools import lru_cache
 
 from langchain_ollama import ChatOllama
 
-from config import settings
+import retrieval.rag as rag_module
+from config.settings import settings
 from evaluation.config import RESULTS_DIR, TEST_PATH
 from evaluation.llm_client import extract_json_text
-import retrieval.rag as rag_module
 
 REFUSAL = "I could not find the answer in the provided documents."
 
@@ -38,9 +38,9 @@ REFERENCE ANSWER:
 @lru_cache(maxsize=1)
 def get_judge():
     return ChatOllama(
-        model=settings.settings.llm.critic_model,
+        model=settings.llm.critic_model,
         temperature=0.0,
-        base_url=settings.settings.llm.base_url
+        base_url=settings.llm.base_url
     )
 
 
@@ -52,7 +52,7 @@ def evaluate_faithfulness(dataset):
         answer = result['answer']
         docs = result["context"]
         context = "\n\n".join(
-            f"[{d.metadata.get("citation_id", "?")}] {d.page_content}" for d in docs
+            f"[{d.metadata.get('citation_id', '?')}] {d.page_content}" for d in docs
         )
 
         if answer.strip().startswith(REFUSAL):

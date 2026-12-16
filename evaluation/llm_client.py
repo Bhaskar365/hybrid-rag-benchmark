@@ -1,28 +1,31 @@
 
 
-from functools import wraps
 import json
 import logging
 import re
 import threading
 import time
-from typing import Callable, TypeVar
+from collections.abc import Callable
+from functools import lru_cache, wraps
+from typing import TypeVar
 
-from evaluation.config import EMBEDDING_MODEL, LLM_REQUESTS_PER_MINUTE, LLM_RETRY_ATTEMPTS, LLM_RETRY_DELAY_SECONDS
-from evaluation.exceptions import LLMError
-from evaluation.schemas import AnswerJudgement, BlindAnswer, Critique, EvaluationBatch
-from langchain_openai import ChatOpenAI
-from langchain_ollama import ChatOllama
-from langchain_core.language_models import BaseChatModel
-from langchain_core.exceptions import OutputParserException
 from dotenv import load_dotenv
+from json_repair import repair_json
+from langchain_core.exceptions import OutputParserException
+from langchain_core.language_models import BaseChatModel
+from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 from sentence_transformers import SentenceTransformer
 
 from config.settings import LLMConfig, settings
-
-from functools import lru_cache
-
-from json_repair import repair_json
+from evaluation.config import (
+    EMBEDDING_MODEL,
+    LLM_REQUESTS_PER_MINUTE,
+    LLM_RETRY_ATTEMPTS,
+    LLM_RETRY_DELAY_SECONDS,
+)
+from evaluation.exceptions import LLMError
+from evaluation.schemas import AnswerJudgement, BlindAnswer, Critique, EvaluationBatch
 
 try:
     from langchain_ollama import ChatOllama
@@ -46,12 +49,12 @@ def extract_json_text(raw) -> str:
     text = _content_to_text(raw)
     if m:= _FENCE.search(text):
         return m.group(1).strip()
-    return text.strip()    
+    return text.strip()
 
 
 def strip_thinking(text:str) -> str:
     """Remove <think>...</think> blocks that reasoning checkpoints emit."""
-    
+
     if "</think>" in text:
         text = text.rsplit("</think>", 1)[1]
     elif "<think>" in text:
@@ -71,16 +74,16 @@ def _content_to_text(content) -> str:
     return str(content)
 
 
-def parse_json_safety(text:str) -> dict:
+def parse_json_safely(text:str) -> dict:
     """Parse model output into a dict, tolerating common LLM JSON mistakes."""
 
     text = strip_thinking(_content_to_text(text))
-    
+
     if not text or not text.strip():
         raise ValueError("Empty model output")
-    
+
     data = json.loads(repair_json(text))
-    
+
     if isinstance(data, list):
         data = { "questions": data }
     elif isinstance(data,list) and "question" in data and "questions" not in data:
@@ -95,8 +98,8 @@ def parse_json_safety(text:str) -> dict:
     return data
 
 
-def retry_with_backoff(max_attempts: int = LLM_RETRY_ATTEMPTS, 
-                       base_delay: int = LLM_RETRY_DELAY_SECONDS, 
+def retry_with_backoff(max_attempts: int = LLM_RETRY_ATTEMPTS,
+                       base_delay: int = LLM_RETRY_DELAY_SECONDS,
                        exceptions: tuple = (Exception,),) -> Callable:
 
 
@@ -113,7 +116,7 @@ def retry_with_backoff(max_attempts: int = LLM_RETRY_ATTEMPTS,
                     logger.warning("attempt %d/%d failed: %s", attempt + 1, max_attempts, e)
                     if attempt < max_attempts - 1:
                         time.sleep(base_delay * (2 ** attempt))
-            raise LLMClient(f"Failed after {max_attempts} attempts: {last_exception}") from last_exception
+            raise LLMError(f"Failed after {max_attempts} attempts: {last_exception}") from last_exception
         return wrapper
     return decorator
 
@@ -171,7 +174,7 @@ class LLMFactory:
             base_url=config.base_url
         )
 
-    
+
     @staticmethod
     def _create_ollama_client(config: LLMConfig) -> ChatOllama:
         """Create local Ollama client."""
@@ -201,7 +204,7 @@ class LLMClient:
             base_url=self.config.base_url
         ))
 
-        self.structured_client, self._gen_structured = self._try_structured_output(self.client, EvaluationBatch) 
+        self.structured_client, self._gen_structured = self._try_structured_output(self.client, EvaluationBatch)
         self.structured_critic_client, self._crit_structured = self._try_structured_output(self.critic_client, Critique)
 
         self.structured_judge_client, self._judge_structured = self._try_structured_output(self.critic_client, AnswerJudgement)
@@ -218,7 +221,7 @@ class LLMClient:
 
     def _try_structured_output(self, client: BaseChatModel, schema: type[any]):
         """Return (structured_client, True) or (raw_client, False)."""
-        
+
         try:
             return client.with_structured_output(schema), True
         except Exception as e:
@@ -234,7 +237,7 @@ class LLMClient:
             { "role": "user", "content": user_prompt }
         ])
 
-        return parse_json_safety(response.content)
+        return parse_json_safely(response.content)
 
     @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def probe_json(self, system_prompt:str, user_prompt:str):
@@ -259,7 +262,7 @@ class LLMClient:
             { "role": "user", "content": user_prompt }
         ])
 
-        data = parse_json_safety(response.content)
+        data = parse_json_safely(response.content)
 
         critique_fields = {"answerable", "answer_supported", "quality_score", "reason"}
         if not any(f in data for f in critique_fields):
@@ -295,7 +298,7 @@ class LLMClient:
                 ])
                 if result is None:
                     return OutputParserException("structured output returned no parsed object")
-                
+
                 return result
             except Exception:
                 logger.debug("structured output failed; falling back to manual JSON")
@@ -307,7 +310,7 @@ class LLMClient:
     @retry_with_backoff(exceptions=(Exception, OutputParserException))
     def answer_blind(self, system_prompt: str, user_prompt: str) -> str:
         """Critic answers from the chunks alone, without seeing the proposed ground truth."""
-        
+
         self.rate_limiter.acquire()
         data = self._parse_dict(self.critic_client, system_prompt, user_prompt)
         if isinstance(data.get('questions'), list) and data['questions']:
@@ -333,7 +336,7 @@ class LLMClient:
         content = extract_json_text(response.content)
 
         try:
-            return schema.model_validate(parse_json_safety(response.content))
+            return schema.model_validate(parse_json_safely(response.content))
         except json.JSONDecodeError as e:
             raise ValueError(f"Failed to parse JSON: {e}\nContent: {content[:500]}")
 
@@ -352,8 +355,7 @@ class LLMClient:
                 batch_size=32
             )
             return embeddings.tolist()
-        
+
         except (RuntimeError, OSError, ValueError) as e:
             raise LLMError(f"Embedding generation failed: {e}") from e
 
-    

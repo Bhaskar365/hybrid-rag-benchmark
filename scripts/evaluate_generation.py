@@ -1,15 +1,14 @@
 
 import argparse
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
+import retrieval.rag as rag_module
 from evaluation.config import K_VALUES, RESULTS_DIR, TEST_PATH
 from evaluation.llm_client import LLMClient
 from evaluation.metrics import recall_at_k
 from evaluation.run_evaluation import load_dataset
-
-import retrieval.rag as rag_module
 
 REFUSAL = "I could not find the answer in the provided documents."
 
@@ -136,11 +135,11 @@ def evaluate_generation(dataset):
         )
     return rows
 
-        
+
 
 def build_judge_prompt(item, answer, context_docs) -> str:
     context = "\n\n".join(
-        f"[{d.metadata.get("citation_id", "?")}] {d.page_content}" for d in context_docs
+        f"[{d.metadata.get('citation_id', '?')}] {d.page_content}" for d in context_docs
     )
 
     return (
@@ -180,7 +179,7 @@ def main():
     total = len(dataset)
     if args.limit is not None:
         dataset = dataset[:args.limit]
-    
+
     print(f"Dataset:   {args.dataset}")
     print(f"Questions: {len(dataset)} of {total}")
     print(f"LLM calls: ~{len(dataset) * 2} (1 answer + 1 judge per question)\n")

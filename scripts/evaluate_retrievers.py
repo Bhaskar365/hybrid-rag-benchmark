@@ -1,13 +1,14 @@
 
 import argparse
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 from evaluation.config import K_VALUES, RESULTS_DIR, TEST_PATH
 from evaluation.retriever_adapter import RetrieverAdapter
 from evaluation.run_evaluation import aggregate, evaluate, load_dataset
 from ingestion.vectorstore import verify_corpus_consistency
+
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Score retrievers with Recall@k / nDCG@k / MRR. No LLM required.")
@@ -72,7 +73,7 @@ def main():
         dataset = dataset[: args.limit]
 
     answerable = sum(1 for q in dataset if q.answerable_from_dataset)
-    
+
     print(f"Dataset:    {args.dataset}")
     print(f"Questions:  {len(dataset)} of {total}")
     print(f"Scored: {answerable} answerable"

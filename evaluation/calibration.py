@@ -12,6 +12,7 @@ import random
 
 from evaluation.question_validator import QuestionValidator
 from evaluation.schemas import EvaluationQuestion
+
 logger = logging.getLogger(__name__)
 
 CALIBRATION_MIN_REJECTION_RATE = 0.80
@@ -69,5 +70,5 @@ def calibrate_critic(
         if abort_on_failure:
             raise RuntimeError(message)
         logger.error(message)
-    
+
     return rate

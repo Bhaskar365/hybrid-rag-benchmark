@@ -2,9 +2,8 @@
 """Paired comparison of retrievers. Same questions, so marginal CIs are the wrong test."""
 
 import json
-from pathlib import Path
 import random
-
+from pathlib import Path
 
 R = Path("data/evaluation/results")
 TAG = "test"
@@ -31,11 +30,14 @@ def paired_boostrap(a, b, metric, iters=10000, seed=0):
     means.append(s)
     return obs, means[int(0.025 * iters)], means[int(0.975 * iters)]
 
+def hit(r,k):
+    return 1 if r[f"recall@{k}"] > 0 else 0
+
 
 def mcnemar(a, b, k=10):
     """Discordant pairs on hit@k: did each retriever find any relevant chunk?"""
     hit = lambda r: 1 if r[f"recall@{k}"] > 0 else 0
-    a_only = sum(1 for q in qids if hit(by_name[a][q]) and not hit(by_name[b][q])) 
+    a_only = sum(1 for q in qids if hit(by_name[a][q]) and not hit(by_name[b][q]))
     b_only = sum(1 for q in qids if hit(by_name[b][q]) and not hit(by_name[a][q]))
     both = sum(1 for q in qids if hit(by_name[a][q]) and hit(by_name[b][q]))
     neither = len(qids) - a_only - b_only - both

@@ -10,7 +10,6 @@ from evaluation.llm_client import LLMClient
 from evaluation.question_generator import _truncate
 from evaluation.schemas import Critique, EvaluationQuestion
 
-
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """
@@ -117,17 +116,17 @@ class QuestionValidator:
       self.SYSTEM_PROMPT = SYSTEM_PROMPT
 
 
-   def validate(self, question: EvaluationQuestion, chunks: list[dict[str, any]]) -> Critique:   
-      """Validate a single question."""   
+   def validate(self, question: EvaluationQuestion, chunks: list[dict[str, any]]) -> Critique:
+      """Validate a single question."""
       prompt = self.build_validation_prompt(question, chunks)
-      
+
       try:
          critique = self.llm.critique_question(self.SYSTEM_PROMPT, prompt)
          return critique
-      
+
       except Exception as e:
          raise ValidationError(f"Validation failed for question {question.question_id}: {e}")
-   
+
 
    def build_validation_prompt(self, question, chunks) -> str:
       return build_validation_prompt(question, chunks)
@@ -149,8 +148,8 @@ class QuestionValidator:
       return bool(data.get("answerable"), False)
 
 
-   def validate_batch(self, 
-                      questions: list[EvaluationQuestion], 
+   def validate_batch(self,
+                      questions: list[EvaluationQuestion],
                       chunk_lookup: dict[str, dict[str, any]]) -> list[tuple[EvaluationQuestion, Critique, bool]]:
       results = []
 
@@ -184,7 +183,7 @@ class QuestionValidator:
 
                question.generation_metadata.setdefault("validation", {}).update({
                   "blind_answer_agreement": agreement,
-                  "blind_answer": model_answer 
+                  "blind_answer": model_answer
                })
 
                if agreement < ANSWER_AGREEMENT_THRESHOLD:

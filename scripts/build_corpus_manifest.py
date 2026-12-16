@@ -23,10 +23,9 @@ import argparse
 import csv
 import hashlib
 import json
-from pathlib import Path
 import re
 import sys
-
+from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = PROJECT_ROOT / "docs"
@@ -90,7 +89,7 @@ def write_sources_skeleton(filenames) -> None:
     """Create the CSV once; never overwrite hand-entered metadata."""
     existing = load_sources()
     rows = [
-        existing.get(name) or 
+        existing.get(name) or
         {"filename": name, "title": humanize(name), "authors": "", "year": "", "url": ""}
             for name in filenames
         ]
@@ -152,7 +151,7 @@ def render_markdown(manifest: dict) -> str:
     ]
 
     for i,p in enumerate(manifest["papers"], 1):
-        link = f"[link]({p["url"]})" if p["url"] else "_add url_"
+        link = f"[link]({p['url']})" if p["url"] else "_add url_"
         lines.append(
             f"| {i} | {p['title']} | {p['year'] or '-'} | `{p['filename']}` | "
             f"{p['pages'] if p['pages'] is not None else '-'} | {p['chunks']} | {link} |"

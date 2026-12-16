@@ -39,7 +39,7 @@ def prefilter_reason(question: EvaluationQuestion, chunk_lookup: dict[str, dict[
     if not (MIN_ANSWER_CHARS <= len(a) <= MAX_ANSWER_CHARS):
         return "answer_length"
     if not q.endswith("?"):
-        return "not_a_question"    
+        return "not_a_question"
 
     lowered = q.lower()
     if any(phrase in lowered for phrase in META_PHRASES):
@@ -65,5 +65,5 @@ def prefilter_reason(question: EvaluationQuestion, chunk_lookup: dict[str, dict[
         return "question_ungrounded_in_source"
 
     return None
-    
+
 

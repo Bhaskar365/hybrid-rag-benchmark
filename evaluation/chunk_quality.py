@@ -1,15 +1,15 @@
 
 
-from collections import Counter
 import re
+from collections import Counter
 
 _BIB_PATTERNS = (
-    r"^\s*\[\d+\]\s",              
+    r"^\s*\[\d+\]\s",
     r"^\s*References\s*$",
     r"^\s*Bibliography\s*$",
     r"\bIn Proceedings of\b",
     r"\barXiv preprint\b",
-    r"\bpp\.\s*\d+\s*[-–]\s*\d+",  
+    r"\bpp\.\s*\d+\s*[-–]\s*\d+",
     r"\bet al\.\s*\d{4}\b",
 )
 
