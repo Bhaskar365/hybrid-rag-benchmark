@@ -10,8 +10,9 @@ venv/
 .rag_venv
 rag_venv
 
-\rag_venv
-D:\RAG\.rag_venv
+/rag_venv
+/.rag_venv
+
 
 # Secrets
 .env
@@ -27,7 +28,5 @@ data/evaluation/generated/
 data/evaluation/results/
 data/evaluation/final/
 
-# Source PDFs (~40 MB) - document how to obtain them in the README
-docs
+# Source PDFs (~36 MB to ~40 MB, third-party) - see docs/PAPERS.md
 docs/*.pdf
-!docs/.gitkeep
