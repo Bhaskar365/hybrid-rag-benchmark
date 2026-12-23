@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 from langchain_chroma import Chroma
 
 from evaluation.chunk_loader import load_chunks
+from evaluation.config import CHUNKS_FILE
 from ingestion.embed import get_embedding
 
 load_dotenv()
@@ -105,7 +106,7 @@ def verify_corpus_consistency() -> None:
 
     db_ids = set(load_vectorstore().get(include=[])['ids'])
     pkl_ids = { d.metadata["chunk_id"] for d in load_documents() }
-    jsonl_ids = { c["chunk_id"] for c in load_chunks() }
+    jsonl_ids = { c['chunk_id'] for c in load_chunks(CHUNKS_FILE) }
 
     if db_ids == pkl_ids == jsonl_ids:
         logger.info("Corpus consistent: %d chunks across all three stores", len(db_ids))

@@ -137,7 +137,7 @@ def main():
         print(json.dumps(summary, indent=2))
         print()
 
-    save_json(comparison, args.out / f"{name}_results{suffix}.json")
+    save_json(comparison, args.out / f"comparison{suffix}.json")
     print(f"Wrote {args.out / f'comparison{suffix}.json'}")
 
 

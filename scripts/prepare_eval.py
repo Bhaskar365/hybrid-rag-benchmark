@@ -141,33 +141,43 @@ def cmd_import_zip(args) -> int:
         if not p.is_file():
             continue
         lines = sum(1 for _ in p.open(encoding="utf-8", errors="ignore"))
-        got = sha16(p)
+        full = sha256_hex(p)
+        got = full[:16]
         entry = manifest.get(p.name) if isinstance(manifest, dict) else None
         verdict = ""
         if isinstance(entry, dict) and "sha256" in entry:
-            if entry["sha256"] == got and entry.get("bytes") == p.stat().st_size:
-                verdict, matched = "match", matched+1
+            # The manifest records the full 64-char digest; this report shows a
+            # 16-char prefix for width. Compare at whatever length the manifest
+            # recorded, or a full digest never equals a prefix and every file
+            # reports "differs" regardless of what was actually downloaded.
+            recorded = str(entry["sha256"])
+            same_hash = bool(recorded) and full[:len(recorded)] == recorded
+            if same_hash and entry.get("bytes") == p.stat().st_size:
+                verdict, matched = "match", matched + 1
             else:
-                verdict, stale = "differs", stale+1
+                verdict, stale = "differs", stale + 1
         print(f"  {p.name:32} {lines:6} {p.stat().st_size:10}  {got}  {verdict}")
 
     print()
-    # MANIFEST.json is NOT written by the generation pipeline - grep the script
-    # for MANIFEST and you get zero hits. It was produced by a separate cell
-    # after an earlier run and then sat in /kaggle/working while later runs
-    # overwrote the files around it. So "differs" means "this file is newer
-    # than the manifest", which is the normal case for a fresh run, not
-    # corruption. A truncated download shows up in the integrity check below.
+    # The generation pipeline does not write MANIFEST.json - grep it for
+    # MANIFEST and you get zero hits. Older archives therefore carry a manifest
+    # left behind by a separate cell from an EARLIER run, which later runs
+    # overwrote the files around, so "differs" there meant "newer than the
+    # manifest" rather than "corrupt". Archives built by the bundling cell get
+    # a manifest generated at download time, and for those a mismatch is a
+    # real signal. Both cases are reported; the integrity check below is what
+    # catches a truncated download either way.
     if stale and matched:
         print(f"{WARN} {stale} file(s) differ from MANIFEST.json and {matched} "
-              f"match. The manifest is stale: it describes an earlier run and")
-        print("       the pipeline never regenerates it. Judge the download by")
-        print("       the integrity check below, not by the manifest.")
+              f"match. A partial match usually means the manifest predates")
+        print("       this run. Judge the download by the integrity check below.")
     elif stale and not matched:
-        print(f"{WARN} every hashed file differs from MANIFEST.json - the "
-              f"manifest belongs to a different run entirely")
+        print(f"{WARN} every hashed file differs from MANIFEST.json - either "
+              f"the manifest belongs to a different run entirely, or the")
+        print("       download is damaged. The integrity check below tells you "
+              "which.")
     elif matched:
-        print(f"{OK} every hashed file matches MANIFEST.json")
+        print(f"{OK} all {matched} hashed files match MANIFEST.json")
 
     problems = integrity_check(folder)
     print()
@@ -399,12 +409,16 @@ def describe_corpus(path: Path) -> dict|None:
     }
 
 
-def sha16(path: Path) -> str:
+def sha256_hex(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
         for block in iter(lambda: f.read(65536), b""):
             h.update(block)
-    return h.hexdigest()[:16]
+    return h.hexdigest()
+
+
+def sha16(path: Path) -> str:
+    return sha256_hex(path)[:16]
 
 
 def slug_style(chunks: list) -> str:

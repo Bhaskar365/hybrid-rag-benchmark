@@ -18,7 +18,7 @@ qids = sorted(set.intersection(*(set(v) for v in by_name.values())))
 print(f"questions common to all four retrievers: {len(qids)}\n")
 
 
-def paired_boostrap(a, b, metric, iters=10000, seed=0):
+def paired_bootstrap(a, b, metric, iters=10000, seed=0):
     """CI on the per-question mean difference a - b."""
     rng = random.Random(seed)
     da = [ by_name[a][q][metric] - by_name[b][q][metric] for q in qids ]
@@ -27,11 +27,9 @@ def paired_boostrap(a, b, metric, iters=10000, seed=0):
     n = len(da)
     for _ in range(iters):
         s = sum(da[rng.randrange(n)] for _ in range(n)) / n
-    means.append(s)
+        means.append(s)
+    means.sort()
     return obs, means[int(0.025 * iters)], means[int(0.975 * iters)]
-
-def hit(r,k):
-    return 1 if r[f"recall@{k}"] > 0 else 0
 
 
 def mcnemar(a, b, k=10):
@@ -52,7 +50,7 @@ print("PAIRED difference in recall@10 (10,000 bootstrap resamples over questions
 print(f"{'comparison':34} {'diff':>7} {'95% CI':>20}  significant?")
 
 for a,b in PAIRS:
-    obs, lo, hi = paired_boostrap(a, b, "recall@10")
+    obs, lo, hi = paired_bootstrap(a, b, "recall@10")
     sig = "yes" if (lo > 0 or hi < 0) else "NO - interval spans 0"
     print(f"  {a} - {b:22} {obs:+7.3f}   [{lo:+.3f}, {hi:+.3f}]  {sig}")
 
