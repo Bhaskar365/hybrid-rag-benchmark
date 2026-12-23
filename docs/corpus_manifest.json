@@ -1,6 +1,5 @@
 {
   "n_documents": 31,
-  "n_chunks": 1966,
   "corpus_sha": "d9bcf001886e",
   "papers": [
     {
@@ -25,7 +24,7 @@
       "sha256": "3ffc05cd484c56e33fc8806b17df9607043b336dd5c6c6ede83cd87955d23f1f",
       "size_bytes": 629958,
       "pages": 16,
-      "chunks": 48
+      "chunks": 47
     },
     {
       "filename": "AttentionIsAllYouNeed.pdf",
@@ -49,7 +48,7 @@
       "sha256": "1925755aeb627123d1a63c66f02e5aa2432f7e92751a02bea7c8c3b6bbb6ec33",
       "size_bytes": 2094824,
       "pages": 24,
-      "chunks": 80
+      "chunks": 79
     },
     {
       "filename": "BERT_Pre_training_of_Deep_Bidirectional_Transformers_for_Language_Understanding.pdf",
@@ -97,7 +96,7 @@
       "sha256": "b7748dd0963e0d256ef3e31b0513ecb0909acf76b47d0ff05e70a4899f5ad504",
       "size_bytes": 6315955,
       "pages": 17,
-      "chunks": 74
+      "chunks": 73
     },
     {
       "filename": "COMET_A_Neural_Framework_for_MT_Evaluation.pdf",
@@ -109,7 +108,7 @@
       "sha256": "b852d8db07905ed912366d06e898a40388bc7de5abb0a9ce310bac0e5b8947b3",
       "size_bytes": 587567,
       "pages": 18,
-      "chunks": 47
+      "chunks": 45
     },
     {
       "filename": "Deep_learning_hilton_bengio_lecun.pdf",
@@ -169,7 +168,7 @@
       "sha256": "97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
       "size_bytes": 6768044,
       "pages": 75,
-      "chunks": 205
+      "chunks": 204
     },
     {
       "filename": "Learning_to_rank_with_(a lot of)_word_features.pdf",
@@ -217,7 +216,7 @@
       "sha256": "528f1e69d968c71eb401ea32475651c111de5b60f53532260ccd745e26f2a145",
       "size_bytes": 771634,
       "pages": 25,
-      "chunks": 87
+      "chunks": 85
     },
     {
       "filename": "Not_as_Sweet_by_Another_Name_An_Empirical_Study_of.pdf",
@@ -229,7 +228,7 @@
       "sha256": "f6004bcd215b31b2a48cde21ea175e3f472779bef9827c4bd1a085a9ac3c14dc",
       "size_bytes": 1444208,
       "pages": 13,
-      "chunks": 87
+      "chunks": 85
     },
     {
       "filename": "okapi_trec3.pdf",
@@ -241,7 +240,7 @@
       "sha256": "33a65b2a15934ecb5cbb5610a27ece7f1407435198268dc48a55acdfbfd9af55",
       "size_bytes": 347630,
       "pages": 18,
-      "chunks": 64
+      "chunks": 63
     },
     {
       "filename": "randomforest2001.pdf",
@@ -265,7 +264,7 @@
       "sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
       "size_bytes": 77520,
       "pages": 8,
-      "chunks": 32
+      "chunks": 31
     },
     {
       "filename": "SELFCHECKGPT_Zero_Resource_BlackBox_Hallucination_Detection_for_Generative_Large_Language_Models.pdf",
@@ -277,7 +276,7 @@
       "sha256": "6eaf694cd39a7273d2ff020676cafec1c9eefeea616bbed43e77ff2cefc5b5fa",
       "size_bytes": 903117,
       "pages": 14,
-      "chunks": 45
+      "chunks": 44
     },
     {
       "filename": "Sentence_BERT_Sentence_Embeddings_using_Siamese_BERT_Networks.pdf",
@@ -313,7 +312,7 @@
       "sha256": "561361e49eb22df6f5e14f8c19d681c6b596891f07057fc43703394383233002",
       "size_bytes": 2376602,
       "pages": 25,
-      "chunks": 44
+      "chunks": 43
     },
     {
       "filename": "The_Probabilistic_Relevance_Framework_BM25_and_Beyond.pdf",
@@ -337,7 +336,7 @@
       "sha256": "c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
       "size_bytes": 1797405,
       "pages": 68,
-      "chunks": 164
+      "chunks": 163
     },
     {
       "filename": "TruthfulQA_Measuring_How_Models_Mimic_Human_Falsehoods.pdf",
@@ -375,5 +374,6 @@
       "pages": 10,
       "chunks": 44
     }
-  ]
+  ],
+  "n_chunks": 1951
 }
