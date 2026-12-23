@@ -10,10 +10,6 @@ venv/
 .rag_venv
 rag_venv
 
-/rag_venv
-/.rag_venv
-
-
 # Secrets
 .env
 .env.local
@@ -22,11 +18,13 @@ rag_venv
 vector_db/
 logs/
 reports/
-data
-data/chunks.jsonl
+
 data/evaluation/generated/
-data/evaluation/results/
-data/evaluation/final/
+
+# Staging areas for Kaggle artifact import (local only)
+_kaggle_import/
+_backups/
+
 
 # Source PDFs (~36 MB to ~40 MB, third-party) - see docs/PAPERS.md
 docs/*.pdf

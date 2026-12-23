@@ -2,20 +2,23 @@
 import math
 
 
-def recall_at_k(retrieved: list[str], relevant: set[str], k:int) -> float:
+def recall_at_k(retrieved: list[str], relevant: set[str], k: int) -> float:
     if not relevant:
         return 0.0
     hits = set(_dedupe(retrieved)[:k]) & set(relevant)
     return len(hits) / len(relevant)
 
 
+
 def _dedupe(retrieved: list[str]) -> list[str]:
+    """Preserve rank order, drop repeats. Fusion retrievers can emit duplicates."""
     seen, out = set(), []
     for cid in retrieved:
         if cid not in seen:
             seen.add(cid)
             out.append(cid)
     return out
+
 
 
 def ndcg_at_k(retrieved: list[str], relevance: dict[str, int], k: int,) -> float:
@@ -49,3 +52,7 @@ def reciprocal_rank(retrieved: list[str], relevant: set[str]) -> float:
             return 1.0 / rank
     return 0.0
 
+
+
+def hit_at_k(retrieved: list[str], relevant: set[str], k: int) -> int:
+    return int(any(cid in relevant for cid in _dedupe(retrieved)[:k]))

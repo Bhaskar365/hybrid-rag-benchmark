@@ -127,9 +127,9 @@ def build() -> dict:
     corpus_sha = hashlib.sha256("".join(p["sha256"] for p in papers).encode()).hexdigest()[:12]
     return {
         "n_documents": len(papers),
-        "n_corpus": sum(p["chunks"] for p in papers),
         "corpus_sha": corpus_sha,
-        "papers": papers
+        "papers": papers,
+        "n_chunks": sum(p["chunks"] for p in papers),
     }
 
 

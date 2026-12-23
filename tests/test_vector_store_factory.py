@@ -18,7 +18,8 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from core.vector_store_factory import FAISSVectorStore, VectorStoreFactory
+import core.vector_store_factory as vsf
+from core.vector_store_factory import VectorStoreFactory
 from evaluation.exceptions import LLMError
 from evaluation.llm_client import LLMClient, RateLimiter
 
@@ -31,28 +32,27 @@ def _clear_factory_cache():
     yield
     VectorStoreFactory.clear_cache()
 
-
-
 # ---------------------------------------------------------------------------
 # VectorStoreFactory
 # ---------------------------------------------------------------------------
 
+
+
 @patch("core.vector_store_factory.HuggingFaceEmbeddings")
 def test_faiss_factory_creation(_mock_emb):
-    store = VectorStoreFactory.create(store_type="faiss")
-    assert isinstance(store, FAISSVectorStore)
-
+    store = vsf.VectorStoreFactory.create(store_type="faiss")
+    assert isinstance(store, vsf.FAISSVectorStore)
 
 @patch("core.vector_store_factory.HuggingFaceEmbeddings")
 @patch(
     "core.vector_store_factory.PineconeVectorStoreWrapper",
-    side_effect=Exception("no creds")
+    side_effect=Exception("no creds"),
 )
+
 def test_pinecone_fallback(_mock_pc, _mock_emb):
     """store_type=pinecone with a failing init must degrade to FAISS."""
-    store = VectorStoreFactory.create(store_type="pinecone")
-    assert isinstance(store, FAISSVectorStore)
-
+    store = vsf.VectorStoreFactory.create(store_type="pinecone")
+    assert isinstance(store, vsf.FAISSVectorStore)
 
 @patch("core.vector_store_factory.HuggingFaceEmbeddings")
 def test_cache_returns_the_same_instance(_mock_emb):
@@ -60,13 +60,13 @@ def test_cache_returns_the_same_instance(_mock_emb):
     b = VectorStoreFactory.create(store_type="faiss")
     assert a is b
 
-
 @pytest.mark.xfail(
     reason="VectorStoreFactory.create still builds HuggingFaceEmbeddings before "
            "checking its own cache. Flips to pass once the cache-key-first "
            "reordering is applied (scan.md H11).",
     strict=False,
 )
+
 @patch("core.vector_store_factory.HuggingFaceEmbeddings")
 def test_cache_hit_does_not_build_an_embedding_model(mock_emb):
     """create() instantiates HuggingFaceEmbeddings before checking its own
@@ -77,10 +77,9 @@ def test_cache_hit_does_not_build_an_embedding_model(mock_emb):
     VectorStoreFactory.create(store_type="faiss")
     assert mock_emb.call_count == calls_after_first
 
-
 # ---------------------------------------------------------------------------
 # RateLimiter
-# -------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 class TestRateLimiter:
 
@@ -111,7 +110,6 @@ class TestRateLimiter:
         assert slept, "second acquire should have slept"
         assert abs(slept[0] - 0.9) < 1e-6, f"expected ~0.9s, got {slept[0]}"
 
-
     def test_no_sleep_when_interval_already_elapsed(self, monkeypatch):
         slept = []
         monkeypatch.setattr(time, "sleep", slept.append)
@@ -125,11 +123,9 @@ class TestRateLimiter:
 
         assert slept == []
 
-
     def test_min_interval_derives_from_rpm(self):
         assert RateLimiter(requests_per_minute=30).min_interval == pytest.approx(2.0)
         assert RateLimiter(requests_per_minute=60).min_interval == pytest.approx(1.0)
-
 
 # ---------------------------------------------------------------------------
 # LLMClient
@@ -152,17 +148,15 @@ class TestLLMClient:
         That is 3 invoke calls across 2 retry attempts via two different code
         paths - not "three retries", which is what the original test claimed.
         """
-
-        monkeypatch.chdir(tmp_path)
+        monkeypatch.chdir(tmp_path)          # _save_llm_failure writes logs/
 
         mock_instance = Mock()
         mock_instance.with_structured_output.return_value = mock_instance
         mock_instance.invoke.side_effect = [
-            Exception("Timeout"),
-            Exception("Timeout"),
-            Mock(questions=[])
+            Exception("Timeout"),            # attempt 1: structured
+            Exception("Timeout"),            # attempt 1: manual-JSON fallback
+            Mock(questions=[]),              # attempt 2: structured -> success
         ]
-
         mock_create.return_value = mock_instance
 
         result = LLMClient().generate_questions("system", "user")
@@ -170,12 +164,12 @@ class TestLLMClient:
         assert mock_instance.invoke.call_count == 3
         assert result is not None
 
-
     @patch("evaluation.llm_client.SentenceTransformer")
     @patch("evaluation.llm_client.LLMFactory.create")
     def test_generate_questions_raises_after_exhausting_retries(
         self, mock_create, _mock_st, tmp_path, monkeypatch
     ):
+
         monkeypatch.chdir(tmp_path)
 
         mock_instance = Mock()
@@ -186,11 +180,9 @@ class TestLLMClient:
         with pytest.raises(LLMError, match="Failed after"):
             LLMClient().generate_questions("system", "user")
 
-
     @patch("evaluation.llm_client.SentenceTransformer")
     @patch("evaluation.llm_client.LLMFactory.create")
     def test_embed_empty_list_returns_empty(self, _mock_create, _mock_st):
         """Must short-circuit before touching the embedding model."""
         assert LLMClient().embed([]) == []
-
 
