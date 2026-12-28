@@ -21,6 +21,17 @@ reports/
 
 data/evaluation/generated/
 
+
+# Stray logs and archives
+*.log
+*.zip
+
+# Model and HF caches
+.cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
 # Staging areas for Kaggle artifact import (local only)
 _kaggle_import/
 _backups/
@@ -28,3 +39,10 @@ _backups/
 
 # Source PDFs (~36 MB to ~40 MB, third-party) - see docs/PAPERS.md
 docs/*.pdf
+
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
