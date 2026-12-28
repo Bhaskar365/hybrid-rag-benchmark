@@ -1,0 +1,100 @@
+{
+  "dev_size": 92,
+  "test_size": 92,
+  "total": 184,
+  "seed": 42,
+  "generation_model": "Qwen/Qwen2.5-7B-Instruct",
+  "critic_model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "generation_skipped": true,
+  "raw_questions_mtime": "2026-12-19T07:13:06.024400+00:00",
+  "generator_prompt_sha256": "68ea617b4d9d8e69",
+  "unanswerable_in_dev": 8,
+  "unanswerable_in_test": 8,
+  "metrics": {
+    "total_attempted": 0,
+    "total_generated": 0,
+    "total_valid": 3,
+    "total_rejected": 646,
+    "total_failed": 0,
+    "total_exact_duplicates": 14,
+    "total_semantic_duplicates": 17,
+    "total_prefilter_rejected": 110,
+    "total_multi_source_demoted": 0,
+    "total_multi_source_rejected": 155,
+    "total_entailment_rejected": 45,
+    "total_blind_answer_rejected": 18,
+    "calibration_rejection_rate": 1.0,
+    "calibration_acceptance_rate": 0.3,
+    "prefilter_reasons": {
+      "prefilter_meta_reference": 37,
+      "prefilter_question_ungrounded_in_source": 28,
+      "prefilter_answer_length": 11,
+      "prefilter_answer_is_copied_sentence": 27,
+      "prefilter_source_is_reference_list": 6,
+      "prefilter_whole_document_question": 1
+    },
+    "rejection_reasons": {
+      "not_answerable": 371,
+      "low_quality_score": 468,
+      "answer_unsupported": 45,
+      "blind_answer_disagreement": 18,
+      "outside_knowledge": 2
+    },
+    "score_histogram": {
+      "0.20": 230,
+      "0.60": 48,
+      "0.65": 6,
+      "0.40": 23,
+      "0.50": 69,
+      "0.00": 17,
+      "0.10": 72,
+      "0.30": 30,
+      "0.35": 6,
+      "0.85": 1,
+      "0.55": 9,
+      "0.70": 12,
+      "0.45": 5,
+      "0.25": 7,
+      "0.75": 3,
+      "0.80": 1
+    },
+    "start_time": "2026-12-19T10:23:10.475889Z",
+    "end_time": "2026-12-19T12:40:53.678105Z",
+    "total_entailment_parse_failures": 1,
+    "success_rate": null,
+    "duration_seconds": 8263.202216,
+    "advisory_flags": {
+      "answer_unsupported_advisory": 467,
+      "missing_information_advisory": 442,
+      "chunks_incorrect_advisory": 10
+    }
+  },
+  "config": {
+    "target_questions": 200,
+    "over_generation_factor": 5,
+    "min_quality_score": 0.6,
+    "semantic_duplicate_threshold": 0.9,
+    "test_fraction": 0.5,
+    "unanswerable_fraction": 0.1,
+    "max_chunk_chars": 1500,
+    "blind_answer_check": true,
+    "answer_agreement_threshold": 0.45,
+    "single_chunk_check": true,
+    "gen_batch_size": 2,
+    "critique_batch_size": 2,
+    "use_4bit": true,
+    "enforced_gates": [
+      "answerable",
+      "not outside_knowledge",
+      "quality_score >= 0.6",
+      "dedicated entailment check",
+      "blind_answer_agreement >= 0.45"
+    ],
+    "advisory_only": [
+      "chunks_correct",
+      "missing_information"
+    ],
+    "demote_on_single_chunk_sufficient": false
+  }
+}

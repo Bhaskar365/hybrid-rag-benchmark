@@ -1,0 +1,2283 @@
+[
+  {
+    "question_id": "f2829b8c-b7d8-4006-a1a5-0d42b3bb7e5f",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c66",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c11",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c25",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c9",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c20",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c67",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c21",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c26",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c12",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c46"
+    ],
+    "relevant": [
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c11"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "9c3e3bc8-c315-42a2-83be-be31bf5fb8aa",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c119",
+      "training_language_models_to_follow-instructions_with_human_feedback_c29",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c6",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c18",
+      "training_language_models_to_follow-instructions_with_human_feedback_c30",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c10",
+      "language_models_are_few_shot_learners_c103",
+      "training_language_models_to_follow-instructions_with_human_feedback_c78",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c28",
+      "training_language_models_to_follow-instructions_with_human_feedback_c120"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c119"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "16842e9a-85df-407a-9651-0a4b58e367b6",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c2",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c74",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c33",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c27",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c0",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c68",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c88",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c28",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c26"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c28"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 1.0,
+    "ndcg@10": 0.3010299956639812,
+    "reciprocal_rank": 0.1111111111111111
+  },
+  {
+    "question_id": "08dd138f-3710-4a29-a09e-000681a8cef5",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c78",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c77",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c60",
+      "learning_to_rank_with_(a-lot-of)_word_features_c20",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c2",
+      "learning_to_rank_with_(a-lot-of)_word_features_c22",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c48",
+      "learning_to_rank_with_(a-lot-of)_word_features_c2",
+      "splade_sparse_lexical_and_expansion_model_for_first_stage_ranking_c10"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c78"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "cd902e7a-e1a9-4058-85e7-ffd2a50ffe6f",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c13",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c56",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c25",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c14",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c20",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c69",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c54",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c6",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c24",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c24"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c13"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "7b57a15c-9854-4b57-9e9e-028e503eb188",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c13",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c17",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c15",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c8",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c2",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c0",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c58",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c74",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c10"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c13"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "9a5b7e6d-02b7-4b0d-b68b-e9434c2a6dae",
+    "retrieved": [
+      "xgboost_a_scalable_tree_boosting_system_c9",
+      "xgboost_a_scalable_tree_boosting_system_c11",
+      "xgboost_a_scalable_tree_boosting_system_c29",
+      "xgboost_a_scalable_tree_boosting_system_c34",
+      "xgboost_a_scalable_tree_boosting_system_c19",
+      "xgboost_a_scalable_tree_boosting_system_c6",
+      "xgboost_a_scalable_tree_boosting_system_c17",
+      "xgboost_a_scalable_tree_boosting_system_c7",
+      "xgboost_a_scalable_tree_boosting_system_c10",
+      "randomforest2001_c5"
+    ],
+    "relevant": [
+      "xgboost_a_scalable_tree_boosting_system_c9"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "e43773e5-675c-4641-b5fa-63b28e7351f9",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c10",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c11",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c6",
+      "learning_to_rank_with_(a-lot-of)_word_features_c2",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c5",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c5",
+      "splade_sparse_lexical_and_expansion_model_for_first_stage_ranking_c11",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c8",
+      "splade_sparse_lexical_and_expansion_model_for_first_stage_ranking_c18"
+    ],
+    "relevant": [
+      "learning_to_rank_with_(a-lot-of)_word_features_c7"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "2879bcb2-2cee-48e7-832d-6b3c751831a2",
+    "retrieved": [
+      "cider_consensus_based_image_description_evaluation_c5",
+      "cider_consensus_based_image_description_evaluation_c10",
+      "cider_consensus_based_image_description_evaluation_c9",
+      "cider_consensus_based_image_description_evaluation_c15",
+      "cider_consensus_based_image_description_evaluation_c0",
+      "cider_consensus_based_image_description_evaluation_c29",
+      "cider_consensus_based_image_description_evaluation_c4",
+      "cider_consensus_based_image_description_evaluation_c18",
+      "cider_consensus_based_image_description_evaluation_c16",
+      "cider_consensus_based_image_description_evaluation_c22"
+    ],
+    "relevant": [
+      "cider_consensus_based_image_description_evaluation_c5"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "28b97114-dfd5-4f32-85f3-d9a0c3ba4aff",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c67",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c88",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c91",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c96",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c0",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c93",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c63",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c97",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c2"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "f9bd58e1-9027-4830-80ea-e95dc91de091",
+    "retrieved": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c40",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c24",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c30",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c8",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c26",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c50",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c18",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c2",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c44",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c51"
+    ],
+    "relevant": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c40"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "00ad3f37-b72e-4cb6-9ce1-3d2e8396541a",
+    "retrieved": [
+      "xgboost_a_scalable_tree_boosting_system_c22",
+      "xgboost_a_scalable_tree_boosting_system_c12",
+      "xgboost_a_scalable_tree_boosting_system_c24",
+      "xgboost_a_scalable_tree_boosting_system_c23",
+      "xgboost_a_scalable_tree_boosting_system_c11",
+      "xgboost_a_scalable_tree_boosting_system_c34",
+      "xgboost_a_scalable_tree_boosting_system_c33",
+      "xgboost_a_scalable_tree_boosting_system_c20",
+      "xgboost_a_scalable_tree_boosting_system_c13",
+      "xgboost_a_scalable_tree_boosting_system_c14"
+    ],
+    "relevant": [
+      "xgboost_a_scalable_tree_boosting_system_c12"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "77d27f62-468a-4985-aea5-7ff75dfdadbd",
+    "retrieved": [
+      "xgboost_a_scalable_tree_boosting_system_c27",
+      "xgboost_a_scalable_tree_boosting_system_c35",
+      "xgboost_a_scalable_tree_boosting_system_c0",
+      "xgboost_a_scalable_tree_boosting_system_c2",
+      "xgboost_a_scalable_tree_boosting_system_c37",
+      "xgboost_a_scalable_tree_boosting_system_c3",
+      "xgboost_a_scalable_tree_boosting_system_c26",
+      "xgboost_a_scalable_tree_boosting_system_c34",
+      "xgboost_a_scalable_tree_boosting_system_c39",
+      "xgboost_a_scalable_tree_boosting_system_c19"
+    ],
+    "relevant": [
+      "xgboost_a_scalable_tree_boosting_system_c27"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "2027d9f1-e279-4d9f-9cc2-60c62962aac6",
+    "retrieved": [
+      "not_as_sweet_by_another_name_an_empirical_study_of_c18",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c5",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c14",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c0",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c8",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c13",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c12",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c74",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c70",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c66"
+    ],
+    "relevant": [
+      "not_as_sweet_by_another_name_an_empirical_study_of_c13",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c14"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.3065735963827292,
+    "recall@5": 0.5,
+    "ndcg@5": 0.3065735963827292,
+    "recall@10": 1.0,
+    "ndcg@10": 0.5249810332008933,
+    "reciprocal_rank": 0.3333333333333333
+  },
+  {
+    "question_id": "ddc590e0-f8a4-4eff-80a1-c4527b21ea3c",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c19",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c18",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c17",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c12",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c13",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c58",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c2",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c74",
+      "dense_passage_retrieval_for_open_domain_question_answering_c38"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c18",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c19"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "2b738167-6cab-457e-8412-67b8520a2c0a",
+    "retrieved": [
+      "cider_consensus_based_image_description_evaluation_c15",
+      "cider_consensus_based_image_description_evaluation_c32",
+      "cider_consensus_based_image_description_evaluation_c22",
+      "cider_consensus_based_image_description_evaluation_c7",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c7",
+      "cider_consensus_based_image_description_evaluation_c6",
+      "deep_learning_hilton_bengio_lecun_c24",
+      "cider_consensus_based_image_description_evaluation_c9",
+      "cider_consensus_based_image_description_evaluation_c18",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c26"
+    ],
+    "relevant": [
+      "cider_consensus_based_image_description_evaluation_c15"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "e290a48d-2a16-4c69-9f64-04f73c64a7ed",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c36",
+      "training_language_models_to_follow-instructions_with_human_feedback_c131",
+      "training_language_models_to_follow-instructions_with_human_feedback_c25",
+      "training_language_models_to_follow-instructions_with_human_feedback_c26",
+      "training_language_models_to_follow-instructions_with_human_feedback_c5",
+      "training_language_models_to_follow-instructions_with_human_feedback_c112",
+      "training_language_models_to_follow-instructions_with_human_feedback_c133",
+      "training_language_models_to_follow-instructions_with_human_feedback_c17",
+      "training_language_models_to_follow-instructions_with_human_feedback_c114",
+      "training_language_models_to_follow-instructions_with_human_feedback_c117"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c131"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "f140c108-c088-4de9-8f8e-e780d6775659",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c24",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c30",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c40",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c31",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c29",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c15",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c20",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c13",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c0",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c39"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c24"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "e30ac14f-9d10-4c46-b76b-107c9700b619",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c10",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c0",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c6",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c54",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c20",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c55",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c18",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c14",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c32",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c17"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c4"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "e43534f9-5229-4451-b389-77e10f715a6f",
+    "retrieved": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c54",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c57",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c58",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c32",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c34",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c26",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c4",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c53",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c63",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c36"
+    ],
+    "relevant": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c57",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c58"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6934264036172708,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6934264036172708,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6934264036172708,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "a1610fad-9b32-454a-88e3-86441e631bb3",
+    "retrieved": [
+      "language_models_are_few_shot_learners_c78",
+      "language_models_are_few_shot_learners_c77",
+      "language_models_are_few_shot_learners_c10",
+      "language_models_are_few_shot_learners_c1",
+      "language_models_are_few_shot_learners_c54",
+      "language_models_are_few_shot_learners_c12",
+      "language_models_are_few_shot_learners_c47",
+      "language_models_are_few_shot_learners_c89",
+      "language_models_are_few_shot_learners_c11",
+      "language_models_are_few_shot_learners_c60"
+    ],
+    "relevant": [
+      "language_models_are_few_shot_learners_c78"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "57baad44-f835-453b-9802-611cc6274b5b",
+    "retrieved": [
+      "randomforest2001_c55",
+      "randomforest2001_c56",
+      "randomforest2001_c7",
+      "randomforest2001_c53",
+      "randomforest2001_c9",
+      "adam_a_method_for_stochastic_optimization_c34",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c78",
+      "randomforest2001_c8",
+      "adam_a_method_for_stochastic_optimization_c24",
+      "randomforest2001_c42"
+    ],
+    "relevant": [
+      "randomforest2001_c55"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "a806f87c-1166-4766-8ef4-fbd2eec20cc3",
+    "retrieved": [
+      "deep_learning_hilton_bengio_lecun_c25",
+      "deep_learning_hilton_bengio_lecun_c24",
+      "deep_learning_hilton_bengio_lecun_c22",
+      "deep_learning_hilton_bengio_lecun_c19",
+      "deep_learning_hilton_bengio_lecun_c35",
+      "adam_a_method_for_stochastic_optimization_c19",
+      "deep_learning_hilton_bengio_lecun_c26",
+      "deep_learning_hilton_bengio_lecun_c23",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c45",
+      "deep_learning_hilton_bengio_lecun_c4"
+    ],
+    "relevant": [
+      "deep_learning_hilton_bengio_lecun_c25"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "c541fd23-967e-4e55-9290-df3b067933f4",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c59",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c58",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c69",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c15",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c73",
+      "training_language_models_to_follow-instructions_with_human_feedback_c118",
+      "dense_passage_retrieval_for_open_domain_question_answering_c12",
+      "language_models_are_few_shot_learners_c26",
+      "training_language_models_to_follow-instructions_with_human_feedback_c20",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c32"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c59"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "f1903f05-1b9f-4906-a3b3-c6f96c3eb385",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c66",
+      "training_language_models_to_follow-instructions_with_human_feedback_c38",
+      "training_language_models_to_follow-instructions_with_human_feedback_c37",
+      "training_language_models_to_follow-instructions_with_human_feedback_c136",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c114",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c11",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c16",
+      "training_language_models_to_follow-instructions_with_human_feedback_c35",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c30",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c29"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c66"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "287bcf58-7bb2-4447-9024-32eed6bd3f98",
+    "retrieved": [
+      "ijirt206678_paperstracturaldamage_c7",
+      "ijirt206678_paperstracturaldamage_c6",
+      "ijirt206678_paperstracturaldamage_c4",
+      "ijirt206678_paperstracturaldamage_c13",
+      "ijirt206678_paperstracturaldamage_c8",
+      "ijirt206678_paperstracturaldamage_c1",
+      "language_models_are_few_shot_learners_c94",
+      "ijirt206678_paperstracturaldamage_c5",
+      "ijirt206678_paperstracturaldamage_c9",
+      "ijirt206678_paperstracturaldamage_c2"
+    ],
+    "relevant": [
+      "ijirt206678_paperstracturaldamage_c7"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "a876f1dd-7139-4aea-bf8b-64d69a11ce0d",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c70",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c25",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c1",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c69",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c76",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c17",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c73",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c8",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c66"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c70"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "e2db732d-7d3b-4f1e-af49-90c94f7575d1",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c31",
+      "training_language_models_to_follow-instructions_with_human_feedback_c8",
+      "training_language_models_to_follow-instructions_with_human_feedback_c37",
+      "training_language_models_to_follow-instructions_with_human_feedback_c10",
+      "training_language_models_to_follow-instructions_with_human_feedback_c6",
+      "training_language_models_to_follow-instructions_with_human_feedback_c36",
+      "training_language_models_to_follow-instructions_with_human_feedback_c32",
+      "training_language_models_to_follow-instructions_with_human_feedback_c27",
+      "training_language_models_to_follow-instructions_with_human_feedback_c4",
+      "training_language_models_to_follow-instructions_with_human_feedback_c42"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c31",
+      "training_language_models_to_follow-instructions_with_human_feedback_c32"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.6131471927654584,
+    "recall@5": 0.5,
+    "ndcg@5": 0.6131471927654584,
+    "recall@10": 1.0,
+    "ndcg@10": 0.8175295903539445,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "25889608-347f-47c1-b3f3-7c08289cac46",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c100",
+      "training_language_models_to_follow-instructions_with_human_feedback_c103",
+      "training_language_models_to_follow-instructions_with_human_feedback_c60",
+      "training_language_models_to_follow-instructions_with_human_feedback_c29",
+      "training_language_models_to_follow-instructions_with_human_feedback_c30",
+      "training_language_models_to_follow-instructions_with_human_feedback_c41",
+      "training_language_models_to_follow-instructions_with_human_feedback_c104",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c65",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c19",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c4"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c103"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "9c5405a5-ae3d-4714-98ea-73b0606cf3d1",
+    "retrieved": [
+      "deep_learning_hilton_bengio_lecun_c9",
+      "deep_learning_hilton_bengio_lecun_c12",
+      "deep_learning_hilton_bengio_lecun_c15",
+      "deep_learning_hilton_bengio_lecun_c38",
+      "deep_learning_hilton_bengio_lecun_c10",
+      "deep_learning_hilton_bengio_lecun_c5",
+      "deep_learning_hilton_bengio_lecun_c17",
+      "deep_learning_hilton_bengio_lecun_c31",
+      "deep_learning_hilton_bengio_lecun_c30",
+      "deep_learning_hilton_bengio_lecun_c13"
+    ],
+    "relevant": [
+      "deep_learning_hilton_bengio_lecun_c12",
+      "deep_learning_hilton_bengio_lecun_c9"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "c0e73e89-a806-4aaa-8774-8848a6e7712e",
+    "retrieved": [
+      "randomforest2001_c0",
+      "randomforest2001_c46",
+      "randomforest2001_c38",
+      "randomforest2001_c41",
+      "randomforest2001_c17",
+      "randomforest2001_c18",
+      "randomforest2001_c23",
+      "randomforest2001_c26",
+      "randomforest2001_c4",
+      "randomforest2001_c5"
+    ],
+    "relevant": [
+      "randomforest2001_c23",
+      "randomforest2001_c24"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.5,
+    "ndcg@10": 0.20438239758848611,
+    "reciprocal_rank": 0.14285714285714285
+  },
+  {
+    "question_id": "522c5b87-4f37-42e4-936f-de013a7e1d31",
+    "retrieved": [
+      "dense_passage_retrieval_for_open_domain_question_answering_c7",
+      "dense_passage_retrieval_for_open_domain_question_answering_c3",
+      "dense_passage_retrieval_for_open_domain_question_answering_c41",
+      "dense_passage_retrieval_for_open_domain_question_answering_c8",
+      "dense_passage_retrieval_for_open_domain_question_answering_c10",
+      "dense_passage_retrieval_for_open_domain_question_answering_c20",
+      "language_models_are_few_shot_learners_c128",
+      "dense_passage_retrieval_for_open_domain_question_answering_c43",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c66",
+      "cider_consensus_based_image_description_evaluation_c2"
+    ],
+    "relevant": [
+      "dense_passage_retrieval_for_open_domain_question_answering_c10",
+      "dense_passage_retrieval_for_open_domain_question_answering_c7"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.6131471927654584,
+    "recall@5": 1.0,
+    "ndcg@5": 0.8503449055347546,
+    "recall@10": 1.0,
+    "ndcg@10": 0.8503449055347546,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "5838a1ca-aa3d-486c-9d41-6c4cf0bc89c5",
+    "retrieved": [
+      "not_as_sweet_by_another_name_an_empirical_study_of_c6",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c17",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c5",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c55",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c31",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c1",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c7",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c25",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c62",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c3"
+    ],
+    "relevant": [
+      "not_as_sweet_by_another_name_an_empirical_study_of_c6"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "56114c62-62bd-4786-ac58-043002e443c1",
+    "retrieved": [
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c25",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c24",
+      "language_models_are_few_shot_learners_c90",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c0",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c18",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c3",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c11",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c26",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c30",
+      "language_models_are_few_shot_learners_c2"
+    ],
+    "relevant": [
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c25",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c26"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.6131471927654584,
+    "recall@5": 0.5,
+    "ndcg@5": 0.6131471927654584,
+    "recall@10": 1.0,
+    "ndcg@10": 0.8065735963827293,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "988bbe76-f96a-492e-9221-a930b7615101",
+    "retrieved": [
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c23",
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c8",
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c7",
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c16",
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c25",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c9",
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c19",
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c15",
+      "deep_learning_hilton_bengio_lecun_c4",
+      "deep_learning_hilton_bengio_lecun_c7"
+    ],
+    "relevant": [
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c8"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "ffcf3c6c-b528-4cbe-a4d2-a30ebd49bb01",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c37",
+      "training_language_models_to_follow-instructions_with_human_feedback_c8",
+      "training_language_models_to_follow-instructions_with_human_feedback_c9",
+      "training_language_models_to_follow-instructions_with_human_feedback_c36",
+      "training_language_models_to_follow-instructions_with_human_feedback_c35",
+      "training_language_models_to_follow-instructions_with_human_feedback_c27",
+      "training_language_models_to_follow-instructions_with_human_feedback_c5",
+      "training_language_models_to_follow-instructions_with_human_feedback_c34",
+      "training_language_models_to_follow-instructions_with_human_feedback_c6",
+      "training_language_models_to_follow-instructions_with_human_feedback_c115"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c37"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "bd1bc3da-4f91-4c23-a4a2-3edf1bf53f8e",
+    "retrieved": [
+      "randomforest2001_c0",
+      "randomforest2001_c5",
+      "randomforest2001_c41",
+      "randomforest2001_c28",
+      "randomforest2001_c4",
+      "randomforest2001_c26",
+      "randomforest2001_c18",
+      "randomforest2001_c8",
+      "randomforest2001_c10",
+      "randomforest2001_c3"
+    ],
+    "relevant": [
+      "randomforest2001_c0"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "27ff58cf-fac0-4f54-810a-6171a0b26e33",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c57",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c58",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c2",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c63",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c76",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c0",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c56",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c6",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c3",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c74"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c57"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "39cf6f5c-810e-49f8-b4a6-fc1b835ffb68",
+    "retrieved": [
+      "deep_learning_hilton_bengio_lecun_c13",
+      "deep_learning_hilton_bengio_lecun_c10",
+      "deep_learning_hilton_bengio_lecun_c12",
+      "deep_learning_hilton_bengio_lecun_c9",
+      "support_vector_networks_c2",
+      "deep_learning_hilton_bengio_lecun_c39",
+      "adam_a_method_for_stochastic_optimization_c18",
+      "deep_learning_hilton_bengio_lecun_c37",
+      "deep_learning_hilton_bengio_lecun_c21",
+      "deep_learning_hilton_bengio_lecun_c30"
+    ],
+    "relevant": [
+      "deep_learning_hilton_bengio_lecun_c13"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "20d4e67a-faff-4e77-b337-b33cf6c983a5",
+    "retrieved": [
+      "adam_a_method_for_stochastic_optimization_c13",
+      "adam_a_method_for_stochastic_optimization_c7",
+      "adam_a_method_for_stochastic_optimization_c23",
+      "adam_a_method_for_stochastic_optimization_c22",
+      "adam_a_method_for_stochastic_optimization_c2",
+      "adam_a_method_for_stochastic_optimization_c12",
+      "adam_a_method_for_stochastic_optimization_c3",
+      "adam_a_method_for_stochastic_optimization_c5",
+      "adam_a_method_for_stochastic_optimization_c11",
+      "adam_a_method_for_stochastic_optimization_c21"
+    ],
+    "relevant": [
+      "adam_a_method_for_stochastic_optimization_c33"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "b26df788-c667-406b-9339-7413c5c0b61d",
+    "retrieved": [
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c18",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c31",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c21",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c9",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c14",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c19",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c46",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c29",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c17",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c26"
+    ],
+    "relevant": [
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c18",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c19"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.6131471927654584,
+    "recall@5": 0.5,
+    "ndcg@5": 0.6131471927654584,
+    "recall@10": 1.0,
+    "ndcg@10": 0.8315546295836225,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "06859866-36db-4e7d-abb1-d259dad43182",
+    "retrieved": [
+      "language_models_are_few_shot_learners_c134",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c35",
+      "language_models_are_few_shot_learners_c67",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c57",
+      "language_models_are_few_shot_learners_c138",
+      "xgboost_a_scalable_tree_boosting_system_c32",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c80",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c90",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c45",
+      "okapi_trec3_c32"
+    ],
+    "relevant": [
+      "okapi_trec3_c55"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "a3c5ad73-04c9-46ce-aac9-73f47510aa16",
+    "retrieved": [
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c9",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c5",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c7",
+      "cider_consensus_based_image_description_evaluation_c49",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c10",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c8",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c4",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c6",
+      "cider_consensus_based_image_description_evaluation_c21",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c3"
+    ],
+    "relevant": [
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c10",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c9"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.6131471927654584,
+    "recall@5": 1.0,
+    "ndcg@5": 0.8503449055347546,
+    "recall@10": 1.0,
+    "ndcg@10": 0.8503449055347546,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "e6666e44-71bd-45c9-bdf9-943ff9b7f766",
+    "retrieved": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c62",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c60",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c0",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c64",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c5",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c65",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c47",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c77",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c1",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c2"
+    ],
+    "relevant": [
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c62"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "846ccceb-a83a-40f1-864d-b45e61cff5a8",
+    "retrieved": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c4",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c5",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c0",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c6",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c27",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c7",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c15",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c26",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c17",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c58"
+    ],
+    "relevant": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c4"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "4844d8c0-d08b-429b-bdd2-f66d1c3f9d57",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c15",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c10",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c18",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c5",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c70",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c21",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c54",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c13",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c27",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c25"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c15"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "c061aa1b-4216-41fc-ad1b-0023210f50a3",
+    "retrieved": [
+      "xgboost_a_scalable_tree_boosting_system_c28",
+      "xgboost_a_scalable_tree_boosting_system_c5",
+      "xgboost_a_scalable_tree_boosting_system_c18",
+      "deep_learning_hilton_bengio_lecun_c17",
+      "xgboost_a_scalable_tree_boosting_system_c0",
+      "adam_a_method_for_stochastic_optimization_c5",
+      "okapi_trec3_c40",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c51",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c32",
+      "xgboost_a_scalable_tree_boosting_system_c16"
+    ],
+    "relevant": [
+      "xgboost_a_scalable_tree_boosting_system_c28"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "87cec3ca-4a5b-4f41-a1ae-7a640eb42785",
+    "retrieved": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c78",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c79",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c77",
+      "okapi_trec3_c36",
+      "okapi_trec3_c30",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c56",
+      "dense_passage_retrieval_for_open_domain_question_answering_c45",
+      "training_language_models_to_follow-instructions_with_human_feedback_c93",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c73",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c108"
+    ],
+    "relevant": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c79"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "3b1db73e-d53c-4fe0-a00a-07cd04e83203",
+    "retrieved": [
+      "adam_a_method_for_stochastic_optimization_c9",
+      "adam_a_method_for_stochastic_optimization_c34",
+      "adam_a_method_for_stochastic_optimization_c10",
+      "adam_a_method_for_stochastic_optimization_c11",
+      "adam_a_method_for_stochastic_optimization_c6",
+      "adam_a_method_for_stochastic_optimization_c23",
+      "adam_a_method_for_stochastic_optimization_c31",
+      "adam_a_method_for_stochastic_optimization_c0",
+      "adam_a_method_for_stochastic_optimization_c5",
+      "comet_a_neural_framework_for_mt_evaluation_c15"
+    ],
+    "relevant": [
+      "adam_a_method_for_stochastic_optimization_c35"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "d925cb62-b0aa-4491-a2ff-d13e402cb836",
+    "retrieved": [
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c13",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c12",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c1",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c9",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c3",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c42",
+      "bleurt_learning_robust_metrics_for_text_generation_c9",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c2",
+      "bleurt_learning_robust_metrics_for_text_generation_c7",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c15"
+    ],
+    "relevant": [
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c13"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "cacfb9e4-6478-4b24-a1be-76012ada94ff",
+    "retrieved": [
+      "xgboost_a_scalable_tree_boosting_system_c15",
+      "xgboost_a_scalable_tree_boosting_system_c13",
+      "xgboost_a_scalable_tree_boosting_system_c14",
+      "xgboost_a_scalable_tree_boosting_system_c16",
+      "xgboost_a_scalable_tree_boosting_system_c29",
+      "xgboost_a_scalable_tree_boosting_system_c10",
+      "xgboost_a_scalable_tree_boosting_system_c3",
+      "xgboost_a_scalable_tree_boosting_system_c5",
+      "xgboost_a_scalable_tree_boosting_system_c20",
+      "xgboost_a_scalable_tree_boosting_system_c9"
+    ],
+    "relevant": [
+      "xgboost_a_scalable_tree_boosting_system_c15"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "7393042f-0b21-4dcc-8a15-8fb240a75d0e",
+    "retrieved": [
+      "cider_consensus_based_image_description_evaluation_c49",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c4",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c8",
+      "cider_consensus_based_image_description_evaluation_c21",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c10",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c5",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c9",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c14",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c6",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c28"
+    ],
+    "relevant": [
+      "cider_consensus_based_image_description_evaluation_c49"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "8a0d27c8-eb8a-4f13-9aeb-cf75a9208233",
+    "retrieved": [
+      "xgboost_a_scalable_tree_boosting_system_c1",
+      "deep_learning_hilton_bengio_lecun_c1",
+      "deep_learning_hilton_bengio_lecun_c3",
+      "ijirt206678_paperstracturaldamage_c30",
+      "ijirt206678_paperstracturaldamage_c7",
+      "deep_learning_hilton_bengio_lecun_c7",
+      "xgboost_a_scalable_tree_boosting_system_c2",
+      "adam_a_method_for_stochastic_optimization_c1",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c5",
+      "deep_learning_hilton_bengio_lecun_c4"
+    ],
+    "relevant": [
+      "xgboost_a_scalable_tree_boosting_system_c1"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "ad60397b-699b-42e8-a25c-5d5d79a95e81",
+    "retrieved": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c0",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c5",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c9",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c27",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c2",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c8",
+      "bleurt_learning_robust_metrics_for_text_generation_c1",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c4",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c1",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c30"
+    ],
+    "relevant": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c0"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "8ecfb2cc-cd63-4b09-a6e5-85ab57aa80a6",
+    "retrieved": [
+      "support_vector_networks_c6",
+      "support_vector_networks_c4",
+      "support_vector_networks_c8",
+      "support_vector_networks_c16",
+      "support_vector_networks_c34",
+      "support_vector_networks_c10",
+      "support_vector_networks_c35",
+      "support_vector_networks_c9",
+      "deep_learning_hilton_bengio_lecun_c7",
+      "support_vector_networks_c17"
+    ],
+    "relevant": [
+      "support_vector_networks_c6"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "efdd602b-4ec5-43ca-b2e2-0997c501ed78",
+    "retrieved": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c4",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c0",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c2",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c5",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c9",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c27",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c18",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c28",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c14",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c19"
+    ],
+    "relevant": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c0"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "af0ea240-78c2-45d0-a2de-30d3c9af7b4c",
+    "retrieved": [
+      "support_vector_networks_c0",
+      "support_vector_networks_c28",
+      "support_vector_networks_c4",
+      "support_vector_networks_c7",
+      "support_vector_networks_c25",
+      "support_vector_networks_c27",
+      "support_vector_networks_c8",
+      "support_vector_networks_c18",
+      "support_vector_networks_c31",
+      "support_vector_networks_c33"
+    ],
+    "relevant": [
+      "support_vector_networks_c4",
+      "support_vector_networks_c5"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.3065735963827292,
+    "recall@5": 0.5,
+    "ndcg@5": 0.3065735963827292,
+    "recall@10": 0.5,
+    "ndcg@10": 0.3065735963827292,
+    "reciprocal_rank": 0.3333333333333333
+  },
+  {
+    "question_id": "303abd36-2f9c-44ec-8552-6eb9e832ace2",
+    "retrieved": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c21",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c25",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c23",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c40",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c27",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c26",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c24",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c4",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c18",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c13"
+    ],
+    "relevant": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c23"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.5,
+    "recall@5": 1.0,
+    "ndcg@5": 0.5,
+    "recall@10": 1.0,
+    "ndcg@10": 0.5,
+    "reciprocal_rank": 0.3333333333333333
+  },
+  {
+    "question_id": "6143be6e-0a33-4776-8403-4d99e6db55c4",
+    "retrieved": [
+      "language_models_are_few_shot_learners_c46",
+      "language_models_are_few_shot_learners_c43",
+      "language_models_are_few_shot_learners_c45",
+      "language_models_are_few_shot_learners_c11",
+      "language_models_are_few_shot_learners_c89",
+      "language_models_are_few_shot_learners_c47",
+      "language_models_are_few_shot_learners_c14",
+      "language_models_are_few_shot_learners_c64",
+      "language_models_are_few_shot_learners_c10",
+      "language_models_are_few_shot_learners_c34"
+    ],
+    "relevant": [
+      "language_models_are_few_shot_learners_c43"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "aea13559-4cb9-4ad7-b787-3c1cb83d3108",
+    "retrieved": [
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c55",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c19",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c31",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c61",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c65",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c56",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c62",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c63",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c100",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c16"
+    ],
+    "relevant": [
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c54",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c55"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.6131471927654584,
+    "recall@5": 0.5,
+    "ndcg@5": 0.6131471927654584,
+    "recall@10": 0.5,
+    "ndcg@10": 0.6131471927654584,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "80f6c2da-f7da-41be-ac95-e4b9146b33b8",
+    "retrieved": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c27",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c1",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c21",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c4",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c9",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c5",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c23",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c24",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c18",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c14"
+    ],
+    "relevant": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c1"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.6309297535714575,
+    "recall@5": 1.0,
+    "ndcg@5": 0.6309297535714575,
+    "recall@10": 1.0,
+    "ndcg@10": 0.6309297535714575,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "2f1c047f-24e5-42c2-b31b-0911f6590a2d",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c85",
+      "training_language_models_to_follow-instructions_with_human_feedback_c19",
+      "training_language_models_to_follow-instructions_with_human_feedback_c20",
+      "training_language_models_to_follow-instructions_with_human_feedback_c36",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c16",
+      "training_language_models_to_follow-instructions_with_human_feedback_c0",
+      "training_language_models_to_follow-instructions_with_human_feedback_c4",
+      "training_language_models_to_follow-instructions_with_human_feedback_c9",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c68",
+      "training_language_models_to_follow-instructions_with_human_feedback_c145"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c85"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "46884b3e-64d9-48d5-b1f5-caccac4fef17",
+    "retrieved": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c5",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c0",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c27",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c1",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c26",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c2",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c1",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c2",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c4",
+      "bleurt_learning_robust_metrics_for_text_generation_c1"
+    ],
+    "relevant": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c27"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.5,
+    "recall@5": 1.0,
+    "ndcg@5": 0.5,
+    "recall@10": 1.0,
+    "ndcg@10": 0.5,
+    "reciprocal_rank": 0.3333333333333333
+  },
+  {
+    "question_id": "bb7142ce-487f-4817-8e29-b35f4075dbc7",
+    "retrieved": [
+      "okapi_trec3_c53",
+      "okapi_trec3_c60",
+      "okapi_trec3_c37",
+      "okapi_trec3_c33",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c29",
+      "okapi_trec3_c38",
+      "okapi_trec3_c57",
+      "okapi_trec3_c39",
+      "splade_sparse_lexical_and_expansion_model_for_first_stage_ranking_c17",
+      "okapi_trec3_c19"
+    ],
+    "relevant": [
+      "okapi_trec3_c53"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "90fa532e-f771-42a0-9c62-8181574789bc",
+    "retrieved": [
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c12",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c0",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c32",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c4",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c29",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c70",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c1",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c33",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c10",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c6"
+    ],
+    "relevant": [
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c12"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "cdd624ec-f1bc-4027-9577-ce735c1c91a6",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c10",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c20",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c54",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c17",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c14",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c56",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c25",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c24",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c24",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c27"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c0"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "6d584e8a-a0d2-48e2-911a-b0ee971326d8",
+    "retrieved": [
+      "bleurt_learning_robust_metrics_for_text_generation_c23",
+      "cider_consensus_based_image_description_evaluation_c17",
+      "training_language_models_to_follow-instructions_with_human_feedback_c41",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c48",
+      "sentence_bert_sentence_embeddings_using_siamese_bert_networks_c12",
+      "cider_consensus_based_image_description_evaluation_c12",
+      "bleu-a-method-for-automatic-evaluation-of-machine-translation_c18",
+      "cider_consensus_based_image_description_evaluation_c45",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c15",
+      "cider_consensus_based_image_description_evaluation_c8"
+    ],
+    "relevant": [
+      "cider_consensus_based_image_description_evaluation_c18"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "e13e4754-03a4-4c88-9658-b7faa433a076",
+    "retrieved": [
+      "bleu-a-method-for-automatic-evaluation-of-machine-translation_c17",
+      "bleu-a-method-for-automatic-evaluation-of-machine-translation_c7",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c17",
+      "training_language_models_to_follow-instructions_with_human_feedback_c107",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c91",
+      "comet_a_neural_framework_for_mt_evaluation_c11",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c13",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c71",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c40",
+      "bleu-a-method-for-automatic-evaluation-of-machine-translation_c6"
+    ],
+    "relevant": [
+      "bleu-a-method-for-automatic-evaluation-of-machine-translation_c17"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "26a633b1-0083-4f69-851d-736362495049",
+    "retrieved": [
+      "attentionisallyouneed_c3",
+      "attentionisallyouneed_c16",
+      "attentionisallyouneed_c0",
+      "attentionisallyouneed_c15",
+      "attentionisallyouneed_c5",
+      "attentionisallyouneed_c27",
+      "attentionisallyouneed_c29",
+      "attentionisallyouneed_c4",
+      "language_models_are_few_shot_learners_c4",
+      "deep_learning_hilton_bengio_lecun_c30"
+    ],
+    "relevant": [
+      "attentionisallyouneed_c3"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "b565737f-fb38-4ddf-8196-cf9f6908f4d7",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c61",
+      "dense_passage_retrieval_for_open_domain_question_answering_c12",
+      "dense_passage_retrieval_for_open_domain_question_answering_c11",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c58",
+      "training_language_models_to_follow-instructions_with_human_feedback_c18",
+      "xgboost_a_scalable_tree_boosting_system_c32",
+      "language_models_are_few_shot_learners_c82",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c60",
+      "language_models_are_few_shot_learners_c124",
+      "learning_to_rank_with_(a-lot-of)_word_features_c39"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c61"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "3c24bba5-656d-4326-9b89-88e746b72084",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c73",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c100",
+      "language_models_are_few_shot_learners_c176",
+      "okapi_trec3_c7",
+      "randomforest2001_c8",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c108",
+      "the_probabilistic_relevance_framework_bm25_and_beyond_c50",
+      "training_language_models_to_follow-instructions_with_human_feedback_c89",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c91",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c112"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c73"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "e35b76ec-8267-4d43-9c42-3dd9b671092b",
+    "retrieved": [
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c3",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c4",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c18",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c22",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c2",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c19",
+      "cider_consensus_based_image_description_evaluation_c47",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c24",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c73",
+      "cider_consensus_based_image_description_evaluation_c21"
+    ],
+    "relevant": [
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c3"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "ef719fba-0863-4bb4-a38a-62859c345a05",
+    "retrieved": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c6",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c5",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c22",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c2",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c60",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c26",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c21",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c11",
+      "factscore_fine_grained_atomic_evaluation_of_factual_precision_in_long_form_text_generation_c23",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c41"
+    ],
+    "relevant": [
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c6"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "89c1fa8f-075e-4536-92f0-ebf0a0c6e992",
+    "retrieved": [
+      "language_models_are_few_shot_learners_c139",
+      "language_models_are_few_shot_learners_c1",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c27",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c26",
+      "training_language_models_to_follow-instructions_with_human_feedback_c5",
+      "training_language_models_to_follow-instructions_with_human_feedback_c11",
+      "selfcheckgpt_zero_resource_blackbox_hallucination_detection_for_generative_large_language_models_c14",
+      "language_models_are_few_shot_learners_c65",
+      "language_models_are_few_shot_learners_c77",
+      "training_language_models_to_follow-instructions_with_human_feedback_c147"
+    ],
+    "relevant": [
+      "language_models_are_few_shot_learners_c139"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "b71b7605-611c-492e-b065-fcf97171a0e6",
+    "retrieved": [
+      "xgboost_a_scalable_tree_boosting_system_c15",
+      "xgboost_a_scalable_tree_boosting_system_c29",
+      "xgboost_a_scalable_tree_boosting_system_c11",
+      "xgboost_a_scalable_tree_boosting_system_c2",
+      "xgboost_a_scalable_tree_boosting_system_c0",
+      "xgboost_a_scalable_tree_boosting_system_c3",
+      "xgboost_a_scalable_tree_boosting_system_c39",
+      "xgboost_a_scalable_tree_boosting_system_c33",
+      "xgboost_a_scalable_tree_boosting_system_c37",
+      "xgboost_a_scalable_tree_boosting_system_c13"
+    ],
+    "relevant": [
+      "xgboost_a_scalable_tree_boosting_system_c15",
+      "xgboost_a_scalable_tree_boosting_system_c16"
+    ],
+    "recall@1": 0.5,
+    "ndcg@1": 1.0,
+    "recall@3": 0.5,
+    "ndcg@3": 0.6131471927654584,
+    "recall@5": 0.5,
+    "ndcg@5": 0.6131471927654584,
+    "recall@10": 0.5,
+    "ndcg@10": 0.6131471927654584,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "feeac1de-932a-4c27-9083-f06be755eaa7",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c51",
+      "training_language_models_to_follow-instructions_with_human_feedback_c54",
+      "training_language_models_to_follow-instructions_with_human_feedback_c10",
+      "training_language_models_to_follow-instructions_with_human_feedback_c56",
+      "training_language_models_to_follow-instructions_with_human_feedback_c62",
+      "training_language_models_to_follow-instructions_with_human_feedback_c11",
+      "training_language_models_to_follow-instructions_with_human_feedback_c48",
+      "training_language_models_to_follow-instructions_with_human_feedback_c53",
+      "language_models_are_few_shot_learners_c91",
+      "training_language_models_to_follow-instructions_with_human_feedback_c28"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c51"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "34c136da-c74b-4053-9166-f636c3f069d7",
+    "retrieved": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c10",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c19",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c37",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c4",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c0",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c9",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c24",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c12",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c0",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c5"
+    ],
+    "relevant": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c10"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "7ff6a6c6-b595-405c-bb87-166998590924",
+    "retrieved": [
+      "meteor_an_automatic_metric_formt_evaluationwith_high_levels_of_correlation_with_human_judgments_c0",
+      "meteor_an_automatic_metric_formt_evaluationwith_high_levels_of_correlation_with_human_judgments_c1",
+      "comet_a_neural_framework_for_mt_evaluation_c23",
+      "cider_consensus_based_image_description_evaluation_c19",
+      "cider_consensus_based_image_description_evaluation_c27",
+      "cider_consensus_based_image_description_evaluation_c3",
+      "cider_consensus_based_image_description_evaluation_c24",
+      "cider_consensus_based_image_description_evaluation_c18",
+      "cider_consensus_based_image_description_evaluation_c43",
+      "comet_a_neural_framework_for_mt_evaluation_c18"
+    ],
+    "relevant": [
+      "meteor_an_automatic_metric_formt_evaluationwith_high_levels_of_correlation_with_human_judgments_c0"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "54172190-bfa9-4c92-972f-2508df7e10d3",
+    "retrieved": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c14",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c15",
+      "not_as_sweet_by_another_name_an_empirical_study_of_c50",
+      "rouge_a_package_for_automatic_evaluation_of_summaries_c25",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c38",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c97",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c51",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c111",
+      "language_models_are_few_shot_learners_c151",
+      "approximate_nearest_neighbor_negative_contrastive_learning_for_dense_text_retrieval_c44"
+    ],
+    "relevant": [
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c16"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "9601da7b-46d7-4f0c-a9f1-2b09df64dc7d",
+    "retrieved": [
+      "language_models_are_few_shot_learners_c137",
+      "language_models_are_few_shot_learners_c136",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c20",
+      "bert_pre_training_of_deep_bidirectional_transformers_for_language_understanding_c25",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c21",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c9",
+      "language_models_are_few_shot_learners_c81",
+      "language_models_are_few_shot_learners_c69",
+      "truthfulqa_measuring_how_models_mimic_human_falsehoods_c103",
+      "language_models_are_few_shot_learners_c138"
+    ],
+    "relevant": [
+      "language_models_are_few_shot_learners_c137"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "1dc3fb08-cb41-49d1-90d7-a86e1ebc178f",
+    "retrieved": [
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c2",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c1",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c58",
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c5",
+      "cider_consensus_based_image_description_evaluation_c24",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c61",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c27",
+      "cider_consensus_based_image_description_evaluation_c3",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c26",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c17"
+    ],
+    "relevant": [
+      "moverscore_text_generation_evaluating_with_contextualized_embeddings_and_earth_mover_distance_c3"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  },
+  {
+    "question_id": "84e47cf5-48c2-4680-a530-6fc1df9b63cd",
+    "retrieved": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c54",
+      "training_language_models_to_follow-instructions_with_human_feedback_c0",
+      "training_language_models_to_follow-instructions_with_human_feedback_c1",
+      "training_language_models_to_follow-instructions_with_human_feedback_c62",
+      "training_language_models_to_follow-instructions_with_human_feedback_c52",
+      "training_language_models_to_follow-instructions_with_human_feedback_c63",
+      "training_language_models_to_follow-instructions_with_human_feedback_c59",
+      "training_language_models_to_follow-instructions_with_human_feedback_c50",
+      "training_language_models_to_follow-instructions_with_human_feedback_c56",
+      "training_language_models_to_follow-instructions_with_human_feedback_c12"
+    ],
+    "relevant": [
+      "training_language_models_to_follow-instructions_with_human_feedback_c54"
+    ],
+    "recall@1": 1.0,
+    "ndcg@1": 1.0,
+    "recall@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 1.0,
+    "recall@10": 1.0,
+    "ndcg@10": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "a81c485a-12d7-47bc-a335-8841a43c1572",
+    "retrieved": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c24",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c22",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c0",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c24",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c23",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c4",
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c26",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c28",
+      "dense_passage_retrieval_for_open_domain_question_answering_c22",
+      "beir_a_heterogeneous_benchmark_for_zero_shot_evaluation_of_information_retrieval_models_c18"
+    ],
+    "relevant": [
+      "unsupervised_dense_information_retrieval_with_contrastive_learning_c0"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 1.0,
+    "ndcg@3": 0.5,
+    "recall@5": 1.0,
+    "ndcg@5": 0.5,
+    "recall@10": 1.0,
+    "ndcg@10": 0.5,
+    "reciprocal_rank": 0.3333333333333333
+  },
+  {
+    "question_id": "ded41e3c-b227-4106-b87a-a5b3800dceb9",
+    "retrieved": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c62",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c2",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c66",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c17",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c28",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c9",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c21",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c29",
+      "cider_consensus_based_image_description_evaluation_c5",
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c8"
+    ],
+    "relevant": [
+      "nlg_evaluation_metrics_beyond_correlation_analysis_an_empirical_metric_preference_checklist_c59"
+    ],
+    "recall@1": 0.0,
+    "ndcg@1": 0.0,
+    "recall@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@5": 0.0,
+    "ndcg@5": 0.0,
+    "recall@10": 0.0,
+    "ndcg@10": 0.0,
+    "reciprocal_rank": 0.0
+  }
+]

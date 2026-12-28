@@ -1,0 +1,38 @@
+{
+  "hybrid": {
+    "recall@1": 0.4444444444444444,
+    "ndcg@1": 0.5,
+    "recall@3": 0.6388888888888888,
+    "ndcg@3": 0.5763892611060207,
+    "recall@5": 0.6944444444444444,
+    "ndcg@5": 0.6003157365545425,
+    "recall@10": 0.8055555555555556,
+    "ndcg@10": 0.6337635138505404,
+    "reciprocal_rank": 0.6003086419753085,
+    "n_questions": 18,
+    "n_loaded": 20,
+    "n_excluded_unanswerable": 2,
+    "seconds": 5.14,
+    "seconds_per_question": 0.285,
+    "min_returned": 10,
+    "max_returned": 10
+  },
+  "hybrid_reranked": {
+    "recall@1": 0.6388888888888888,
+    "ndcg@1": 0.6666666666666666,
+    "recall@3": 0.8611111111111112,
+    "ndcg@3": 0.7860395730209698,
+    "recall@5": 0.8611111111111112,
+    "ndcg@5": 0.7860395730209698,
+    "recall@10": 0.8611111111111112,
+    "ndcg@10": 0.7860395730209698,
+    "reciprocal_rank": 0.7685185185185186,
+    "n_questions": 18,
+    "n_loaded": 20,
+    "n_excluded_unanswerable": 2,
+    "seconds": 2641.18,
+    "seconds_per_question": 146.732,
+    "min_returned": 10,
+    "max_returned": 10
+  }
+}
