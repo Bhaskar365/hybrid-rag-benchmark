@@ -69,7 +69,8 @@ for a,b in PAIRS:
         print(f"      discordant={n_disc}  exact two-sided p={p:.4f}"
               f"  {'significant' if p < 0.05 else 'not significant'}")
 
-print("\nFor contrast, the MARGINAL intervals I quoted earlier:")
+print("\nMARGINAL 95% intervals on recall@10, for contrast. These overlap where")
+print("the paired tests above do not, which is the point of running paired tests:")
 for n in NAMES:
     vals = [by_name[n][q]["recall@10"] for q in qids]
     p = sum(vals) / len(vals)
