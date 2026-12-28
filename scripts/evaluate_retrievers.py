@@ -72,13 +72,13 @@ def main():
     if args.limit is not None:
         dataset = dataset[: args.limit]
 
-    answerable = sum(1 for q in dataset if q.answerable_from_dataset)
+    answerable = sum(1 for q in dataset if q.answerable_from_context)
 
     print(f"Dataset:    {args.dataset}")
     print(f"Questions:  {len(dataset)} of {total}")
-    print(f"Scored: {answerable} answerable"
-         f"({len(dataset) - answerable} unanswerable, excluded from)"
-         f"retrieval metrics)")
+    print(f"Scored:     {answerable} answerable "
+          f"({len(dataset) - answerable} unanswerable, excluded from "
+          f"retrieval metrics)")
     print(f"K_VALUES:   {K_VALUES}")
 
     adapter = RetrieverAdapter()

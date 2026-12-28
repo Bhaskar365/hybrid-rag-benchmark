@@ -9,6 +9,7 @@ from evaluation.config import K_VALUES
 from retrieval.retriever import (
     get_bm25_retriever,
     get_hybrid_retriever,
+    get_reranker,
     get_retriever,
     get_vector_retriever,
 )
@@ -35,8 +36,8 @@ class RetrieverAdapter:
     @cached_property
     def cross_encoder_retriever(self):
         return ContextualCompressionRetriever(
-            base_compressor=get_retriever(top_n=MAX_K),
-            base_retriever=get_hybrid_retriever()
+            base_compressor=get_reranker(top_n=MAX_K),
+            base_retriever=get_hybrid_retriever(),
         )
 
     @staticmethod
