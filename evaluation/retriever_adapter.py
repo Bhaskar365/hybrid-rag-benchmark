@@ -10,7 +10,6 @@ from retrieval.retriever import (
     get_bm25_retriever,
     get_hybrid_retriever,
     get_reranker,
-    get_retriever,
     get_vector_retriever,
 )
 
