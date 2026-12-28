@@ -1,6 +1,8 @@
 
 # Hybrid RAG with a calibrated evaluation harness
 
+![ci](https://github.com/Bhaskar365/hybrid-rag-benchmark/actions/workflows/ci.yml/badge.svg)
+
 A retrieval-augmented generation pipeline over 31 papers on information retrieval and
 NLG evaluation, plus the measurement apparatus to find out whether it works, and to find
 out whether the measurement itself can be trusted.
