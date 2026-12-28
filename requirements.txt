@@ -1,29 +1,54 @@
 
+# Runtime dependencies - what the pipeline needs to ingest, retrieve and score.
+#
+# Every version is pinned. The repository freezes its corpus to a hash and commits
+# per-question results so that any headline number can be recomputed; leaving the
+# environment unpinned would undercut that, because a reader could reproduce the data
+# but not the software that produced it.
+#
+# Dev tools and optional backends live in requirements-dev.txt.
+# Install both with:  pip install -r requirements-dev.txt
+
+# --- LangChain -----------------------------------------------------------------
 langchain==1.3.14
 langchain-core==1.6.3
 langchain-community==0.4.2
 langchain-classic==1.0.8
-langchain-ollama==1.1.0
-langchain-openai==1.6.2
+langchain-text-splitters==1.1.2
+
+# --- Vector store and embeddings -----------------------------------------------
 langchain-chroma==1.1.0
 langchain-huggingface==1.2.2
-langchain-text-splitters==1.1.2
-sentence-transformers==3.3.1
 chromadb==1.5.9
+sentence-transformers==3.3.1
 faiss-cpu==1.14.3
-rank-bm25==0.2.2
-pydantic>=2
-scikit-learn==1.7.2
-numpy==2.2.6
-python-dotenv==1.2.2
-langsmith==0.10.15
-pypdf==6.14.2
-# optional backends
-pinecone
-langchain-pinecone
-redis==5.2.1
-# dev
-pytest==9.1.1
-ruff
 
+# --- Lexical retrieval ---------------------------------------------------------
+rank-bm25==0.2.2
+
+# --- LLM providers, for generation and the critic ------------------------------
+# Imported at module scope by evaluation/llm_client.py and retrieval/rag.py, so
+# these are required even when only retrieval is being scored.
+langchain-ollama==1.1.0
+langchain-openai==1.6.2
+
+# --- Ingestion and parsing -----------------------------------------------------
+pypdf==6.14.2
 json-repair==0.30.3
+
+# --- Core ----------------------------------------------------------------------
+pydantic==2.14.4
+numpy==2.2.6
+scikit-learn==1.7.2
+python-dotenv==1.2.2
+
+# --- Notes ---------------------------------------------------------------------
+# torch is not listed: sentence-transformers pulls it, and pinning it here would
+# install the CUDA build by default, roughly 2.5 GB of wheels for a CPU-only
+# machine. Install the CPU wheel first where that matters:
+#
+#     pip install torch --index-url https://download.pytorch.org/whl/cpu
+#     pip install -r requirements.txt
+#
+# langsmith was removed. It was pinned at 0.10.15 and is not referenced anywhere
+# in the codebase - no import, no LANGCHAIN_TRACING environment variable, nothing.

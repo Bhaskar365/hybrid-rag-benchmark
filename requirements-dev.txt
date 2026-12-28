@@ -1,0 +1,33 @@
+# Development, test and optional-backend dependencies.
+#
+# Installs everything in requirements.txt as well, so this one file is enough:
+#     pip install -r requirements-dev.txt
+#
+# CI should install THIS file. A serving container should install requirements.txt
+# only, which is what keeps the image from carrying pinecone's gRPC and protobuf
+# stack for a code path it will never take.
+
+-r requirements.txt
+
+# --- Test and lint -------------------------------------------------------------
+# ruff is pinned deliberately. Every release adds lint rules, so an unpinned ruff
+# turns a green CI badge red on a day nobody touched the repository. Pinned, a red
+# build always means the commit broke something.
+pytest==9.1.1
+ruff==0.17.6
+
+# --- Optional backends ---------------------------------------------------------
+# Not required to run the benchmark. Both are guarded at import:
+#
+#   core/vector_store_factory.py    try: from pinecone import Pinecone
+#                                   except ImportError: PINECONE_AVAILABLE = False
+#   core/message_history_factory.py try: from langchain_community.chat_message_histories
+#                                           import RedisChatMessageHistory
+#                                   except ImportError: REDIS_AVAILABLE = False
+#
+# Without them the factories fall back and raise a clear message if a backend is
+# selected anyway, which is what the guards are for. They stay here so the test
+# suite exercises the real import path rather than the fallback.
+pinecone==7.3.0
+langchain-pinecone==0.2.13
+redis==5.2.1
