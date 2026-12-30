@@ -40,6 +40,98 @@ can be recomputed from the repository.
 
 ---
 
+## How it fits together
+
+Two layers. The first retrieves; the second decides whether to believe the first.
+
+Most RAG repositories have only the top one. The reason this has both is that the
+benchmark is synthetic, and a synthetic benchmark can be wrong in ways that make
+retrieval look better than it is — which is exactly what the leakage finding below
+turned out to be.
+
+### Retrieval
+
+```mermaid
+flowchart LR
+    Q(["query"])
+
+    subgraph ingest["ingestion/ - run once, then frozen"]
+        PDF[("31 PDFs")]
+        CH["chunk.py<br/>1500 chars · 180 overlap"]
+        CJ[("chunks.jsonl<br/>1,951 chunks<br/>sha256 5e5856218c73a22b")]
+        PDF --> CH --> CJ
+    end
+
+    VEC[("Chroma<br/>MiniLM-L6 embeddings")]
+    BM[("BM25<br/>pickled corpus")]
+
+    subgraph retr["retrieval/ - four strategies behind one interface"]
+        D["dense"]
+        B["bm25"]
+        H["hybrid<br/>reciprocal rank fusion"]
+        R["+ cross-encoder rerank<br/>bge-reranker-v2-m3"]
+        D --> H
+        B --> H
+        H --> R
+    end
+
+    OUT(["ranked chunk ids<br/>scored at k = 1, 3, 5, 10"])
+
+    CJ --> VEC
+    CJ --> BM
+    VEC --> D
+    BM --> B
+    Q --> D
+    Q --> B
+    R --> OUT
+```
+
+All four are measured, not just the last one. The corpus is hashed and frozen so that
+a number from one run is comparable with a number from another.
+
+### The evaluation harness
+
+```mermaid
+flowchart TD
+    CJ[("chunks.jsonl")] --> SAMP["chunk_sampler + chunk_quality<br/>pick chunks worth asking about"]
+    SAMP --> GEN["question_generator<br/>Qwen2.5-7B-Instruct"]
+
+    GEN --> PF{"prefilter.py<br/>nine rules · no LLM cost"}
+    PF -->|rejected| DROP1[["discarded"]]
+    PF --> CRIT{"question_validator<br/>Mistral-7B critic"}
+    CRIT -->|rejected| DROP2[["discarded"]]
+    CRIT --> PROBE{"sufficiency probe<br/>answerable from a single chunk?"}
+    PROBE -->|"rejected 155 of 182 · 85%"| DROP3[["discarded"]]
+
+    PROBE --> DS[("184 questions<br/>168 answerable + 16 unanswerable<br/>37.6% acceptance")]
+    DS --> SPL["splitter.py<br/>dev 92 · test 92"]
+    SPL --> SCORE["run_evaluation<br/>recall@k · nDCG@k · MRR"]
+
+    subgraph trust["checks on the measurement itself"]
+        CAL["calibration.py<br/>negative and positive controls"]
+        GRD["check_grounding.py<br/>rank every answer against all 1,951 chunks"]
+        CEIL["recall_ceiling.py<br/>union-recall upper bound"]
+        SIG["paired_significance.py<br/>paired bootstrap 10k + McNemar"]
+    end
+
+    CAL -.->|"gates, and aborts the run on failure"| CRIT
+    GRD -.->|"is the ground truth actually grounded?"| DS
+    CEIL -.->|"how much was reachable at all"| SCORE
+    SIG -.->|"is a difference real or noise?"| SCORE
+```
+
+The dashed arrows are the part worth looking at. Each one answers a question that the
+retrieval numbers on their own cannot:
+
+| check | the question it answers |
+|:--|:--|
+| `calibration.py` | does the critic reject work it should reject? Both controls run **before** the expensive pass, and the run aborts if either fails |
+| `check_grounding.py` | is each answer actually best supported by the chunk the dataset claims? |
+| `recall_ceiling.py` | of the recall that was reachable from the candidate pool, how much was captured? |
+| `paired_significance.py` | is a gap between two retrievers larger than run-to-run noise? |
+
+---
+
 ## Retrieval results
 
 84 answerable test questions, 1,951-chunk corpus, cross-encoder reranking on top of
@@ -433,7 +525,7 @@ retrieval/      four strategies behind one interface: dense, bm25, rrf, reranked
 evaluation/     question generation, the critic, metrics, the split
   metrics.py      recall@k, nDCG@k, MRR - pure functions, 14 tests
   calibration.py  the negative and positive controls
-  prefilter.py    six rules that reject at zero LLM cost
+  prefilter.py    nine rules that reject at zero LLM cost
 scripts/        entry points, one concern each
   prepare_eval.py       stage and gate a generated dataset before scoring
   check_grounding.py    rank every answer against the whole corpus
